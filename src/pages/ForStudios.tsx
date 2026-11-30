@@ -22,7 +22,7 @@ import { Band, CtaLink, Eyebrow, PhoneShot, ScanFrame } from "@/components/marke
 import { PassStub, RuledList, ScheduleBoard, Section, TickList } from "@/components/marketing/primitives";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
 import { STUDIO_APP_LIVE } from "@/config/studioApp";
-import { HOME_FAQ_IDS, homeContent, STUDIO_APP_FEATURES, WEB_FEATURES } from "@/content/marketing/pages";
+import { COMING_LINE, HOME_FAQ_IDS, homeContent, STUDIO_APP_FEATURES, WEB_FEATURES } from "@/content/marketing/pages";
 import { EXAMPLE_DAY } from "@/content/marketing/exampleSchedule";
 import { homeLd } from "@/content/marketing/schema";
 
@@ -83,6 +83,7 @@ export default function ForStudios() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,21rem)]">
           <div className="min-w-0">
             <TickList items={WEB_FEATURES} />
+            <p className="mt-4 text-sm text-ink/60">{COMING_LINE}</p>
             <CtaLink to={STUDIO_SIGNUP_HREF} className="mt-7">Set up your studio</CtaLink>
           </div>
           <div className="min-w-0">

@@ -49,7 +49,7 @@ export function webAppLd(siteUrl: string) {
     "@id": `${siteUrl}/#web-app`,
     name: "Tandava",
     description:
-      "Studio management software for yoga, pilates and movement studios: class schedule, class packs, memberships, online booking, check-in and reports.",
+      "Studio management software for yoga, pilates and movement studios: class schedule, class packs, memberships, online booking and check-in.",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Studio management",
     operatingSystem: "Web",
