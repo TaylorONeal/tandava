@@ -25,6 +25,7 @@ import {
   landingPages,
   STUDIO_APP_FEATURES,
   WEB_FEATURES,
+  COMING_LINE,
   type MarketingPage,
 } from "../src/content/marketing/pages";
 import { homeLd, landingLd, REPO_URL, SUPPORT_EMAIL } from "../src/content/marketing/schema";
@@ -149,7 +150,7 @@ function homeBody(): string {
     <p>${esc(c.finePrint)}</p>
     <h2>How it works</h2>
     <ol>${c.steps.map((s) => `<li><strong>${esc(s.title)}.</strong> ${esc(s.body)}</li>`).join("")}</ol>
-    <h2>${esc(c.webCard.heading)}</h2><p>${esc(c.webCard.body)}</p>${list(WEB_FEATURES)}
+    <h2>${esc(c.webCard.heading)}</h2><p>${esc(c.webCard.body)}</p>${list(WEB_FEATURES)}<p>${esc(COMING_LINE)}</p>
     <h2>${esc(c.appCard.heading)}</h2><p>${esc(c.appCard.body)}</p>${list(STUDIO_APP_FEATURES)}
     ${appStatusHtml()}
     <h2>${esc(c.pilot.heading)}</h2><p>${esc(c.pilot.body)}</p>
@@ -187,12 +188,13 @@ export function llmsTxt(): string {
   const pages = landingPages(live);
   return `# Tandava
 
-> Tandava is studio management software for yoga, pilates and movement studios: class schedule, drop-ins, class packs, memberships, online booking, check-in and reports. Studio owners sign up and run their studio on the web at ${SITE_URL}. Staff check members in at the door with ${STUDIO_APP.name}, an iPhone app (${appStatusPhrase(live)}). The code is open source under AGPL-3.0.
+> Tandava is studio management software for yoga, pilates and movement studios: class schedule, drop-ins, class packs, memberships, online booking and check-in. Studio owners sign up and run their studio on the web at ${SITE_URL}. Staff check members in at the door with ${STUDIO_APP.name}, an iPhone app (${appStatusPhrase(live)}). The code is open source under AGPL-3.0.
 
 Key facts:
 - Owners create their studio on the web only: ${SITE_URL}/auth/register?intent=studio. The iPhone app has no sign-up; staff sign in with the email their studio invited.
 - ${STUDIO_APP.name} (iPhone, free${live ? "" : `, ${appStatusPhrase(live)}). What it will do at launch`}${live ? ")" : ""}: ${STUDIO_APP_FEATURES.join(" ")}${live ? ` App Store: ${STUDIO_APP.appStoreUrl}` : ""}
-- On the web: ${WEB_FEATURES.map((f) => f.toLowerCase()).join("; ")}.
+- On the web: ${WEB_FEATURES.map((f) => f.charAt(0).toLowerCase() + f.slice(1)).join("; ")}.
+- ${COMING_LINE}
 - Students book on the studio's booking page in a phone browser. No student app is needed.
 - Status: onboarding first studios (Austin, Texas).
 - Price: ${BETA_PRICE.line} ${BETA_PRICE.contact}

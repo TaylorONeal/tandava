@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { isStudioAppLive, studioAppAvailability } from "../../config/studioApp";
-import { BETA_PRICE, homeContent, landingPageFor, LANDING_ROUTES } from "./pages";
+import { BETA_PRICE, COMING_LINE, homeContent, landingPageFor, LANDING_ROUTES, WEB_FEATURES } from "./pages";
 import { homeLd, studioAppLd } from "./schema";
 
 const SITE = "https://tandavastudio.com";
@@ -42,6 +42,12 @@ describe("marketing copy", () => {
       expect(t).not.toMatch(/\$\d/);
       expect(t).not.toMatch(/embodied flow/i);
     }
+  });
+
+  it("lists only live web features; demo-only ones appear as coming", () => {
+    const live = WEB_FEATURES.join(" ").toLowerCase();
+    for (const demoOnly of ["kiosk", "report", "workshop", "event"]) expect(live).not.toContain(demoOnly);
+    expect(COMING_LINE).toMatch(/^Coming next: /);
   });
 
   it("always says the price is beta pricing and how to start", () => {

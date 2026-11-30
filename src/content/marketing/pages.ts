@@ -76,15 +76,21 @@ export const STUDIO_APP_FEATURES = [
 
 /** What owners run on the web. Each line is live on the hosted product. */
 export const WEB_FEATURES = [
-  "Class schedule, rooms and teachers",
-  "Drop-ins, class packs and memberships",
-  "Online booking, waitlists and cancellations",
+  "Weekly class schedule, teachers and staff",
+  "Drop-ins, class packs and memberships, paid by card through Stripe",
+  "Online booking, waitlists, and class cancellations with refunds",
   "A booking page you can share, and a schedule you can embed on your own site",
-  "Front desk check-in, including a kiosk screen",
-  "Student records and attendance",
-  "Revenue and attendance reports",
-  "Workshops and events",
+  "Check-in from the class roster",
+  "Member import from a spreadsheet (CSV)",
+  "Follow-up emails for new students, and where your bookings come from",
 ];
+
+/**
+ * On the roadmap, not live yet. Shown as "coming", never as a feature.
+ * Matches the demo-only list in docs/HOSTED_AND_OPEN_SOURCE.md.
+ */
+export const COMING_WEB_FEATURES = ["member profiles", "revenue reports", "workshops and events", "a front desk kiosk screen"];
+export const COMING_LINE = `Coming next: ${COMING_WEB_FEATURES.join(", ")}.`;
 
 /**
  * Owner questions on the home page (src/content/help.ts ids, in order). Only things that work today: planned
@@ -237,6 +243,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       ],
       sections: [
         { heading: "What it covers", bullets: WEB_FEATURES },
+        { heading: "On the roadmap", paragraphs: [COMING_LINE] },
         {
           heading: "Built around classes",
           paragraphs: [
