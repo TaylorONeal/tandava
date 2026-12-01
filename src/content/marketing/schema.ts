@@ -41,7 +41,7 @@ export function websiteLd(siteUrl: string) {
   };
 }
 
-/** The hosted web product. No price is published until decision D1. */
+/** The hosted web product. No Offer in structured data while pricing is beta and by contact (BETA_PRICE in pages.ts). */
 export function webAppLd(siteUrl: string) {
   return {
     "@context": "https://schema.org",
@@ -49,7 +49,7 @@ export function webAppLd(siteUrl: string) {
     "@id": `${siteUrl}/#web-app`,
     name: "Tandava",
     description:
-      "Studio management software for yoga, pilates and movement studios: class schedule, class packs, memberships, online booking, check-in and reports.",
+      "Studio management software for yoga, pilates and movement studios: class schedule, class packs, memberships, online booking and check-in.",
     applicationCategory: "BusinessApplication",
     applicationSubCategory: "Studio management",
     operatingSystem: "Web",
