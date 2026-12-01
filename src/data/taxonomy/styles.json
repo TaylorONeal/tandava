@@ -2,7 +2,7 @@
   "$schema": "./styles.schema.json",
   "name": "purafield-yoga-styles",
   "version": "2026-11-10.1",
-  "description": "Canonical yoga class style taxonomy shared by Tandava, TeacherTree, CueCraft (yogaflow, CueCraft-iOS), ClassStamp and the studio directory. Top-level public styles are what users filter by; hidden child styles keep finer detail (for example the kinds of Power Vinyasa) for matching, search and analytics.",
+  "description": "Canonical yoga class style taxonomy shared by Tandava, TeacherTree, CueCraft, ClassStamp and the studio directory. Top-level public styles are what users filter by; hidden child styles keep finer detail (for example the kinds of Power Vinyasa) for matching, search and analytics.",
   "rules": [
     "id is permanent. Never rename or reuse an id; deprecate with \"deprecated\": true.",
     "label is the display name. When apps.teachertree is set, label must equal it exactly, because TeacherTree stores these strings on saved classes.",

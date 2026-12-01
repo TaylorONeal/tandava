@@ -7,7 +7,7 @@
  * evidence, not a verdict (docs/directory/BOOKING-PLATFORMS.md section 2).
  *
  * Signatures come from src/data/taxonomy/studio-software.json, the vendored
- * copy of app-launch-playbook/taxonomy/studio-software.json.
+ * copy of the shared taxonomy's studio-software.json.
  */
 
 const ROLE_BY_CATEGORY = {
