@@ -3,7 +3,7 @@
  *
  * Data: src/data/directory/studios.public.json, built from public map data by
  * scripts/directory/build-studios.mjs. Taxonomy: src/data/taxonomy/, the
- * vendored copy of app-launch-playbook/taxonomy (styles + studio software).
+ * vendored copy of the shared taxonomy (styles + studio software).
  * Spec: docs/prd/PRD-028-studio-directory.md and docs/directory/.
  */
 
