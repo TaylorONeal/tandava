@@ -601,3 +601,20 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Local: typecheck, 758 tests, hosted build pass. `test:db` not run (no SQL change).
 - Open: Android AAB with #142 (Codemagic, the maintainer's click); LP-1 money proof
   (the maintainer types the test card); 00046 to 00051 on prod still undecided.
+
+## 2026-12-01: migration 00046 on tandava-prod (audit HIGH TANDAVA-ADMIN-STRIPE-01)
+
+- A read-only schema check found prod at 00001-00044 plus 00047-00053 (00047-00051 and
+  00053 had been applied since the Nov 6 entry). Only 00045 (superseded) and 00046 were
+  missing.
+- Applied 00046 with `scripts/db/prod/apply-00046.sql` after a prod-order rehearsal.
+  Because prod runs 00046 after 00053, the bundle re-states 00053's grants that 00046's
+  `REVOKE ALL` would otherwise remove (`audit_logs` and `class_occurrences.teacher_id`
+  for `service_role`, used by team changes in the `onboarding` function).
+- `verify-00046.sql`: all 16 checks true on prod. Authenticated and anon can no longer
+  read or write the Stripe columns on `studios` or `profiles.email`; owner settings,
+  profile edits and the server roles keep their grants.
+- Still to do: the live admin PATCH test (needs a studio-admin identity; prod has no
+  active admin staff today) and an owner settings save plus team change in the hosted app.
+- Residual: the RLS policy "Owners and admins can update studios" is unchanged, so the
+  protection is ACL-only. An owner-only column guard trigger is the follow-up.
