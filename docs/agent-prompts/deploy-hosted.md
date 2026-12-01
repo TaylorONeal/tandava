@@ -1,6 +1,6 @@
-# Cowork Prompt — Stand Up Hosted Tandava
+# Agent Prompt — Stand Up Hosted Tandava
 
-Paste the block below into a **Claude Code / Cowork session that has this repo checked out and is connected to your Vercel, Supabase, and Stripe accounts** (via their MCP integrations or CLIs, and the Supabase CLI installed + logged in). It executes the [Operator Setup runbook](../OPERATOR_SETUP.md) against your accounts.
+Paste the block below into an **AI coding agent session that has this repo checked out and is connected to your Vercel, Supabase, and Stripe accounts** (via their MCP integrations or CLIs, and the Supabase CLI installed + logged in). It executes the [Operator Setup runbook](../OPERATOR_SETUP.md) against your accounts.
 
 It is written to **pause for your confirmation and secrets before anything irreversible or billable** (creating projects, setting live Stripe keys, changing DNS). Have these ready: your domain registrar login (for `tandavastudio.com`), and whether you want to launch in Stripe **test** or **live** mode.
 

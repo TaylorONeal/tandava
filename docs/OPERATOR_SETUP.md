@@ -36,7 +36,7 @@ This is the **one-time** setup for whoever operates the hosted service (e.g. `ta
 
 If instead you're a single studio deploying Tandava only for yourself, use [DEPLOYMENT.md](../DEPLOYMENT.md) — it's the same building blocks with less to configure.
 
-> **Shortcut:** There's a paste-ready Claude Code / Cowork prompt that performs this whole runbook against your accounts — see [`docs/cowork-prompts/deploy-hosted.md`](cowork-prompts/deploy-hosted.md). Read this document first so you understand what it's doing and can supply the right secrets.
+> **Shortcut:** There's a paste-ready AI coding agent prompt that performs this whole runbook against your accounts — see [`docs/agent-prompts/deploy-hosted.md`](agent-prompts/deploy-hosted.md). Read this document first so you understand what it's doing and can supply the right secrets.
 
 ---
 

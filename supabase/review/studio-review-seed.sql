@@ -1,6 +1,6 @@
 -- Tandava Studio 1.0: synthetic App Review studio.
 --
--- RUN ONLY WITH TAYLOR'S YES, after migrations 00050 to 00052 are applied to
+-- RUN ONLY WITH THE OWNER'S APPROVAL, after migrations 00050 to 00052 are applied to
 -- tandava-prod (org Purafield Studio, project id <project-ref>).
 --
 -- Before running, create the five review sign-ins in the Supabase dashboard
