@@ -601,3 +601,15 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Local: typecheck, 758 tests, hosted build pass. `test:db` not run (no SQL change).
 - Open: Android AAB with #142 (Codemagic, the maintainer's click); LP-1 money proof
   (the maintainer types the test card); 00046 to 00051 on prod still undecided.
+
+## 2026-12-02: migration 00054, studio Stripe fields guard (not yet on prod)
+
+- Defense in depth for audit HIGH TANDAVA-ADMIN-STRIPE-01. 00046 fixed it with column
+  grants only; 00054 adds the `studios_stripe_fields_guard` trigger so `stripe_account_id`,
+  `stripe_charges_enabled` and `stripe_onboarding_complete` can change only as
+  `service_role` or a BYPASSRLS/superuser role (migrations, definer RPCs such as
+  `set_studio_charges_enabled`). Owners and admins are refused even if a grant comes back.
+- Tests: `supabase/tests/032_stripe_guard.test.sql` re-opens the grant inside a
+  transaction to prove the trigger holds alone (fails without 00054).
+- Prod apply: `scripts/db/prod/APPLY-00054-RUNBOOK.md`. Read-only preflight on prod on
+  Dec 2: `stop_reason` null. Waits for the maintainer's go.
