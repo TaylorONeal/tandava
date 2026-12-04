@@ -1,8 +1,8 @@
 {
  "market": "chicago",
- "fetched_at": "2026-11-11T05:38:11.711Z",
+ "fetched_at": "2026-12-04T07:01:08.586Z",
  "endpoint": "https://overpass-api.de/api/interpreter",
- "osm_base": "2026-11-11T05:36:52Z",
+ "osm_base": "2026-12-04T07:00:49Z",
  "license": "ODbL-1.0",
  "attribution": "(c) OpenStreetMap contributors",
  "query": "[out:json][timeout:300];\n(\n  nwr[\"sport\"~\"yoga|pilates\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"disused:sport\"~\"yoga|pilates\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"leisure\"~\"fitness_centre|sports_centre|sports_hall|studio|dance\"][\"name\"~\"yoga|pilates|ashtanga|vinyasa|bikram|kundalini|iyengar\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"club\"][\"name\"~\"yoga|pilates|ashtanga|vinyasa|bikram|kundalini|iyengar\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"healthcare\"][\"name\"~\"yoga\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"amenity\"~\"community_centre|social_centre|events_venue\"][\"name\"~\"yoga\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"shop\"~\"yoga\"](41.64,-87.94,42.03,-87.52);\n  nwr[\"disused:leisure\"~\"fitness_centre|sports_centre|studio\"][\"name\"~\"yoga|pilates|ashtanga|vinyasa|bikram|kundalini|iyengar\",i](41.64,-87.94,42.03,-87.52);\n  nwr[\"was:name\"~\"yoga\",i](41.64,-87.94,42.03,-87.52);\n);\nout center tags meta;",
@@ -1405,7 +1405,7 @@
    "uid": 18480,
    "center": {
     "lat": 42.0093687,
-    "lon": -87.7692447
+    "lon": -87.7692451
    },
    "nodes": [
     6436931720,
