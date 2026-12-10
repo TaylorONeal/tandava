@@ -61,9 +61,9 @@ Tandava is an **open-source yoga studio management platform** competing with Min
 <type>: <brief description>
 
 <optional body explaining why>
-
-https://claude.ai/code/session_<session_id>
 ```
+
+Don't add links to agent sessions, chats or threads (such as a session link line). Some tools add one by default: remove it before you commit.
 
 Types: `feat`, `fix`, `refactor`, `docs`, `style`, `test`, `chore`
 
@@ -73,8 +73,6 @@ feat: Add quick-book mode for members with active memberships
 
 Skip payment selection step when user has valid membership coverage.
 Reduces booking friction from 3 taps to 1.
-
-https://claude.ai/code/session_01A1LeH1CyCFCxREZpLXrJNt
 ```
 
 ---
