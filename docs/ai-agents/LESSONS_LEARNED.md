@@ -593,6 +593,8 @@ How a merge that touches migrations should go. Followed on PR #64; it worked.
 | Status doc said "waits: 00050 to 00052" while prod was really at 00044 | Approval was given for the wrong set; caught only by the pre-check | Before asking for a prod approval, check which migrations prod actually has and list every pending one in the ask |
 | Test stub lacked a column main's migration reads (`auth.users.encrypted_password`) | Keep the stub in step with the columns migrations touch |
 | New RLS table with no policy fails SEC-07 | Add an explicit policy, even deny-all (`USING (false)`) |
+| Bundle assumed prod was at 00044 + 00052; prod also had 00047-00053, so a REVOKE ALL migration applied out of order would have wiped 00053's grants | Team changes would have broken on prod | Read prod's state on the day you apply. When a migration runs on prod in a different order than the repo, diff the final ACLs of a prod-order rehearsal against a repo-order build and re-state anything the late migration removes |
+| Multi-statement preflight pasted into the Supabase SQL editor | The editor shows only the last statement's result | Make each preflight or verify file one statement (a CTE with one row) |
 | Two auth return helpers after a merge (`authReturn`, `auth/next`) | Keep both, point the pages at one, do not delete the other side's callers |
 
 ## Edge functions on prod (October 2026)

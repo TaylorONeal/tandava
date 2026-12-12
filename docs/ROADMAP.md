@@ -104,7 +104,7 @@ have now been addressed:
   self-host; monetized only by a Stripe Connect payment take-rate
   (`PLATFORM_FEE_BPS`), no per-seat or subscription fees. Operator setup:
   [OPERATOR_SETUP.md](OPERATOR_SETUP.md); one-shot deploy prompt:
-  [cowork-prompts/deploy-hosted.md](cowork-prompts/deploy-hosted.md).
+  [agent-prompts/deploy-hosted.md](agent-prompts/deploy-hosted.md).
 
 ---
 

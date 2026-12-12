@@ -1,6 +1,6 @@
 /**
  * Pure helpers that turn one OpenStreetMap element into a studio record
- * (app-launch-playbook/taxonomy/studio-record.schema.json). No I/O here so
+ * (the shared taxonomy's studio-record.schema.json). No I/O here so
  * every rule is unit-testable.
  */
 
