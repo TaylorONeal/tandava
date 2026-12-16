@@ -47,6 +47,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import Stripe from "https://esm.sh/stripe@14?target=deno";
 import { settledByHand } from "../../../src/lib/classCancel.ts";
+import { belongsToOtherApp, invoiceBelongsToOtherApp } from "../../../src/lib/stripeAppScope.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2024-06-20",
@@ -84,6 +85,45 @@ async function currentCharge(id: string): Promise<Stripe.Charge | null> {
   } catch (err) {
     if ((err as { code?: string }).code === "resource_missing") return null;
     throw err;
+  }
+}
+
+/** The customer as Stripe has it; null if deleted or unknown. Other errors throw, so Stripe retries. */
+async function currentCustomer(id: string): Promise<Stripe.Customer | null> {
+  try {
+    const customer = await stripe.customers.retrieve(id);
+    return customer.deleted ? null : (customer as Stripe.Customer);
+  } catch (err) {
+    if ((err as { code?: string }).code === "resource_missing") return null;
+    throw err;
+  }
+}
+
+/**
+ * Another app on this Stripe account marks its objects with metadata.app (see
+ * src/lib/stripeAppScope.ts). Its events reach this endpoint too, and must not
+ * touch Tandava's data or fail (a renewal for an unknown subscription raises,
+ * so Stripe would retry it for days).
+ */
+async function otherAppEvent(event: Stripe.Event): Promise<boolean> {
+  const obj = event.data.object as { object?: string };
+  switch (obj.object) {
+    case "checkout.session":
+    case "subscription":
+    case "customer":
+      return belongsToOtherApp(obj as { metadata?: Record<string, string> });
+    case "invoice":
+      return invoiceBelongsToOtherApp(obj as Parameters<typeof invoiceBelongsToOtherApp>[0]);
+    case "charge": {
+      const charge = obj as Stripe.Charge;
+      if (belongsToOtherApp(charge)) return true;
+      // A subscription invoice's charge carries no app mark of its own; its customer does.
+      const customerId = typeof charge.customer === "string" ? charge.customer : charge.customer?.id;
+      if (!customerId) return false;
+      return belongsToOtherApp(await currentCustomer(customerId));
+    }
+    default:
+      return false;
   }
 }
 
@@ -130,6 +170,9 @@ async function handle(event: Stripe.Event) {
   // by that studio's own Stripe keys: only its account status is trusted.
   if (event.account && event.type !== "account.updated") {
     return { status: "ignored", reason: "connected-account event" };
+  }
+  if (await otherAppEvent(event)) {
+    return { status: "ignored", reason: "another app's object" };
   }
   switch (event.type) {
     case "checkout.session.completed":
