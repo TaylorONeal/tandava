@@ -43,6 +43,7 @@ const MARKETING_EXACT = new Set([
   "/studio-app",
   "/yoga-studio-software",
   "/class-booking-software",
+  "/mindbody-alternatives",
   "/open-source",
   "/support",
   "/terms",

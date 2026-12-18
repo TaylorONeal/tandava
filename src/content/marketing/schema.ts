@@ -103,12 +103,28 @@ export function breadcrumbLd(siteUrl: string, page: Pick<MarketingPage, "route" 
   };
 }
 
+/** A page that quotes dated facts (decision pages): says when it was last checked. */
+export function webPageLd(siteUrl: string, page: Pick<MarketingPage, "route" | "title" | "description" | "updated">) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${siteUrl}${page.route}#webpage`,
+    url: `${siteUrl}${page.route}`,
+    name: page.title,
+    description: page.description,
+    isPartOf: { "@id": `${siteUrl}/#website` },
+    publisher: { "@id": `${siteUrl}/#organization` },
+    ...(page.updated ? { dateModified: page.updated } : {}),
+  };
+}
+
 export function homeLd(siteUrl: string, live: boolean) {
   return [organizationLd(siteUrl), websiteLd(siteUrl), webAppLd(siteUrl), studioAppLd(siteUrl, live)];
 }
 
 export function landingLd(siteUrl: string, page: MarketingPage, live: boolean) {
   const out: Record<string, unknown>[] = [breadcrumbLd(siteUrl, page)];
+  if (page.updated) out.push(webPageLd(siteUrl, page));
   if (page.isAppPage) out.push(studioAppLd(siteUrl, live));
   else out.push(webAppLd(siteUrl));
   if (page.faq.length) out.push(faqLd(page.faq));

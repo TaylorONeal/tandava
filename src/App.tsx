@@ -274,6 +274,7 @@ const App = () => (
                   <Route path="/studio-app" element={<LandingPage route="/studio-app" />} />
                   <Route path="/yoga-studio-software" element={<LandingPage route="/yoga-studio-software" />} />
                   <Route path="/class-booking-software" element={<LandingPage route="/class-booking-software" />} />
+                  <Route path="/mindbody-alternatives" element={<LandingPage route="/mindbody-alternatives" />} />
                   <Route path="/tools/studio-calculator" element={<StudioCalculator />} />
 
                   {/* ---- Public studio storefront (slug-driven; what per-studio

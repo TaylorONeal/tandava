@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { isStudioAppLive, studioAppAvailability } from "../../config/studioApp";
-import { BETA_PRICE, COMING_LINE, homeContent, landingPageFor, LANDING_ROUTES, WEB_FEATURES } from "./pages";
-import { homeLd, studioAppLd } from "./schema";
+import {
+  BETA_PRICE,
+  COMING_LINE,
+  COMPETITOR_PRICES_CHECKED,
+  DECISION_ROUTES,
+  homeContent,
+  landingPageFor,
+  LANDING_ROUTES,
+  WEB_FEATURES,
+} from "./pages";
+import { homeLd, landingLd, studioAppLd } from "./schema";
 
 const SITE = "https://tandavastudio.com";
 const allText = (o: unknown) => JSON.stringify(o);
@@ -82,6 +91,63 @@ describe("home FAQ", () => {
       const entry = HELP.find((e) => e.id === id);
       expect(entry, id).toBeDefined();
       expect(entry?.status).toBeUndefined();
+    }
+  });
+});
+
+describe("decision pages", () => {
+  const pages = DECISION_ROUTES.map((r) => landingPageFor(r, false));
+
+  it("has a page for every decision route", () => {
+    for (const r of DECISION_ROUTES) expect(landingPageFor(r, false)?.route).toBe(r);
+  });
+
+  it("dates every competitor price and links each vendor's own pricing page", () => {
+    for (const p of pages) {
+      const t = allText(p);
+      expect(t).toContain(`as of ${COMPETITOR_PRICES_CHECKED.label}`);
+      expect(p?.updated).toBe(COMPETITOR_PRICES_CHECKED.iso);
+      const outside = (p?.sections ?? []).flatMap((s) => s.links ?? []).filter((l) => !l.href.startsWith("/"));
+      for (const l of outside) expect(l.href).toMatch(/^https:\/\//);
+      if (/Mindbody/.test(t)) expect(t).toContain("https://www.mindbodyonline.com/business/pricing");
+    }
+  });
+
+  it("opens with a 40 to 80 word answer", () => {
+    for (const p of pages) {
+      const words = (p?.intro[0] ?? "").split(/\s+/).filter(Boolean).length;
+      expect(words).toBeGreaterThanOrEqual(40);
+      expect(words).toBeLessThanOrEqual(80);
+    }
+  });
+
+  it("keeps to the copy rules and makes no undecided promises", () => {
+    for (const p of pages) {
+      const t = allText(p);
+      expect(t).not.toContain("\u2014");
+      expect(t).not.toContain("!");
+      expect(t).not.toMatch(/ai-powered/i);
+      expect(t).not.toMatch(/\bfree\b/i);
+      expect(t).not.toMatch(/no contract|cancel any ?time|price lock/i);
+      expect(t).toContain(BETA_PRICE.line);
+    }
+  });
+
+  it("emits no FAQ schema and says when the page was checked", () => {
+    for (const p of pages) {
+      if (!p) continue;
+      expect(p.faq).toHaveLength(0);
+      const ld = landingLd(SITE, p, false);
+      expect(allText(ld)).not.toContain("FAQPage");
+      expect(ld.find((o) => o["@type"] === "WebPage")).toMatchObject({ dateModified: COMPETITOR_PRICES_CHECKED.iso });
+    }
+  });
+
+  it("keeps titles and descriptions in search-friendly lengths", () => {
+    for (const p of pages) {
+      expect(p?.title.length).toBeLessThanOrEqual(60);
+      expect(p?.description.length).toBeGreaterThanOrEqual(120);
+      expect(p?.description.length).toBeLessThanOrEqual(158);
     }
   });
 });

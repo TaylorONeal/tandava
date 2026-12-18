@@ -27,6 +27,8 @@ const staticRoutes = [
   { path: "/studio-app", priority: "0.9", changefreq: "weekly" },
   { path: "/yoga-studio-software", priority: "0.8", changefreq: "monthly" },
   { path: "/class-booking-software", priority: "0.8", changefreq: "monthly" },
+  // Decision page. Prerendered by scripts/prerender-pages.ts like the landing pages.
+  { path: "/mindbody-alternatives", priority: "0.8", changefreq: "monthly" },
   { path: "/open-source", priority: "0.6", changefreq: "monthly" },
   { path: "/demo", priority: "0.6", changefreq: "monthly" },
   // Public tools. Prerendered by scripts/prerender-tools.ts.
