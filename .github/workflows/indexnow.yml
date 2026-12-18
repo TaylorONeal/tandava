@@ -1,0 +1,64 @@
+name: indexnow
+
+# After a deploy of the default branch, tell Bing and the other IndexNow engines about every URL
+# in the live sitemap. The key file <key>.txt is committed in KEY_DIR and served at the site root;
+# an IndexNow key is public by design.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SITE: https://tandavastudio.com
+      KEY_DIR: public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wait for the production deploy
+        if: github.event_name == 'push'
+        run: sleep 150
+      - name: Submit live sitemap URLs to IndexNow
+        run: |
+          cat > indexnow.mjs <<'JS'
+          import { readdirSync } from 'node:fs';
+          const { SITE, KEY_DIR } = process.env;
+          const keyFile = readdirSync(KEY_DIR).find((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+          if (!keyFile) { console.log(`No IndexNow key file in ${KEY_DIR}`); process.exit(1); }
+          const KEY = keyFile.replace('.txt', '');
+          const host = new URL(SITE).host;
+          const keyBody = await (await fetch(`${SITE}/${KEY}.txt`)).text();
+          if (keyBody.trim() !== KEY) { console.log(`Key file not live at ${SITE}/${KEY}.txt yet; skipping`); process.exit(0); }
+          const locs = (xml) => [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+          const seen = new Set();
+          const urls = [];
+          const queue = [`${SITE}/sitemap.xml`];
+          while (queue.length) {
+            const res = await fetch(queue.shift());
+            if (!res.ok) continue;
+            const xml = await res.text();
+            for (const u of locs(xml)) {
+              if (seen.has(u)) continue;
+              seen.add(u);
+              if (/<sitemapindex/i.test(xml)) queue.push(u);
+              else if (new URL(u).host === host) urls.push(u);
+            }
+          }
+          if (!urls.length) { console.log('No URLs in the live sitemap'); process.exit(1); }
+          const res = await fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body: JSON.stringify({ host, key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: urls.slice(0, 10000) }),
+          });
+          console.log(`IndexNow HTTP ${res.status} for ${urls.length} URLs on ${host}`);
+          if (res.status >= 400) process.exit(1);
+          JS
+          node indexnow.mjs
