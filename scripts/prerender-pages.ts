@@ -166,6 +166,7 @@ function landingBody(p: MarketingPage): string {
       if (s.paragraphs) out += s.paragraphs.map((x) => `<p>${esc(x)}</p>`).join("");
       if (s.bullets) out += list(s.bullets);
       if (s.steps) out += `<ol>${s.steps.map((st) => `<li><strong>${esc(st.title)}.</strong> ${esc(st.body)}</li>`).join("")}</ol>`;
+      if (s.links) out += `<ul>${s.links.map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join("")}</ul>`;
       return out;
     })
     .join("");

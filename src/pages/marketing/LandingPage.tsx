@@ -1,11 +1,11 @@
 /**
  * Search landing pages for studio owners (/studio-app, /yoga-studio-software,
- * /class-booking-software). Copy and structure come from
+ * /class-booking-software) and decision pages (/mindbody-alternatives). Copy and structure come from
  * src/content/marketing/pages.ts; scripts/prerender-pages.ts writes the same
  * content as static HTML for crawlers. Look: docs/design/DESIGN_SYSTEM.md.
  */
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SEOHead } from "@/components/seo/SEOHead";
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import { StudioAppBadge } from "@/components/marketing/StudioAppBadge";
@@ -79,6 +79,23 @@ export default function LandingPage({ route }: { route: string }) {
             <div className={s.paragraphs?.length || s.bullets ? "mt-6" : ""}>
               <RuledList items={s.steps.map((st) => ({ title: st.title, body: st.body }))} />
             </div>
+          )}
+          {s.links && (
+            <ul className="mt-5 flex flex-col gap-2">
+              {s.links.map((l) => (
+                <li key={l.href}>
+                  {l.href.startsWith("/") ? (
+                    <Link to={l.href} className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-plum">
+                      {l.label} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                    </Link>
+                  ) : (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-plum">
+                      {l.label} <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
         </Section>
       ))}

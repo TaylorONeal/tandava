@@ -7,6 +7,7 @@ tags: ["pricing", "mindbody", "payments", "economics", "studio software"]
 author: "Tandava Team"
 authorTitle: "Studio Growth"
 date: 2026-06-18
+updated: 2026-12-18
 draft: false
 ---
 
@@ -24,89 +25,106 @@ yourself.
 
 ## The honest caveat on every number here
 
-Most of these vendors gate their real "studio" pricing behind a demo, stack
-add-ons that move the true number a lot, and run promos that change monthly.
-Payment-processing rates in particular are often quoted only on request. Where a
-figure is secondhand (a review site, an operator report), we say so. **Treat
-published numbers as a floor, not a quote, and confirm anything material with the
-vendor before you sign.**
+Prices on this page were last read on **December 18, 2026**, each from the
+vendor's own pricing page, linked below. Most of these vendors price their
+fuller studio plans in a demo, stack add-ons that move the true number a lot,
+and change promotions often. Where a vendor publishes no figure, we write "not
+published" rather than repeat a number from a review site. **Treat published
+numbers as a floor, not a quote, and confirm anything material with the vendor
+before you sign.**
 
-## The quick comparison
+## The quick comparison, as of December 18, 2026
 
-"Cut" = any platform take-rate on transactions, *on top of* card processing.
+"Cut" = any platform fee on transactions, *on top of* standard card processing.
 Entry prices are the lowest published monthly figure; real spend is usually
-higher once tiers and add-ons stack.
+higher once tiers and add-ons stack. For reference, Stripe's standard US online
+card rate is 2.9% plus 30 cents per transaction
+([stripe.com/pricing](https://stripe.com/pricing)).
 
-| Platform | Model | Entry / month | Platform cut on transactions | Transparency |
+| Platform | Model | Entry / month | Platform cut or card fee | Published? |
 |---|---|---|---|---|
-| Mindbody | Sales-led tiers, per location | ~$99 (Starter) | Marketplace 20%, capped $30, **new-client discovery only** | Low |
-| Arketa | Public solo tiers; studio demo-gated | $49 (annual) | 3% on every transaction + Stripe | High (solo) |
-| Momence | Flat fee + tiered revenue-share | $0 / $60 / $199 | 5% free / 2.5% Pro / 0% Custom (+~1% over Stripe) | Medium |
-| WellnessLiving | Public flat tiers per location | $69 (Starter) | None | High |
-| Vagaro | Per bookable calendar | ~$24–30 (1 calendar) | None | Highest |
-| Glofox | Sales-led, quote-gated, per location | "from $99" | Reported surcharge over Stripe | Lowest |
-| Walla | Public flat tiers, per location | $220 (Starter) | None (pure Stripe pass-through) | High |
-| Tandava | Open source, self-hosted | $0 software | None (no platform exists) | Fully open |
+| Mindbody | Tiers, per location | From $79 (Starter) | $0.10 to $0.30 per transaction on Mindbody Payments, plus a rate not listed; 20% of a new client's first app purchase, capped at $30 | Entry tier only |
+| Arketa | Lite public; Core and The Bundle priced in a demo | $59 (Lite, billed monthly) | Lite: card fees from 5.9% + 30¢. Core and Bundle: from 2.9% + 30¢, "no added transaction fee" | Lite only |
+| Momence | Custom package | Not published | Not published | No |
+| WellnessLiving | Public tiers | $69 (Starter; $62 billed annually) | Processing rate not published | Yes |
+| Vagaro | Per bookable calendar | Not re-checked in December 2026 | Not re-checked | See vendor |
+| Glofox | Public tiers | $275 (Essential; $99 a month for the first year for new studios) | Processing billed on top; rate not published | Yes |
+| Walla | Public tiers, per location, 1-year minimum | From $299 (Core) | Processing rate not published | Yes |
+| Punchpass | Public tiers, month to month | $59 (Grow) | "Zero add-on processing fees" (Stripe) | Yes |
+| Tandava, hosted beta | Flat, per location | $29 | None; Stripe's fee from the studio's own Stripe account | Yes |
+| Tandava, self-hosted | Open source (AGPL-3.0) | No software fee; you pay for hosting | None | Fully open |
 
 Verify before relying on any cell. Sources are linked per platform below.
 
-## The per-platform detail (public figures)
+## The per-platform detail (public figures, read December 18, 2026)
 
-- **Mindbody** — Starter ~$99/mo, charged **per location**; higher tiers
-  (Accelerate, Ultimate, Ultimate Plus) are widely reported at ~$259–699+ but are
-  secondhand/sales-led, not official. Processing ~2.99% + $0.30 card-present,
-  ~3.5% online. Branded app and livestream/on-demand are add-ons. 12–24 month
-  auto-renewing terms are widely reported.
-  ([pricing](https://www.mindbodyonline.com/business/pricing),
-  [marketplace fees](https://support.mindbodyonline.com/s/article/217038307-What-are-Marketing-Platform-fees),
-  [fee breakdown — Gymdesk](https://gymdesk.com/blog/mindbody-fees))
-- **Arketa** — public solo tiers $49 / $83 / $124 (billed annually); studio tiers
-  are "book a demo." A **3% Arketa fee on every transaction** sits on top of
-  Stripe (~6% all-in on solo plans). Month-to-month unless you opt into annual.
+- **Mindbody**: Starter from $79 a month **per location**. Accelerate and
+  Ultimate show no price ("Let's talk"); Enterprise is custom. Mindbody Payments
+  charges a rate the pricing page does not list, plus $0.10 to $0.30 per
+  transaction. The Mindbody app takes 20% of a new client's first purchase,
+  capped at $30. Data transfer: "fees may apply." The page does not state a
+  contract length or a free trial.
+  ([mindbodyonline.com/business/pricing](https://www.mindbodyonline.com/business/pricing))
+- **Arketa**: Lite is $59 a month billed monthly, with a 7-day free trial (annual
+  billing gives "2 months free"). Core and The Bundle are priced in a demo and
+  renew annually. Card fees start at 5.9% + 30¢ on Lite and at 2.9% + 30¢ on
+  Core and The Bundle, which list "no added transaction fee." A branded member
+  app is an add-on on Lite and Core and included in The Bundle.
   ([arketa.com/pricing](https://www.arketa.com/pricing))
-- **Momence** — the lower your monthly fee, the higher the cut: Basic free (5%),
-  Pro $60 (2.5%), Custom $199 (0% platform fee). A +~1% over standard Stripe is
-  widely reported. Operators report $250–2,000+/mo once add-ons and locations
-  stack (secondhand). ([momence.com/pricing](https://momence.com/pricing))
-- **WellnessLiving** — Starter $69 / Business $199 / BusinessPro $349, Enterprise
-  custom; **no transaction revenue-share**. Livestream (FitLIVE) and on-demand
-  (FitVID) are flat add-ons. Free onboarding + 2 free data migrations; 15% off
-  for veterans and registered non-profits.
+- **Momence**: no plan names, prices or fee percentages on its pricing pages;
+  they ask you to "unlock your custom pricing package." Earlier figures quoted
+  around the web are secondhand, so we no longer print them.
+  ([momence.com/pricing](https://momence.com/pricing))
+- **WellnessLiving**: Starter $69 a month ($62 billed annually), Business $199,
+  BusinessPro $349, Enterprise "Call us." Free setup and data migration. API
+  access is $19 a month. The page lists no processing rate and does not say
+  whether prices are per location.
   ([wellnessliving.com/pricing](https://www.wellnessliving.com/pricing/))
-- **Vagaro** — the most transparent: priced **per bookable calendar**, ~$24–30
-  for one, scaling to ~$84/mo at 7+. No transaction cut. Branded app $100 one-time
-  + $100/mo. ([vagaro.com/pro/pricing](https://www.vagaro.com/pro/pricing))
-- **Glofox (ABC Glofox)** — sales-led, quote-gated, per location; advertised
-  "from $99/mo" with no published tiers. A platform surcharge over Stripe is
-  reported but not officially published. One widely cited operator complaint is a
-  ~70% mid-contract price increase (secondhand — we flag it as an operator report,
-  not an established fact). ([glofox.com/plans](https://www.glofox.com/plans/))
-- **Walla** — public flat tiers per location: Starter $220 / Core $320 (annual) /
-  Pro ~$557–599. **Pure Stripe pass-through** (2.9% + $0.30, no markup). Branded
-  app $149/mo (US only), included in Pro. Free data migration.
+- **Vagaro**: priced per bookable calendar. We did not re-read Vagaro's prices
+  in December 2026, so we have taken our June figures out; check its page
+  directly. ([vagaro.com/pro/pricing](https://www.vagaro.com/pro/pricing))
+- **Glofox**: Essential $275 a month ($99 a month for the first year for new
+  studios), Boost $375, Elite $625, with a demo to start. Processing fees are
+  "billed on top of your subscription"; the rate is not published.
+  ([glofox.com/plans](https://www.glofox.com/plans/))
+- **Walla**: Core from $299 a month, Pro from $499, Scale from $749, **per
+  location**, with a "1-year minimum contract, billed monthly, with 1-, 2- or
+  3-year term options." A branded member app is an add-on on Core and included
+  in Pro and Scale. Migration help is available (price not listed). The page
+  lists no processing rate.
   ([hellowalla.com/us/pricing](https://www.hellowalla.com/us/pricing))
-- **Tandava (open source — ours)** — the software is free (AGPL-3.0); there's no
-  platform cut and no app-store cut because there's nothing in the middle taking a
-  percentage. Your real costs are infrastructure (Supabase free tier to ~$25/mo
-  for small studios), Stripe at standard rates, hosting (often free), and **your
-  own time** to deploy and maintain it. It's a V1 alpha reference implementation,
-  not a managed service. ([github.com/TaylorONeal/tandava](https://github.com/TaylorONeal/tandava))
+- **Punchpass**: Grow $59 a month, Flow $99, Pro $149, month to month, with a
+  14-day free trial. Payments run on Stripe with "zero add-on processing fees."
+  ([punchpass.com/llms.txt](https://punchpass.com/llms.txt))
+- **Tandava, hosted beta (ours)**: $29 a month per location, with no cut of
+  studio payments. Card payments run on Stripe Connect through each studio's
+  own Stripe account, so Stripe's fee is the only other cost. Beta pricing:
+  studios write to hello@purafieldstudio.com to start.
+  ([yoga studio software](/yoga-studio-software),
+  [Mindbody alternatives](/mindbody-alternatives))
+- **Tandava, self-hosted (ours)**: the same code, open source under AGPL-3.0.
+  There is no software fee and no platform cut. Your real costs are
+  infrastructure (database and hosting), Stripe at standard rates, and **your
+  own time** to deploy, back up and maintain it.
+  ([github.com/TaylorONeal/tandava](https://github.com/TaylorONeal/tandava))
 
 ## How it adds up at scale
 
-A no-cut, public-tier platform charges a flat fee plus card processing, full
-stop. A revenue-share platform changes the math: on **$20,000/mo in card sales**,
-Momence's free-tier 5% would take ~$1,000/mo, and Arketa's flat 3% ~$600/mo on
-solo plans — on top of Stripe. At three locations, almost every hosted platform
-charges per location, so a $320 tier becomes ~$960/mo before add-ons. Vagaro
-(per bookable calendar) and Tandava (self-hosted, locations are row-level
-isolation in one deployment) are the structural outliers.
+A platform with no added cut charges a subscription plus card processing, and
+that's it. An added fee changes the math: on **$20,000 a month in card sales**,
+Arketa Lite's card fee (from 5.9% + 30¢) costs about $600 a month more than
+Stripe's standard 2.9% + 30¢, arithmetic on list prices only. Locations multiply
+too: Mindbody and Walla price per location, so Walla's $299 Core becomes $897 a
+month at three locations before add-ons. Tandava's hosted beta is per location
+as well ($87 a month for three); self-hosted, locations are row-level isolation
+in one deployment.
 
 **Rule of thumb:** flat per-location pricing is predictable and rewards
-high-volume studios, because cost doesn't grow with revenue. Revenue-share feels
-cheap at low volume and gets expensive as you grow — the opposite of what a
-scaling business wants. Mindbody sits apart: its cut is tied to *discovery*, not
-volume, which is the most defensible model of all — if the discovery is real.
+high-volume studios, because cost doesn't grow with revenue. A percentage on
+every transaction feels cheap at low volume and gets expensive as you grow, the
+opposite of what a growing business wants. Mindbody's marketplace fee sits
+apart: it is tied to *discovery*, not volume, which is the most defensible
+model of all, if the discovery is real.
 
 ## The big-ticket problem: workshops, trainings, retreats
 
@@ -205,12 +223,12 @@ arithmetic is in [what a yoga studio actually makes](/blog/yoga-studio-profit-an
 Our honest opinion, offered to help — **not legal or financial advice**, and we'd
 recommend your own counsel review any contract.
 
-- **Public information only**, linked and checked June 2026; secondhand,
-  estimated, or sales-gated figures are labeled as such.
+- **Vendors' own pages only** for prices, linked and read December 18, 2026.
+  Where a vendor publishes no figure, we say so.
 - **Numbers drift** — promos, tiers, and processing rates change monthly. Treat
   published figures as a floor and confirm with the vendor.
-- **We make one of these** (Tandava, open source), so we have a bias and disclose
-  it.
+- **We make one of these** (Tandava: hosted beta, and open source to run
+  yourself), so we have a bias and disclose it.
 
 All product names and trademarks belong to their respective owners; we are not
 affiliated with, endorsed by, or partnered with any platform mentioned. Found

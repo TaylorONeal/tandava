@@ -74,6 +74,10 @@ writing a dedicated piece on implementation types and realistic timelines; for
 now, treat migration effort as a real line item in your decision, not an
 afterthought.
 
+If you're on Mindbody and weighing a move, our page on
+[Mindbody alternatives for small yoga studios](/mindbody-alternatives) lays out
+the options, their published prices, and what moves across to Tandava today.
+
 ## The landscape, in one line each
 
 A neutral orientation (depth and opinion come in the

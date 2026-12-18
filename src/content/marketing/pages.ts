@@ -33,6 +33,14 @@ export interface MarketingSection {
   bullets?: string[];
   /** Ordered steps, rendered as a numbered list. */
   steps?: { title: string; body: string }[];
+  /** Source or follow-up links, rendered as a list under the section. */
+  links?: MarketingLink[];
+}
+
+export interface MarketingLink {
+  /** A site path ("/blog/...") or a full https URL for an outside source. */
+  href: string;
+  label: string;
 }
 
 export interface MarketingFaq {
@@ -56,6 +64,8 @@ export interface MarketingPage {
   ogImage: string;
   /** True for the page about the iPhone app itself. */
   isAppPage?: boolean;
+  /** Last fact check (YYYY-MM-DD), for pages that quote other vendors' prices. */
+  updated?: string;
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -357,10 +367,138 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       ],
       ogImage: "/og-image.png",
     },
+    mindbodyAlternativesPage(),
   ];
 }
 
 export const LANDING_ROUTES = ["/studio-app", "/yoga-studio-software", "/class-booking-software"] as const;
+
+/**
+ * Decision pages: landing pages that compare Tandava with named vendors. They
+ * are the only marketing pages allowed to print another vendor's price, and
+ * only with the date it was read and a link to that vendor's own pricing page.
+ */
+export const DECISION_ROUTES = ["/mindbody-alternatives"] as const;
+
+// ---------------------------------------------------------------------------
+// Decision pages (see DECISION_ROUTES)
+// ---------------------------------------------------------------------------
+
+/**
+ * Date every competitor price on the decision pages was read, each from the
+ * vendor's own pricing page. Re-read them all before changing this date.
+ */
+export const COMPETITOR_PRICES_CHECKED = { iso: "2026-12-18", label: "December 18, 2026" } as const;
+
+const asOf = `as of ${COMPETITOR_PRICES_CHECKED.label}`;
+
+/**
+ * /mindbody-alternatives. Facts: competitor prices from each vendor's own
+ * pricing page (links below); benchmark from
+ * src/content/blog/studio-software-market-benchmark-2026.md; switching scope
+ * from src/content/help.ts id "switching". The contract term, cancellation
+ * terms and any price lock for beta studios are not decided, so this page
+ * says nothing about them.
+ */
+function mindbodyAlternativesPage(): MarketingPage {
+  return {
+    route: "/mindbody-alternatives",
+    title: "Mindbody alternatives for small yoga studios",
+    description:
+      "Leaving Mindbody? Compare staying, moving to Arketa, Walla or Momence, or Tandava at $29 a month per location. Prices checked December 18, 2026.",
+    eyebrow: "Switching from Mindbody",
+    h1: "Mindbody alternatives for small yoga studios",
+    intro: [
+      `Small yoga studios leaving Mindbody usually want a lower monthly bill, no added cut of card payments, and their client list in hand. As of ${COMPETITOR_PRICES_CHECKED.label}, Mindbody's entry plan starts at $79 a month per location, and Mindbody Payments adds $0.10 to $0.30 per transaction on top of its card rate. Tandava's hosted beta is $29 a month per location, takes no cut, and imports a Mindbody client list from a CSV export today.`,
+    ],
+    sections: [
+      {
+        heading: "Your options, and who each one fits",
+        bullets: [
+          "Stay on Mindbody if new clients find you through the Mindbody app. Its consumer marketplace sends you people who have never heard of your studio, and Tandava has nothing like it yet.",
+          "Move to an established platform such as Arketa, Walla, Momence or Mariana Tek if you want a mature product with a longer feature list. These are where the studios in our benchmark went when they left Mindbody.",
+          "Pick a lower-cost tool with a published monthly price, such as Punchpass, if price matters most and you want to see it before any sales call.",
+          "Try Tandava if you run one or two rooms and need a class schedule, packs, memberships, online booking, card payments and check-in, at $29 a month per location with no cut of your payments.",
+        ],
+      },
+      {
+        heading: `What each option costs, ${asOf}`,
+        paragraphs: [
+          "Each figure below was read from the vendor's own pricing page. Prices change, so check the linked page before you decide. Where a vendor does not publish a number, we say so rather than repeat one from a review site.",
+        ],
+        bullets: [
+          "Mindbody: Starter from $79 a month per location. Accelerate and Ultimate are priced on a sales call. Mindbody Payments adds $0.10 to $0.30 per transaction on top of a rate the page does not list. A new client's first purchase through the Mindbody app costs 20%, capped at $30. Moving your data out: the page says fees may apply.",
+          "Arketa: Lite is $59 a month, with card fees from 5.9% plus 30 cents. Core and The Bundle are priced in a demo, with card fees from 2.9% plus 30 cents.",
+          "Walla: Core from $299 a month per location, with a one-year minimum contract. Pro is from $499 and Scale from $749.",
+          "Momence: no public price. Its pricing page asks you to request a custom package.",
+          "Punchpass: plans from $59 a month, month to month, with no add-on processing fee.",
+          "Tandava: $29 a month per location during the beta. No platform cut. Card payments run through your own Stripe account, so Stripe's own fee is the only other cost. For reference, Stripe's standard US online card rate is 2.9% plus 30 cents.",
+        ],
+        links: [
+          { href: "https://www.mindbodyonline.com/business/pricing", label: "Mindbody pricing" },
+          { href: "https://www.arketa.com/pricing", label: "Arketa pricing" },
+          { href: "https://www.hellowalla.com/us/pricing", label: "Walla pricing" },
+          { href: "https://momence.com/pricing", label: "Momence pricing" },
+          { href: "https://punchpass.com/llms.txt", label: "Punchpass plans" },
+          { href: "https://stripe.com/pricing", label: "Stripe pricing" },
+        ],
+      },
+      {
+        heading: "Where studios that left Mindbody went",
+        paragraphs: [
+          "In June 2026 we checked the live booking link of 301 independent studios. We found 12 documented platform switches. Nine left Mindbody and three left WellnessLiving. None moved toward Mindbody, and none moved to Tandava.",
+          "The 12 landed on Arketa (4), Mariana Tek (4), Walla (3) and Momence (1). Twelve is a floor, not a rate: it only counts switches that left a public trail.",
+        ],
+        links: [{ href: "/blog/studio-software-market-benchmark-2026", label: "The 301-studio benchmark, with every switch listed" }],
+      },
+      {
+        heading: "What moves across to Tandava today",
+        paragraphs: [
+          "Your client list. Export it from Mindbody as a CSV file and import it into Tandava. The same import reads exports from Momence, Walla, Arketa, WellnessLiving or any spreadsheet.",
+          "Not yet: attendance and transaction history, class pack balances, active memberships with their renewal dates, marketing opt-ins, and cards on file. Those are planned, not live. Until they are, plan how to carry over members who still have a pack balance or an active membership.",
+          "Your old provider may charge for an export or need notice to release cards on file. Ask Mindbody before you set a switch date.",
+        ],
+      },
+      {
+        heading: "What Mindbody does that Tandava does not",
+        paragraphs: [
+          "Mindbody's consumer app puts your classes in front of people looking for a class nearby. For a studio that fills classes that way, the 20% first-purchase fee, capped at $30, can be worth paying. Tandava has no marketplace like that live today.",
+        ],
+      },
+      {
+        heading: "What Tandava covers today",
+        paragraphs: ["Each of these works on the hosted product now:"],
+        bullets: WEB_FEATURES,
+      },
+      {
+        heading: "What is still to come",
+        paragraphs: [
+          "Tandava is new. We are onboarding our first studios in Austin and working with each owner directly.",
+          COMING_LINE,
+        ],
+      },
+      {
+        heading: "Try it before you decide",
+        paragraphs: [
+          `Look around a demo studio first. When you are ready, set up your studio on the web. ${BETA_PRICE.line} ${BETA_PRICE.contact}`,
+        ],
+        links: [
+          { href: "/demo", label: "Look around a demo studio" },
+          { href: "/yoga-studio-software", label: "Yoga studio software for small studios" },
+        ],
+      },
+    ],
+    faq: [],
+    related: [
+      { to: "/blog/studio-software-pricing-and-what-the-cut-buys", label: "What studio software costs, and what the cut buys" },
+      { to: "/blog/how-to-choose-studio-software", label: "How to choose studio software" },
+      { to: "/blog/discovery-platforms-vs-your-own-funnel", label: "Discovery platforms vs your own funnel" },
+      { to: "/class-booking-software", label: "Online class booking" },
+    ],
+    ogImage: "/og-image.png",
+    updated: COMPETITOR_PRICES_CHECKED.iso,
+  };
+}
 
 export function landingPageFor(route: string, live: boolean = STUDIO_APP_LIVE): MarketingPage | undefined {
   return landingPages(live).find((p) => p.route === route);
