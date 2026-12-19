@@ -1,0 +1,5 @@
+# Known false positive: scripts/asc/internal_testers.py line 34 builds the PEM wrapper
+# ("-----BEGIN PRIVATE KEY-----" + body + "-----END...") around a key read from a file or
+# env var at run time. No key is in the repo. The finding comes from an old branch merge
+# commit that a pull request scan reads with -m.
+621eaeade9379260b2605d8e0443a69c4ab4fc6c:scripts/asc/internal_testers.py:private-key:34
