@@ -1,0 +1,39 @@
+name: Fake-fix guard
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  warn:
+    if: >-
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+        github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Scan comment for download-and-execute patterns
+        id: scan
+        env:
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -qiE \
+            'invoke-expression|\biex\b|downloadstring|downloadfile|certutil[[:space:]]+-urlcache|bitsadmin|curl[^|]*\|[[:space:]]*(sh|bash)|wget[^|]*\|[[:space:]]*(sh|bash)|powershell.*(-enc|-encodedcommand|-windowstyle[[:space:]]+hidden)|syslog\.sbs'; then
+            echo "hit=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Warn once, without quoting the command
+        if: steps.scan.outputs.hit == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body \
+            "Warning: the comment above contains a download-and-execute shell pattern from a non-maintainer account. Do not run commands from issue comments. Real fixes ship as commits or releases in this repo. Maintainers: please hide the comment as abuse and report the account."
