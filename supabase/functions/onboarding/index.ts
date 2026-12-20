@@ -136,7 +136,7 @@ async function buildStatus(db: SupabaseClient, studioId: string | undefined) {
     db.from("studio_staff")
       .select("profile_id, role, profiles(first_name, last_name, display_name)")
       .eq("studio_id", studioId).eq("is_active", true),
-    db.from("locations").select("address_line1, rooms, is_primary").eq("studio_id", studioId),
+    db.from("locations").select("name, address_line1, rooms, is_primary").eq("studio_id", studioId),
   ]);
 
   const studio = studioRes.data;
@@ -180,6 +180,8 @@ async function buildStatus(db: SupabaseClient, studioId: string | undefined) {
           pageLive: studio.page_live,
           address: (locationsRes.data ?? []).find((l) => l.is_primary)?.address_line1
             ?? locationsRes.data?.[0]?.address_line1 ?? null,
+          locationName: (locationsRes.data ?? []).find((l) => l.is_primary)?.name
+            ?? locationsRes.data?.[0]?.name ?? null,
         }
       : null,
     completedSteps: (progress?.completed_steps ?? []).map(toClientKey),
@@ -664,7 +666,10 @@ serve(async (req) => {
           .maybeSingle();
         const row = {
           studio_id: studioId,
-          name: "Main Location",
+          // Owner-typed (or pre-filled from StudioGoUp, then confirmed): one line, 80 characters.
+          name: [...String(f.locationName ?? "")]
+            .map((ch) => (ch.charCodeAt(0) < 32 || ch.charCodeAt(0) === 127 ? " " : ch))
+            .join("").replace(/\s+/g, " ").trim().slice(0, 80) || "Main Location",
           address_line1: f.address ?? null,
           rooms,
           amenities,

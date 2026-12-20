@@ -15,11 +15,15 @@ import { api, isBackendConfigured } from "@/lib/backend";
 import { Textarea } from "@/components/ui/textarea";
 import { TimeZoneSelect } from "@/components/time/TimeZoneSelect";
 import { localTimeZone } from "@/lib/time/timeZones";
+import {
+  applyPrefill, clearPrefill, clearStashedPrefill, importHref, parseOnboardingPrefill, platformLabel,
+  prefillFromStored, readStashedPrefill, stashPrefill, withoutPrefillParams, type OnboardingPrefill, type PrefillField,
+} from "@/lib/onboardingPrefill";
 import { Link } from "react-router-dom";
 import {
   Building2, MapPin, Palette, Tag, CalendarClock, DollarSign, Users,
   ShieldCheck, Upload, CreditCard, Rocket, Check, ChevronRight,
-  SkipForward, ExternalLink, CheckCircle2, Circle, Plus, Trash2, Loader2,
+  SkipForward, ExternalLink, CheckCircle2, Circle, Plus, Trash2, Loader2, Sparkles,
 } from "lucide-react";
 
 const STEPS = [
@@ -37,6 +41,14 @@ const STEPS = [
 ] as const;
 
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+const PREFILL_FIELD_LABELS: Record<PrefillField, string> = {
+  studioName: "studio name", timezone: "time zone", locationName: "location name",
+};
+
+/** "a", "a and b", "a, b and c". */
+const listOf = (items: string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 
 /** Where in-progress answers live so a refresh (or a lost session) can resume. */
 const DRAFT_KEY = "tandava:onboarding-draft";
@@ -56,6 +68,7 @@ interface OnboardingStatus {
   studio?: {
     name?: string; description?: string; timezone?: string; currency?: string;
     primaryColor?: string; secondaryColor?: string; discoverable?: boolean; pageLive?: boolean; address?: string;
+    locationName?: string | null;
   } | null;
   completedSteps?: string[];
   currentStep?: string;
@@ -149,6 +162,15 @@ export default function Onboarding() {
   const [offerings, setOfferings] = useState<{ id: string; name: string }[]>([]);
   const [teachers, setTeachers] = useState<{ id: string; name: string }[]>([]);
   const [rooms, setRooms] = useState<string[]>([]);
+  // Studio details carried in from StudioGoUp (lib/onboardingPrefill.ts). `incoming` is
+  // read from the URL or the sign-up stash; it is applied once the server restore says
+  // there is no studio yet. `prefill` is what was applied, for the note and Clear button.
+  const [incoming, setIncoming] = useState<OnboardingPrefill | null>(null);
+  const [prefill, setPrefill] = useState<OnboardingPrefill | null>(null);
+  const [prefillFilled, setPrefillFilled] = useState<PrefillField[]>([]);
+  // Field keys the owner's saved draft already holds: a pre-fill never overrides them.
+  const draftKeysRef = useRef<Set<string>>(new Set());
+  const [draftLoaded, setDraftLoaded] = useState(false);
 
   const set = (key: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF((p) => ({ ...p, [key]: e.target.value }));
@@ -164,11 +186,16 @@ export default function Onboarding() {
   // restored on top of the draft below.
   // -------------------------------------------------------------------------
   useEffect(() => {
+    // Marked loaded however this ends (no draft, a draft, or a corrupt one).
+    setDraftLoaded(true);
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
       if (!raw) return;
       const draft = JSON.parse(raw);
-      if (draft.f) setF((p) => ({ ...p, ...draft.f }));
+      if (draft.f && typeof draft.f === "object") {
+        draftKeysRef.current = new Set(Object.keys(draft.f));
+        setF((p) => ({ ...p, ...draft.f }));
+      }
       if (typeof draft.memberUnlimited === "boolean") setMemberUnlimited(draft.memberUnlimited);
       if (typeof draft.discoverable === "boolean") setDiscoverable(draft.discoverable);
       if (typeof draft.pageLive === "boolean") setPageLive(draft.pageLive);
@@ -196,6 +223,7 @@ export default function Onboarding() {
           DRAFT_KEY,
           JSON.stringify({
             f, memberUnlimited, discoverable, pageLive, staffList,
+            prefill, prefillFilled,
             step: STEPS[step].key,
             done: [...done].map((i) => STEPS[i].key),
           }),
@@ -205,7 +233,63 @@ export default function Onboarding() {
       }
     }, 400);
     return () => clearTimeout(timer);
-  }, [f, memberUnlimited, discoverable, pageLive, staffList, step, done]);
+  }, [f, memberUnlimited, discoverable, pageLive, staffList, step, done, prefill, prefillFilled]);
+
+  // -------------------------------------------------------------------------
+  // Pre-fill from StudioGoUp. The link's params win over the stash; both are
+  // validated (lib/onboardingPrefill.ts). The params come off the URL at once,
+  // so a reload or a shared link never applies them twice.
+  // -------------------------------------------------------------------------
+  useEffect(() => {
+    const fromUrl = parseOnboardingPrefill(searchParams);
+    if (fromUrl) {
+      stashPrefill(fromUrl);
+      setSearchParams(withoutPrefillParams(searchParams), { replace: true });
+    }
+    // A draft that already shows a pre-fill note keeps it; the stash is only for a first visit.
+    let draftHasPrefill = false;
+    try { draftHasPrefill = Boolean(JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "{}")?.prefill); } catch { /* no draft */ }
+    const found = fromUrl ?? (draftHasPrefill ? null : readStashedPrefill());
+    if (found) setIncoming(found);
+    else if (draftHasPrefill) {
+      try {
+        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "{}");
+        const restored = prefillFromStored(draft.prefill);
+        if (restored) {
+          setPrefill(restored);
+          const keys: PrefillField[] = ["studioName", "timezone", "locationName"];
+          setPrefillFilled(Array.isArray(draft.prefillFilled) ? keys.filter((k) => draft.prefillFilled.includes(k)) : []);
+        }
+      } catch { /* corrupt draft: no note */ }
+    }
+    // Read once on arrival.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    // Wait for the draft and the server restore, so `f` already holds what the owner had.
+    if (!incoming || restoring || !draftLoaded) return;
+    // Pre-fill is for setting up a new studio. An owner who already has one resumes as is.
+    if (!studioId) {
+      const chose = new Set(draftKeysRef.current.has("timezone") ? ["timezone"] : []);
+      const r = applyPrefill(f, incoming, chose);
+      setF(r.fields);
+      setPrefillFilled(r.filled);
+      setPrefill(incoming);
+    }
+    clearStashedPrefill();
+    setIncoming(null);
+    // `f` is read once, at the moment the pre-fill lands.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [incoming, restoring, draftLoaded, studioId]);
+
+  const handleClearPrefill = () => {
+    if (!prefill) return;
+    setF((p) => clearPrefill(p, prefill, prefillFilled, { timezone: localTimeZone() }));
+    setPrefill(null);
+    setPrefillFilled([]);
+    clearStashedPrefill();
+  };
 
   const applyStatus = useCallback((status: OnboardingStatus, restoreCursor: boolean) => {
     setStudioId(status.studioId ?? null);
@@ -225,6 +309,7 @@ export default function Onboarding() {
         primaryColor: s.primaryColor ?? p.primaryColor,
         secondaryColor: s.secondaryColor ?? p.secondaryColor,
         address: p.address ?? s.address ?? "",
+        locationName: p.locationName ?? s.locationName ?? "",
       }));
       if (typeof s.discoverable === "boolean") setDiscoverable(s.discoverable);
       // Before the first launch the switch keeps its default (on); after it, show the saved state.
@@ -418,6 +503,12 @@ export default function Onboarding() {
       );
       case 1: return (
         <StepCard title="Location" desc="Where is your studio located?">
+          <Field label="Location Name" id="locationName" placeholder="Main Location" value={f.locationName ?? ""} onChange={set("locationName")} />
+          {prefill && prefill.locations.length > 1 && (
+            <p className="text-xs text-muted-foreground" data-testid="prefill-other-locations">
+              Setup creates your first location. From StudioGoUp you also have: {prefill.locations.slice(1).join(", ")}.
+            </p>
+          )}
           <Field label="Street Address" id="address" placeholder="123 Main St, Austin, TX 78704" value={f.address ?? ""} onChange={set("address")} />
           <Field label="Rooms (comma-separated)" id="rooms" placeholder="Main Studio, Hot Room" value={f.rooms ?? ""} onChange={set("rooms")} />
           <Field label="Amenities" id="amenities" placeholder="Showers, Mat Rentals, Changing Rooms, Lockers" value={f.amenities ?? ""} onChange={set("amenities")} />
@@ -534,8 +625,11 @@ export default function Onboarding() {
       case 8: return (
         <StepCard title="Import Existing Data" desc="Migrate students, schedules, and memberships from another platform">
           <p className="text-sm text-muted-foreground">If you have existing data from Mindbody, Momoyoga, or another platform, you can import it now or come back later. Completing an import checks this step off automatically.</p>
+          {platformLabel(prefill) && (
+            <p className="text-sm" data-testid="prefill-platform">You told StudioGoUp you use {platformLabel(prefill)}.</p>
+          )}
           <Button variant="outline" asChild>
-            <Link to="/manage/import"><ExternalLink className="h-4 w-4 me-2" />Go to Import Tool</Link>
+            <Link to={importHref(prefill)}><ExternalLink className="h-4 w-4 me-2" />Go to Import Tool</Link>
           </Button>
         </StepCard>
       );
@@ -648,6 +742,15 @@ export default function Onboarding() {
           </div>
           {/* Step content */}
           <div className="flex-1 min-w-0 space-y-4">
+            {prefill && prefillFilled.length > 0 && (
+              <div role="status" data-testid="prefill-note" className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 sm:flex-row sm:items-center">
+                <Sparkles className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
+                <p className="flex-1 text-sm">
+                  We brought over your {listOf(prefillFilled.map((k) => PREFILL_FIELD_LABELS[k]))} from StudioGoUp. Check them and change anything before you save.
+                </p>
+                <Button variant="ghost" size="sm" onClick={handleClearPrefill}>Clear these</Button>
+              </div>
+            )}
             <div className="flex items-center gap-2">
               <Badge variant="outline" className="text-xs">Step {step + 1} of {STEPS.length}</Badge>
               {done.has(step) && <Badge className="text-xs bg-primary/10 text-primary border-primary/20">Completed</Badge>}

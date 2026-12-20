@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useMyAdminStudio } from "@/hooks/useAttribution";
 import { useState, useCallback } from "react";
@@ -93,7 +93,12 @@ export default function ImportManage() {
   const live = !isDemoMode;
   const { data: studio } = useMyAdminStudio();
   const [step, setStep] = useState<ImportStep>("source");
-  const [selectedSource, setSelectedSource] = useState<ImportSource | "">("");
+  // ?source=mindbody (from the setup wizard) preselects a platform this tool reads; anything else is ignored.
+  const [searchParams] = useSearchParams();
+  const [selectedSource, setSelectedSource] = useState<ImportSource | "">(() => {
+    const wanted = searchParams.get("source");
+    return sourceOptions.find((o) => o.value === wanted)?.value ?? "";
+  });
   const [selectedImportType, setSelectedImportType] = useState("");
   const [fileName, setFileName] = useState("");
   const [fileSize, setFileSize] = useState(0);
