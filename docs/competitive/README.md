@@ -7,6 +7,7 @@ Competitor briefs for Tandava. One file per competitor, named after the company.
 | Competitor | Type | Verdict | Last updated |
 |---|---|---|---|
 | [Mangomint](MANGOMINT.md) | Adjacent (appointment-first salon/spa/medspa) | Not a direct competitor. Design benchmark and flank threat. | 2026-10-07 |
+| [Vibefam](VIBEFAM.md) | Direct boutique studio management | HIGH threat. Published tiers, migration, success manager, read-only MCP. Booking plan included. | 2026-12-20 |
 
 ### Not yet written
 
