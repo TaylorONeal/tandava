@@ -25,6 +25,7 @@ Rules:
 | Owner | `/for-studios` → Start your studio → register (owner copy, terms only, no student waiver) → confirm email → sign in (owner copy) → `/manage/onboarding` |
 | Student | `/discover` → class → studio page → book → sign up at last step (`?next=` returns to the class) → Find a class / add details |
 | Self-hoster | `/open-source` → GitHub → DEPLOYMENT.md |
+| Owner from StudioGoUp | StudioGoUp's upgrade card → `/auth/register?intent=studio&next=/manage/onboarding?from=studiogoup&studio_name=…&location=…&time_zone=…&platform=…` → same owner flow. The wizard fills studio name, time zone and first location name (only into empty fields, never over a studio that already exists), notes any other locations and the booking platform, and offers "Clear these". Params are validated in `src/lib/onboardingPrefill.ts` and a copy is kept in localStorage for a day so a later confirm on the same browser still finds it. |
 
 Code: `src/lib/audience.ts` (intent), `src/components/layout/MarketingShell.tsx` (shared nav), `src/pages/ForStudios.tsx`, `src/pages/OpenSource.tsx`.
 
