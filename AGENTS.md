@@ -6,6 +6,12 @@ More detail for agents lives in [`docs/ai-agents/`](docs/ai-agents/AGENTS.md), i
 
 ---
 
+## Cleanup you can't do
+
+Any time you find cleanup you can't do yourself (a stray branch, a repo setting, a console click, anything your tools refuse), record it on the maintainer's cleanup list in the same session, with the exact fix. Never leave it only in a chat reply or PR comment. If you can't reach that list, put the item in your report or PR description so someone who can will add it.
+
+---
+
 ## Project Overview
 
 Tandava is an **open-source studio management platform** for yoga, pilates, and movement studios. It handles scheduling, memberships, payments, and operations.
