@@ -1,1 +1,27 @@
-name: Bug report\ndescription: Report a bug. Maintainers never ask you to run shell commands from issue comments; real fixes ship as commits or releases in this repo.\ntitle: "[Bug] "\nlabels: [bug]\nbody:\n  - type: markdown\n    attributes:\n      value: |\n        **Security note:** Do not run commands pasted in issue comments, even if they quote your exact error. Maintainers never ask users to run shell commands from comments. Real fixes ship as commits or releases in this repo.\n  - type: textarea\n    id: what-happened\n    attributes:\n      label: What happened?\n      description: What did you expect, and what happened instead?\n    validations:\n      required: true\n  - type: textarea\n    id: steps\n    attributes:\n      label: Steps to reproduce\n    validations:\n      required: true\n  - type: textarea\n    id: environment\n    attributes:\n      label: Environment\n      description: OS, browser/app version, and any relevant configuration.\n
+name: Bug report
+description: Report a bug. Maintainers never ask you to run shell commands from issue comments; real fixes ship as commits or releases in this repo.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Security note:** Do not run commands pasted in issue comments, even if they quote your exact error. Maintainers never ask users to run shell commands from comments. Real fixes ship as commits or releases in this repo.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser/app version, and any relevant configuration.
