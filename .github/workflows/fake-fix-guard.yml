@@ -2,9 +2,9 @@ name: Fake-fix guard
 
 on:
   issue_comment:
-    types: [created]
+    types: [created, edited]
   pull_request_review_comment:
-    types: [created]
+    types: [created, edited]
 
 permissions:
   issues: write
@@ -22,9 +22,14 @@ jobs:
         id: scan
         env:
           BODY: ${{ github.event.comment.body }}
+          OLD_BODY: ${{ github.event.changes.body.from }}
+          ACTION: ${{ github.event.action }}
         run: |
-          if printf '%s' "$BODY" | grep -qiE \
-            'invoke-expression|\biex\b|downloadstring|downloadfile|certutil[[:space:]]+-urlcache|bitsadmin|curl[^|]*\|[[:space:]]*(sh|bash)|wget[^|]*\|[[:space:]]*(sh|bash)|powershell.*(-enc|-encodedcommand|-windowstyle[[:space:]]+hidden)|syslog\.sbs'; then
+          PATTERN='invoke-expression|\biex\b|downloadstring|downloadfile|certutil[[:space:]]+-urlcache|bitsadmin|curl[^|]*\|[[:space:]]*(sh|bash)|wget[^|]*\|[[:space:]]*(sh|bash)|powershell.*(-enc|-encodedcommand|-windowstyle[[:space:]]+hidden)|syslog\.sbs'
+          # On an edit, warn only if the old text did not already match (one warning per comment).
+          if [ "$ACTION" = "edited" ] && printf '%s' "$OLD_BODY" | grep -qiE "$PATTERN"; then
+            echo "hit=false" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$BODY" | grep -qiE "$PATTERN"; then
             echo "hit=true" >> "$GITHUB_OUTPUT"
           else
             echo "hit=false" >> "$GITHUB_OUTPUT"
