@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { isStudioAppLive, studioAppAvailability } from "../../config/studioApp";
+import { existsSync } from "node:fs";
+import { isStudioAppLive, STUDIO_APP, studioAppAvailability } from "../../config/studioApp";
 import {
   BETA_PRICE,
   COMING_LINE,
@@ -30,6 +31,22 @@ describe("studio app launch flag", () => {
   it("only puts install links in structured data once live", () => {
     expect(studioAppLd(SITE, false)).not.toHaveProperty("installUrl");
     expect(studioAppLd(SITE, true)).toHaveProperty("installUrl");
+  });
+});
+
+describe("store badges", () => {
+  it("serves both from this site, so another host can't break the buttons", () => {
+    for (const url of [STUDIO_APP.badgeUrl, STUDIO_APP.playBadgeUrl]) {
+      expect(url).toMatch(/^\/badges\/[a-z-]+\.svg$/);
+      expect(existsSync(`public${url}`)).toBe(true);
+    }
+  });
+
+  it("names both stores once live, and never calls the app iPhone only", () => {
+    expect(studioAppAvailability(true)).toBe("On the App Store and Google Play");
+    const t = allText([homeContent(true), ...LANDING_ROUTES.map((r) => landingPageFor(r, true))]);
+    expect(t).not.toMatch(/iphone only|iphone app|for iphone(?! and android)|your iphone/i);
+    expect(studioAppLd(SITE, true)).toMatchObject({ operatingSystem: "iOS, Android" });
   });
 });
 

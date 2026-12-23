@@ -21,7 +21,7 @@ export const SUPPORT_ITEMS: SupportItem[] = [
   },
   {
     q: "The scanner won't open",
-    a: "Tandava Studio needs camera access to scan passes. Turn it on in Settings > Tandava Studio > Camera on your iPhone. You can always check people in from the class roster instead.",
+    a: "Tandava Studio needs camera access to scan passes. Turn it on in Settings > Tandava Studio > Camera on your iPhone, or Settings > Apps > Tandava Studio > Permissions on Android. You can always check people in from the class roster instead.",
   },
   {
     q: "The scan says check-in isn't open",

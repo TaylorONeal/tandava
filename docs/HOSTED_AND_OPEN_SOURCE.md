@@ -22,7 +22,7 @@ The hosted service adds operations, not features: a production database with row
 
 It never adds code that self-hosters can't run. If the hosted product needs a feature, the feature lands in this repo. Operator-only material, such as production SQL handoffs in `scripts/db/prod/` and store build workflows in `codemagic.yaml`, is in the repo too. It's specific to the hosted deployment's accounts, but it doesn't change what the software does.
 
-The name "Tandava Studio" and the store listings belong to the hosted service. A self-hosted copy of the staff app should ship under its own name and bundle ID (see the Android dev ID rule in [AGENTS.md](../AGENTS.md)).
+The name "Tandava Studio" and the store listings belong to the hosted service. A self-hosted copy of the staff app should ship under its own name and bundle ID (see the Android dev ID rule in [AGENTS.md](../AGENTS.md)). The App Store and Google Play badges in `public/badges` are Apple and Google artwork under their own terms, not the AGPL.
 
 ## What is live versus demo
 

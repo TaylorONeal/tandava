@@ -1,10 +1,11 @@
 /**
- * Tandava Studio, the staff app (iPhone). One switch for launch day.
+ * Tandava Studio, the staff app (iPhone and Android). One switch for launch day.
  *
- * While the app is in review, every page shows "Coming soon to the App Store".
- * On launch day set VITE_STUDIO_APP_LIVE=true in Vercel (Production and
- * Preview) and redeploy. The site, the prerendered HTML, llms.txt and the
- * structured data then all show the official App Store badge and link.
+ * VITE_STUDIO_APP_LIVE=true shows the official App Store and Google Play badges
+ * and links on the site, the prerendered HTML, llms.txt and the structured
+ * data. Without it every page says "Coming soon to the App Store". The hosted
+ * site's build turns it on (scripts/build-vercel.mjs); self-hosted copies stay
+ * off, since the app only works with the hosted backend.
  *
  * Read by the browser (import.meta.env) and by the postbuild scripts
  * (process.env), so keep this file free of browser-only imports.
@@ -13,16 +14,23 @@
 /** App Store Connect record "Tandava Studio", Apple ID 6831459731. */
 export const STUDIO_APP_APPLE_ID = "6831459731";
 
+/** Google Play package. The listing is public since Nov 19, 2026. */
+export const STUDIO_APP_PLAY_PACKAGE = "com.tandava.studio";
+
 export const STUDIO_APP = {
   name: "Tandava Studio",
-  platform: "iPhone",
+  platform: "iPhone and Android",
   appStoreUrl: `https://apps.apple.com/app/id${STUDIO_APP_APPLE_ID}`,
+  playUrl: `https://play.google.com/store/apps/details?id=${STUDIO_APP_PLAY_PACKAGE}`,
   /**
-   * Apple's own hosted badge (Apple Marketing Tools). Apple asks that the
-   * badge is used unaltered and only once the app is on the App Store.
+   * Official store artwork, served from this site so a vendor's image host
+   * can't break the download buttons. Both stores ask that a badge is used
+   * unaltered and only for an app that is on that store.
    */
-  badgeUrl: "https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us",
+  badgeUrl: "/badges/app-store.svg",
   badgeAlt: "Download on the App Store",
+  playBadgeUrl: "/badges/google-play.svg",
+  playBadgeAlt: "Get it on Google Play",
 } as const;
 
 /** Pure, so the browser and the build scripts read the flag the same way. */
@@ -57,5 +65,5 @@ export function studioAppBannerContent(pathname: string, live: boolean, nativeAp
 
 /** The one line every page uses for the app's availability. */
 export function studioAppAvailability(live: boolean = STUDIO_APP_LIVE): string {
-  return live ? "On the App Store for iPhone" : "Coming soon to the App Store";
+  return live ? "On the App Store and Google Play" : "Coming soon to the App Store";
 }

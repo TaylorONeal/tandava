@@ -56,7 +56,7 @@ export default function ScanCheckin() {
       {!allowed ? (
         <p role="alert" className="mt-8 rounded-2xl border p-5">Scanning is for studio staff. Ask the studio owner to add you as front desk or teacher.</p>
       ) : !canScanPasses() ? (
-        <p role="note" className="mt-8 rounded-2xl border p-5">Scanning works in the Tandava Studio app on iPhone. On the web, check people in from the class roster.</p>
+        <p role="note" className="mt-8 rounded-2xl border p-5">Scanning works in the Tandava Studio app on iPhone and Android. On the web, check people in from the class roster.</p>
       ) : (
         <>
           <div aria-live="polite" className="mt-8 min-h-48">

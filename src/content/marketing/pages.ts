@@ -69,19 +69,21 @@ export interface MarketingPage {
 }
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+/** The app in a sentence: both platforms once the App Store switch is on. */
+const ourApp = (live: boolean) => (live ? "our app for iPhone and Android" : "our iPhone app");
 
-/** "coming soon to the App Store" or "on the App Store for iPhone". */
+/** "coming soon to the App Store" or "on the App Store and Google Play". */
 export function appStatusPhrase(live: boolean = STUDIO_APP_LIVE): string {
   return lower(studioAppAvailability(live));
 }
 
-/** What the iPhone app does. Only what Tandava Studio 1.0 does (PR 113 scope). */
+/** What the staff app does. Only what Tandava Studio 1.0 does (PR 113 scope). */
 export const STUDIO_APP_FEATURES = [
   "Scan a member's check-in pass with the camera. A green card and a short buzz confirm it.",
   "Check people in from the class roster when they don't have their pass.",
   "See today's classes, and the next two weeks of what you teach.",
   "Move a weekly class or change a price without opening a laptop.",
-  "Share your booking link from the iPhone share sheet.",
+  "Share your booking link from your phone's share menu.",
 ];
 
 /** What owners run on the web. Each line is live on the hosted product. */
@@ -125,11 +127,11 @@ export function homeContent(live: boolean = STUDIO_APP_LIVE) {
     route: "/",
     title: "Studio software for yoga and pilates studios",
     description: live
-      ? "Set up your yoga, pilates or barre studio on the web: schedule, packs, memberships and booking. Staff check members in with the Tandava Studio iPhone app."
+      ? "Set up your yoga, pilates or barre studio on the web: schedule, packs, memberships and booking. Staff check members in with the Tandava Studio app."
       : "Set up your yoga, pilates or barre studio on the web: schedule, packs, memberships and booking. A staff check-in app for iPhone is coming soon.",
     eyebrow: "For yoga, pilates and movement studios",
     h1: "Set up your studio on the web. Check people in from your phone.",
-    intro: `Tandava runs your class schedule, class packs, memberships and online booking. You set it up here, in your browser. Your front desk and teachers check members in at the door with ${STUDIO_APP.name}, our iPhone app, ${appStatusPhrase(live)}.`,
+    intro: `Tandava runs your class schedule, class packs, memberships and online booking. You set it up here, in your browser. Your front desk and teachers check members in at the door with ${STUDIO_APP.name}, ${ourApp(live)}, ${appStatusPhrase(live)}.`,
     finePrint: `No card needed to set up. ${BETA_PRICE.line} ${BETA_PRICE.contact}`,
     steps: [
       {
@@ -151,7 +153,7 @@ export function homeContent(live: boolean = STUDIO_APP_LIVE) {
     },
     appCard: {
       heading: `In the app, for the door`,
-      body: `${STUDIO_APP.name} for iPhone is for owners, front desk staff and teachers. Staff sign in with the account their studio invited.`,
+      body: `${STUDIO_APP.name}${live ? " for iPhone and Android" : " for iPhone"} is for owners, front desk staff and teachers. Staff sign in with the account their studio invited.`,
     },
     pilot: {
       heading: "We are starting with a few studios",
@@ -183,13 +185,13 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       isAppPage: true,
       title: "Tandava Studio: check-in app for yoga studios",
       description: live
-        ? "Scan members in at the door with your iPhone camera, check in from the roster and run today's classes. Free for studios on Tandava."
+        ? "Scan members in at the door with your phone's camera, check in from the roster and run today's classes. Free for studios on Tandava."
         : "Scan members in at the door with your iPhone camera, check in from the roster and run today's classes. Coming soon to the App Store.",
-      eyebrow: `${STUDIO_APP.name} for iPhone`,
+      eyebrow: `${STUDIO_APP.name} for ${live ? STUDIO_APP.platform : "iPhone"}`,
       h1: "Check members in at the door with your phone.",
       intro: [
         `${STUDIO_APP.name} is the staff app for studios that run on Tandava. Point the camera at a member's check-in pass and they're in. No pass? Tap their name on the roster.`,
-        `It's free, it's for iPhone, and it's ${status}.`,
+        live ? `It's free, and it's ${status}.` : `It's free, it's for iPhone, and it's ${status}.`,
       ],
       sections: [
         { heading: "What it does", bullets: STUDIO_APP_FEATURES },
@@ -221,7 +223,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
         },
         {
           q: "Is there an Android version?",
-          a: "Not yet. Tandava Studio is iPhone only for now. On any other device, staff can check people in from the class roster in a web browser.",
+          a: `Yes. ${STUDIO_APP.name} is on Google Play${live ? " and the App Store" : `, and the iPhone version is ${status}`}. On any other device, staff can check people in from the class roster in a web browser.`,
         },
         {
           q: "Do members need the app?",
@@ -245,7 +247,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
       route: "/yoga-studio-software",
       title: "Yoga studio software for small, independent studios",
       description:
-        "Schedule, class packs, memberships, online booking and check-in for small yoga studios. Set it up on the web; staff check people in from an iPhone app.",
+        "Schedule, class packs, memberships, online booking and check-in for small yoga studios. Set it up on the web; staff check people in from an app on their phone.",
       eyebrow: "Yoga studio software",
       h1: "Yoga studio software for small, independent studios",
       intro: [
@@ -263,7 +265,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
         {
           heading: "Run the door from your phone",
           paragraphs: [
-            `${STUDIO_APP.name}, our iPhone app for owners, front desk and teachers, scans members' check-in passes and checks people in from the roster. It is ${status}. Until then, check-in works from the roster in a browser.`,
+            `${STUDIO_APP.name}, our app for owners, front desk and teachers, scans members' check-in passes and checks people in from the roster. It is ${status}. ${live ? "On any other device" : "Until then"}, check-in works from the roster in a browser.`,
           ],
         },
         {
@@ -341,7 +343,7 @@ export function landingPages(live: boolean = STUDIO_APP_LIVE): MarketingPage[] {
           heading: "At the door",
           paragraphs: [
             live
-              ? `Every booking comes with a check-in pass. Your staff scan it with ${STUDIO_APP.name}, our iPhone app, or check people in from the roster.`
+              ? `Every booking comes with a check-in pass. Your staff scan it with ${STUDIO_APP.name}, ${ourApp(live)}, or check people in from the roster.`
               : `Today your staff check people in from the class roster. With ${STUDIO_APP.name}, our iPhone app ${status}, each booking also gets a check-in pass they scan at the door.`,
           ],
         },

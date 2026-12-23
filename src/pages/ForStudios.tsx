@@ -4,7 +4,7 @@
  *
  * Audience: a studio owner or manager deciding whether to run their studio on
  * the hosted Tandava. Three things must land in the first screen: you sign up
- * on the web, staff use the Tandava Studio iPhone app at the door, and open
+ * on the web, staff use the Tandava Studio app at the door, and open
  * source exists for those who want it (one block, below the fold).
  *
  * Copy lives in src/content/marketing/pages.ts so the prerendered HTML and

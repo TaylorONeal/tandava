@@ -54,6 +54,10 @@ describe("classifyLink", () => {
       event: "store_click",
       params: { store: "google_play", app: "tandava_studio" },
     });
+    expect(classifyLink("https://play.google.com/store/apps/details?id=com.tandava.studio&referrer=x", "tandavastudio.com")).toEqual({
+      event: "store_click",
+      params: { store: "google_play", app: "tandava_studio" },
+    });
   });
   it("names outbound and contact clicks, ignores internal links", () => {
     expect(classifyLink("https://github.com/x", "tandavastudio.com")?.event).toBe("outbound_click");

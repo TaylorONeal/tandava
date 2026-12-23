@@ -22,7 +22,7 @@
  * No names, emails, ids or free text go into any of them.
  */
 
-import { STUDIO_APP_APPLE_ID } from "../../config/studioApp";
+import { STUDIO_APP_APPLE_ID, STUDIO_APP_PLAY_PACKAGE } from "../../config/studioApp";
 import type { WebAnalyticsConfig } from "../../config/analytics";
 import { trackFunnel } from "../funnel";
 import { sanitizeUrl } from "./landing";
@@ -137,7 +137,7 @@ export function classifyLink(href: string, pageHost: string, opts: { playStudioP
   }
   if (u.host === "play.google.com") {
     const pkg = u.searchParams.get("id") ?? "";
-    const app = opts.playStudioPackage && pkg === opts.playStudioPackage ? "tandava_studio" : "tandava";
+    const app = pkg === (opts.playStudioPackage || STUDIO_APP_PLAY_PACKAGE) ? "tandava_studio" : "tandava";
     return { event: "store_click", params: { store: "google_play", app } };
   }
   if (u.host === pageHost) return null;
