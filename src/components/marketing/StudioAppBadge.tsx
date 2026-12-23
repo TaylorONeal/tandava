@@ -7,7 +7,8 @@
  * The switch is VITE_STUDIO_APP_LIVE (src/config/studioApp.ts).
  *
  * The App Store link carries campaign tags (pt, ct, mt) when a provider token
- * is configured and the Play link carries utm tags in its referrer, with the visitor's original campaign when there is one
+ * is configured, and the Play link carries utm tags in its referrer. Both use
+ * the visitor's original campaign when there is one
  * (src/lib/analytics/storeLinks.ts). Clicks are counted as store_click.
  */
 import { useMemo } from "react";
