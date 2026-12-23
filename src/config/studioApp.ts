@@ -1,10 +1,11 @@
 /**
  * Tandava Studio, the staff app (iPhone and Android). One switch for launch day.
  *
- * While the app is in review, every page shows "Coming soon to the App Store".
- * VITE_STUDIO_APP_LIVE=true turns the store buttons on. The hosted site's build
- * sets it (scripts/build-vercel.mjs); self-hosted copies stay off. The site, the prerendered HTML, llms.txt and the
- * structured data then all show the official App Store badge and link.
+ * VITE_STUDIO_APP_LIVE=true shows the official App Store and Google Play badges
+ * and links on the site, the prerendered HTML, llms.txt and the structured
+ * data. Without it every page says "Coming soon to the App Store". The hosted
+ * site's build turns it on (scripts/build-vercel.mjs); self-hosted copies stay
+ * off, since the app only works with the hosted backend.
  *
  * Read by the browser (import.meta.env) and by the postbuild scripts
  * (process.env), so keep this file free of browser-only imports.
