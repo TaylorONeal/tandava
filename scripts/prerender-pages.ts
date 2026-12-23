@@ -133,7 +133,7 @@ const SITE_NAV = `<nav aria-label="Site"><ul>
 
 function appStatusHtml(): string {
   return live
-    ? `<p><a href="${esc(STUDIO_APP.appStoreUrl)}">Download ${esc(STUDIO_APP.name)} on the App Store</a></p>`
+    ? `<p><a href="${esc(STUDIO_APP.appStoreUrl)}">Download ${esc(STUDIO_APP.name)} on the App Store</a> or <a href="${esc(STUDIO_APP.playUrl)}">get it on Google Play</a></p>`
     : `<p>${esc(STUDIO_APP.name)}: ${esc(studioAppAvailability(false))}.</p>`;
 }
 
@@ -189,11 +189,11 @@ export function llmsTxt(): string {
   const pages = landingPages(live);
   return `# Tandava
 
-> Tandava is studio management software for yoga, pilates and movement studios: class schedule, drop-ins, class packs, memberships, online booking and check-in. Studio owners sign up and run their studio on the web at ${SITE_URL}. Staff check members in at the door with ${STUDIO_APP.name}, an iPhone app (${appStatusPhrase(live)}). The code is open source under AGPL-3.0.
+> Tandava is studio management software for yoga, pilates and movement studios: class schedule, drop-ins, class packs, memberships, online booking and check-in. Studio owners sign up and run their studio on the web at ${SITE_URL}. Staff check members in at the door with ${STUDIO_APP.name}, ${live ? "an app for iPhone and Android" : "an iPhone app"} (${appStatusPhrase(live)}). The code is open source under AGPL-3.0.
 
 Key facts:
-- Owners create their studio on the web only: ${SITE_URL}/auth/register?intent=studio. The iPhone app has no sign-up; staff sign in with the email their studio invited.
-- ${STUDIO_APP.name} (iPhone, free${live ? "" : `, ${appStatusPhrase(live)}). What it will do at launch`}${live ? ")" : ""}: ${STUDIO_APP_FEATURES.join(" ")}${live ? ` App Store: ${STUDIO_APP.appStoreUrl}` : ""}
+- Owners create their studio on the web only: ${SITE_URL}/auth/register?intent=studio. The app has no sign-up; staff sign in with the email their studio invited.
+- ${STUDIO_APP.name} (${live ? STUDIO_APP.platform : "iPhone"}, free${live ? "" : `, ${appStatusPhrase(live)}). What it will do at launch`}${live ? ")" : ""}: ${STUDIO_APP_FEATURES.join(" ")}${live ? ` App Store: ${STUDIO_APP.appStoreUrl} Google Play: ${STUDIO_APP.playUrl}` : ""}
 - On the web: ${WEB_FEATURES.map((f) => f.charAt(0).toLowerCase() + f.slice(1)).join("; ")}.
 - ${COMING_LINE}
 - Students book on the studio's booking page in a phone browser. No student app is needed.

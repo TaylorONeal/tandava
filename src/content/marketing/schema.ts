@@ -60,7 +60,7 @@ export function webAppLd(siteUrl: string) {
   };
 }
 
-/** The iPhone staff app. Install links only once it is on the App Store. */
+/** The staff app. Install links only once it is on the App Store. */
 export function studioAppLd(siteUrl: string, live: boolean) {
   return {
     "@context": "https://schema.org",
@@ -70,12 +70,16 @@ export function studioAppLd(siteUrl: string, live: boolean) {
     description:
       "Staff app for studios on Tandava: scan members' check-in passes with the camera, check in from the class roster, see today's classes and share the booking link.",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "iOS",
+    operatingSystem: live ? "iOS, Android" : "iOS",
     url: `${siteUrl}/studio-app`,
     publisher: { "@id": `${siteUrl}/#organization` },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     ...(live
-      ? { installUrl: STUDIO_APP.appStoreUrl, downloadUrl: STUDIO_APP.appStoreUrl, sameAs: [STUDIO_APP.appStoreUrl] }
+      ? {
+          installUrl: [STUDIO_APP.appStoreUrl, STUDIO_APP.playUrl],
+          downloadUrl: STUDIO_APP.appStoreUrl,
+          sameAs: [STUDIO_APP.appStoreUrl, STUDIO_APP.playUrl],
+        }
       : { releaseNotes: "Coming soon to the App Store.", identifier: `id${STUDIO_APP_APPLE_ID}` }),
   };
 }

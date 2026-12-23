@@ -385,7 +385,7 @@ Two teacher-facing companions to Tandava, each usable on its own.
 | [ai-yoga](https://github.com/TaylorONeal/ai-yoga) | Individual teachers: bios, class reconstruction, feedback, practice logs | [Open the toolkit](https://tayloroneal.github.io/ai-yoga/) |
 | CueCraft | Teachers planning and cueing classes | [cuecraftyoga.com](https://cuecraftyoga.com) |
 
-Mobile apps are in review, not yet on the App Store or Google Play. The web apps above work today.
+The Tandava Studio staff app is on the [App Store](https://apps.apple.com/app/id6831459731) and [Google Play](https://play.google.com/store/apps/details?id=com.tandava.studio).
 
 ## More from me
 
