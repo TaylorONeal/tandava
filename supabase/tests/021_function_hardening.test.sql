@@ -27,3 +27,27 @@ BEGIN
                      AND has_function_privilege('authenticated', 'book_free_class(uuid)', 'EXECUTE'),
                      'HARD-03', 'book_free_class is signed-in only');
 END $$;
+
+DO $$
+DECLARE g boolean; em text;
+BEGIN
+  SELECT email INTO em FROM profiles WHERE id = pg_temp.id('student_a1');
+  -- GUEST-ID-01..03 (00056): only a guest nobody has signed in to counts as a guest.
+  UPDATE profiles SET is_guest = TRUE WHERE id = pg_temp.id('student_a1');
+  UPDATE auth.users SET encrypted_password = NULL, last_sign_in_at = NULL WHERE id = pg_temp.id('student_a1');
+  SELECT is_guest INTO g FROM get_profile_identity_by_email(upper(em));
+  PERFORM pg_temp.ok(g IS TRUE, 'GUEST-ID-01', 'unclaimed guest with no password and no sign-in is a guest');
+
+  UPDATE auth.users SET last_sign_in_at = NOW() WHERE id = pg_temp.id('student_a1');
+  SELECT is_guest INTO g FROM get_profile_identity_by_email(em);
+  PERFORM pg_temp.ok(g IS FALSE, 'GUEST-ID-02', 'a guest someone signed in to (for example with Google) is an account');
+
+  UPDATE auth.users SET last_sign_in_at = NULL, encrypted_password = 'x' WHERE id = pg_temp.id('student_a1');
+  SELECT is_guest INTO g FROM get_profile_identity_by_email(em);
+  PERFORM pg_temp.ok(g IS FALSE, 'GUEST-ID-03', 'a guest with a password is an account');
+
+  PERFORM pg_temp.ok(has_function_privilege('service_role', 'get_profile_identity_by_email(text)', 'EXECUTE')
+                     AND NOT has_function_privilege('authenticated', 'get_profile_identity_by_email(text)', 'EXECUTE')
+                     AND NOT has_function_privilege('anon', 'get_profile_identity_by_email(text)', 'EXECUTE'),
+                     'GUEST-ID-04', 'identity lookup stays service-role only');
+END $$;

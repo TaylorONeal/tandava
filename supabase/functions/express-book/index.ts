@@ -62,6 +62,7 @@ import {
   decideExpressBooking,
   rejectMessage,
   guestFieldMessage,
+  treatAsExistingAccount,
   type ExpressGuest,
   type ExpressOccurrence,
 } from "../../../src/lib/booking/express.ts";
@@ -179,8 +180,9 @@ async function createGuestIdentity(
   if (authError || !created?.user) {
     // A race with a concurrent claim on the same address lands here; resolve to
     // the identity that won rather than failing the booking.
+    // Only an unclaimed guest; a claimed account is never booked into here.
     const existing = await findProfileByEmail(db, guest.email);
-    if (existing) return { profileId: existing.id };
+    if (existing?.is_guest) return { profileId: existing.id };
     return { error: authError?.message ?? "Could not create guest account" };
   }
 
@@ -475,10 +477,21 @@ serve(async (req) => {
 
     // --- 4. Establish the facts the decision needs ------------------------
     const existingProfile = await findProfileByEmail(db, guest.email);
-    // A guest profile is NOT an "existing account": it has no password, so there
-    // is nothing to protect and no sign-in the visitor could complete. Only a
-    // claimed account diverts to the emailed link.
-    const accountExists = Boolean(existingProfile && !existingProfile.is_guest);
+    // An unclaimed guest (no password, never signed in) who already belongs to
+    // this studio is booked directly. Anyone else with a profile, including a
+    // guest from another studio, gets the emailed link: booking would add
+    // them to this studio, whose staff could then see their profile.
+    let memberOfStudio: boolean | null = false;
+    if (existingProfile?.is_guest) {
+      const { data: member, error: memberError } = await db
+        .from("studio_members")
+        .select("profile_id")
+        .eq("studio_id", studioId)
+        .eq("profile_id", existingProfile.id)
+        .maybeSingle();
+      memberOfStudio = memberError ? null : Boolean(member);
+    }
+    const accountExists = treatAsExistingAccount(existingProfile, memberOfStudio);
 
     let alreadyClaimed = false;
     if (existingProfile) {
