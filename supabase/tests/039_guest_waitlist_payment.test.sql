@@ -35,4 +35,11 @@ BEGIN
   UPDATE offerings SET drop_in_price_cents = 0 WHERE id = 'bbbbbbbb-2000-0000-0000-000000000001';
   f := create_guest_booking(pg_temp.id('occ_b_open'), pg_temp.id('student_b1'), NULL);
   PERFORM pg_temp.ok(f.status::text = 'confirmed', 'GWP-05', 'free class guest booking is confirmed');
+
+  -- GWP-06: checked-in guests count toward capacity, so a free claim cannot overbook.
+  UPDATE class_occurrences SET capacity = 1 WHERE id = pg_temp.id('occ_b_open');
+  UPDATE bookings SET status = 'checked_in' WHERE id = f.id;
+  INSERT INTO auth.users (id, email) VALUES ('b2000000-0000-0000-0000-0000000000b2', 'student-b2@test.dev');
+  g := create_guest_booking(pg_temp.id('occ_b_open'), 'b2000000-0000-0000-0000-0000000000b2', NULL);
+  PERFORM pg_temp.ok(g.status::text = 'waitlisted', 'GWP-06', 'checked-in seat counts toward capacity, got ' || g.status::text);
 END $$;

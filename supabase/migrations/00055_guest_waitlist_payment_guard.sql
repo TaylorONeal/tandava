@@ -4,7 +4,7 @@
 -- Until that flow exists, a guest booking with no pack, membership or
 -- transaction stays on the waitlist for a priced class. Free classes (no price
 -- or price 0) and paid bookings are unchanged. create_guest_booking also
--- counts live seat holds, matching book_class.
+-- counts checked-in guests and live seat holds, matching book_class.
 
 -- True when this booking has nothing that pays for a priced class.
 CREATE OR REPLACE FUNCTION booking_lacks_payment(p_booking_id UUID)
@@ -117,7 +117,8 @@ BEGIN
     v_held := held_seats(p_occurrence_id, NULL);
   END IF;
 
-  IF NOT v_unpaid AND v_occ.booked_count + v_held < v_occ.capacity THEN
+  IF NOT v_unpaid
+     AND COALESCE(v_occ.booked_count, 0) + COALESCE(v_occ.checked_in_count, 0) + v_held < v_occ.capacity THEN
     v_status := 'confirmed';
   ELSE
     v_status := 'waitlisted';
