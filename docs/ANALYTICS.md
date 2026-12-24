@@ -73,6 +73,7 @@ Retention (D1, D7, D30) comes from `app_opened` cohorts in PostHog; cohorts, fun
 - **Consent Mode v2**: default `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization` denied in the EEA, UK and Switzerland (`CONSENT_REGIONS`); elsewhere analytics granted, ads always denied. A small Allow / No thanks notice shows only when the browser time zone starts with `Europe/`; the choice is kept in `tandava.analytics_consent`.
 - **Self-exclusion**: `?notrack=1` on any page turns website and product analytics off in that browser; `?track=1` turns them back on. `/privacy` has the same switch for visitors.
 - **Events** (GA4 and Vercel): `store_click` (`store`, `app`, `placement`, `page_path`), `outbound_click` (`host`), `contact_click` (`method`). `placement` comes from a `data-placement` attribute or the page region (`header`, `menu`, `footer`, `body`).
+- **Sister app links** in the marketing footer (`src/config/sisterApps.ts`, hosted site only) arrive as `outbound_click` with `placement` `more_from_purafield`. They carry `utm_source=tandava_site&utm_medium=referral&utm_campaign=tandava_more_from_purafield`.
 
 The site's CSP already allows this (`script-src 'self' https:`, `connect-src https:`); no inline script is used.
 
