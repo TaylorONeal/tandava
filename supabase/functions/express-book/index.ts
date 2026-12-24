@@ -55,6 +55,7 @@ import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supa
 import { emailProviderReady, sendEmail } from "../email/provider.ts";
 import { signOptInConfirm } from "../../../src/lib/marketing/unsubscribeToken.ts";
 import { renderOptInConfirmEmail } from "../../../src/lib/marketing/optInEmail.ts";
+import { clientIp } from "../../../src/lib/net/clientIp.ts";
 import Stripe from "https://esm.sh/stripe@14?target=deno";
 
 import {
@@ -117,8 +118,7 @@ async function sha256Hex(input: string): Promise<string> {
  */
 async function hashIp(req: Request): Promise<string | null> {
   if (!ipSalt) return null;
-  const fwd = req.headers.get("x-forwarded-for") ?? "";
-  const ip = fwd.split(",")[0].trim();
+  const ip = clientIp(req.headers);
   if (!ip) return null;
   return await sha256Hex(`${ipSalt}:${ip}`);
 }
