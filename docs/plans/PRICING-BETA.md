@@ -16,6 +16,17 @@ studios to contact us to start.
 The copy lives in one place: `BETA_PRICE` in `src/content/marketing/pages.ts`. The
 home page, landing pages, demo FAQ, prerendered HTML and llms.txt read it.
 
+## Beta terms (draft, pending the maintainer's decision)
+
+- **Month to month.** Studios are invoiced by hand each month during beta, so
+  there is no minimum term and no fee to leave.
+- **Price hold:** a beta studio keeps $29 a month per location for 12 months from
+  its start date.
+- Not promised: a full data export (export is not built; client CSV import is).
+
+Options considered: month to month with no price hold; a 12-month minimum like
+Walla's; $29 for life for founding studios. Copy lives in `BETA_PRICE.contact`.
+
 ## How the number was picked
 
 Entry price for one location, checked November 27, 2026:
