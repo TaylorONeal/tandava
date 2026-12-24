@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifyLink } from "@/lib/analytics/web";
+import { classifyLink } from "../lib/analytics/web";
 import { SHOW_SISTER_APPS, SISTER_APPS } from "./sisterApps";
 
 describe("sister apps", () => {
