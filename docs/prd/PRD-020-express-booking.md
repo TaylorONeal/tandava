@@ -103,8 +103,10 @@ state. It emails a signed continue link to that address and answers "check your 
 
 This is the one place the feature is deliberately slower than Mangomint. The alternative, booking
 into a matched account on an anonymous request, means a public form can create charges and
-commitments in someone else's name. A guest profile (no password) is not an "existing account" for
-this rule: there is nothing to protect and no sign-in the visitor could complete.
+commitments in someone else's name. An unclaimed guest profile (no password, never signed in) that
+already belongs to this studio is not an "existing account" for this rule. A guest of another studio
+is: booking would add them to this studio, whose staff could then see their profile. A guest who has
+signed in (for example with Google or Apple) is an account too (00056).
 
 **Accepted, named leak:** a visitor can tell a known address from an unknown one by whether they get
 a booking or an email. Eliminating that would mean removing instant guest booking, which is the

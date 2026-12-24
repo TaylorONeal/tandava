@@ -15,7 +15,7 @@ DO $$ BEGIN EXECUTE format('ALTER DATABASE %I SET search_path = "$user", public,
 CREATE TABLE IF NOT EXISTS auth.users (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   email text, encrypted_password text, raw_user_meta_data jsonb DEFAULT '{}'::jsonb,
-  created_at timestamptz DEFAULT now()
+  created_at timestamptz DEFAULT now(), last_sign_in_at timestamptz
 );
 CREATE OR REPLACE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
 $$ SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid $$;

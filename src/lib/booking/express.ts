@@ -260,6 +260,23 @@ export interface ExpressContext {
   alreadyClaimed: boolean;
 }
 
+/**
+ * Whether an existing profile must be treated as an account (emailed link,
+ * no booking). Only an unclaimed guest who already belongs to this studio may
+ * be booked anonymously: booking makes the person a member of the studio, and
+ * the studio's staff can then see their profile, so a guest from another
+ * studio is never added by a public form. A failed membership lookup
+ * (`memberOfStudio` null) counts as an account.
+ */
+export function treatAsExistingAccount(
+  profile: { is_guest: boolean } | null,
+  memberOfStudio: boolean | null,
+): boolean {
+  if (!profile) return false;
+  if (!profile.is_guest) return true;
+  return memberOfStudio !== true;
+}
+
 export type ExpressDecision =
   | {
       action: "book";
