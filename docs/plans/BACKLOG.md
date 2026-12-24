@@ -2,7 +2,10 @@
 
 Rules: one slice per commit (`W4-2a`), a test lands with the code, a DB change is a new migration, nothing starts before its `Needs` are done. Status: DONE, NEXT, LATER. See [PRD](PRD-launch-v1.md).
 
-## Current release checkpoint — November 5, 2026
+## Historical release checkpoint — November 5, 2026
+
+[PR #109](https://github.com/TaylorONeal/tandava/pull/109) merged November 7. For current state see
+[PROGRESS, December 24](PROGRESS.md#2026-12-24-current-state). The branch and access descriptions below refer to November 5.
 
 The maintainer confirmed the endpoint: submit **both** the first-party hosted Member
 marketplace and Studio management apps for App Review after a secure, polished,
@@ -70,7 +73,7 @@ Launch means: one real pilot studio takes a real booking and a real payment on t
 | | LP-12 | Live smoke: one real small purchase and refund | The maintainer | LP-11 | LATER |
 | 5 Pilot | LP-13 | First pilot studio onboarded and timed (target under 30 minutes); support address hello@purafieldstudio.com | The maintainer recruits, Claude watches logs | Gates 2 to 4 (LP-14 included) | LATER |
 
-Parked until after LP-1b: #72 attribution (it edits stripe-webhook; do not change the money path mid-test). Stale: #62, #63.
+#72 attribution merged October 9. #62 and #63 were closed October 10.
 
 ## W0 Safety net
 

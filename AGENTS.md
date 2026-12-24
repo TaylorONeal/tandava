@@ -6,9 +6,19 @@ More detail for agents lives in [`docs/ai-agents/`](docs/ai-agents/AGENTS.md), i
 
 ---
 
-## Cleanup you can't do
+## Close out as you go
 
-Any time you find cleanup you can't do yourself (a stray branch, a repo setting, a console click, anything your tools refuse), record it on the maintainer's cleanup list in the same session, with the exact fix. Never leave it only in a chat reply or PR comment. If you can't reach that list, put the item in your report or PR description so someone who can will add it.
+Work isn't finished until its leftovers are gone and the status docs match. In the same session:
+
+- **PR merged:** GitHub deletes the branch. Remove your worktree and local branch once nothing in them is uncommitted or unpushed.
+- **PR closed without merging:** delete its branch. GitHub keeps the commits on the PR, and its page has a Restore branch button, so "keep for reference" is not a reason. If something on it still matters, open a new PR for that part. To keep a branch anyway, write who needs it and until when in the closing comment.
+- **Branch that never gets a PR** (build output, captures, generated bundles): keep the artifact outside the repo, record its commit and checksum, and delete the branch when the run ends.
+- **State changed** (merge, production database, deploy, store release, a gate opened or closed): update the matching entry in `docs/plans/PROGRESS.md`, and the task in `docs/plans/BACKLOG.md`, in the same PR. If it changed outside a PR, open a small docs PR that day. Correct lines that are now false instead of only adding new ones. Check the live source first.
+- **Another agent's work:** don't delete a branch or worktree with uncommitted changes, unpushed commits or an open PR. Report it.
+
+Before you stop, run `gh pr list` and `git ls-remote --heads origin`. Every branch you created should have an open PR or be gone.
+
+Cleanup you can't do yourself (a console click, a repo setting, anything your tools refuse) goes on the maintainer's cleanup list with the exact fix: the page and button, or one command. If you can't reach that list, put it in your PR description. Never leave it only in a chat reply.
 
 ---
 
@@ -177,10 +187,6 @@ Never sideload a build that uses the Play app ID `com.tandava.studio`. Google Pl
 ## Writing agent instructions
 
 Keep this file and `docs/ai-agents/` tool-neutral and written for current models: goals, hard limits, sources of truth and how to check the result. No step-by-step reasoning templates, and no model names or versions.
-
-## Cleanup you can't finish
-
-If you find cleanup you can't do yourself (stale branches, idle draft PRs, repo settings, console clicks, anything your tools refuse), don't leave it only in a chat reply or a PR comment. Add it to the maintainer's cleanup list in the same session, with the exact fix: the page and the button, or one command. If you can't reach that list, put the item and its fix in your PR description.
 
 ## Secrets
 

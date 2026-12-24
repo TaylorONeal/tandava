@@ -14,15 +14,6 @@ on:
         required: false
   schedule:
     - cron: "17 9 3 * *" # monthly, 09:17 UTC on the 3rd
-  push:
-    branches: [claude/studio-directory]
-    paths:
-      - scripts/directory/markets.json
-      - scripts/directory/osm-pull.mjs
-      - scripts/directory/site-check.mjs
-      - data/directory/overrides.json
-      - data/directory/seeds.json
-      - .github/workflows/directory-refresh.yml
 
 permissions:
   contents: write

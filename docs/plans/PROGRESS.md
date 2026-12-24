@@ -1,8 +1,8 @@
 # Launch v1 progress and continuation
 
-Current integration: `codex/app-store-excellence`; see the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
+Latest state: [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
 
-Branch: `codex/launch-v1`. Plan docs (kept outside this repo):
+Original launch branch: `codex/launch-v1` (merged). Plan docs (kept outside this repo):
 `docs/plans/2026-10-04-launch-v1.md`, `docs/plans/2026-10-04-test-plan.md`.
 
 ## Done
@@ -602,7 +602,27 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Open: Android AAB with #142 (Codemagic, the maintainer's click); LP-1 money proof
   (the maintainer types the test card); 00046 to 00051 on prod still undecided.
 
-## 2026-12-02: migration 00054, studio Stripe fields guard (not yet on prod)
+## 2026-12-24: current state
+
+Checked live on December 24 unless a line says otherwise.
+
+- **Stores:** Tandava Studio 1.0 is live on the App Store (released December 1) and on
+  Google Play. The Member app is still paused; members use the web.
+- **Production database:** the `studios_stripe_fields_guard` trigger from 00054 is present
+  and enabled on tandava-prod. The full 00054 verify script was not rerun.
+- **Merged since November 27:** #153 (00054), #158 (bug template warns about fake-fix
+  commands), #163 (competitor and loyalty plan), #164 (studio method docs), #165 (store
+  badges, Studio on Android).
+- **Open PRs:** #162 (fake-fix comment guard; checks pass, waiting on a decision about
+  inline comments from forks) and #150 (draft: Android upload to Play internal testing,
+  needs the `google_play` variable group in Codemagic).
+- **Stripe smoke is not evidence yet.** The daily job has failed since November 8. It stops
+  before checkout because `SMOKE_SUPABASE_URL` and `SMOKE_DATABASE_URL` are unset, by
+  design, until a disposable local Supabase fixture exists. LP-1 and LP-1a stay open.
+- **Directory:** the December 4 refresh pushed its branch but could not open a PR. The
+  repo setting that blocked it is now on; the next scheduled run is January 3.
+
+## 2026-12-02: migration 00054, studio Stripe fields guard (on prod, see December 24)
 
 - Defense in depth for audit HIGH TANDAVA-ADMIN-STRIPE-01. 00046 fixed it with column
   grants only; 00054 adds the `studios_stripe_fields_guard` trigger so `stripe_account_id`,
@@ -612,7 +632,7 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Tests: `supabase/tests/032_stripe_guard.test.sql` re-opens the grant inside a
   transaction to prove the trigger holds alone (fails without 00054).
 - Prod apply: `scripts/db/prod/APPLY-00054-RUNBOOK.md`. Read-only preflight on prod on
-  Dec 2: `stop_reason` null. Waits for the maintainer's go.
+  Dec 2: `stop_reason` null. Seen on prod December 24.
 ## 2026-12-01: migration 00046 on tandava-prod (audit HIGH TANDAVA-ADMIN-STRIPE-01)
 
 - A read-only schema check found prod at 00001-00044 plus 00047-00053 (00047-00051 and

@@ -35,7 +35,7 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 - [Studio Sprout](developer/studio-sprout.md) — Blog-only studio-economics game, domain-scoped Vercel publication, build boundary, currency-preserving prerender, and verification
 
 - [README](../README.md) — Project overview, architecture, and getting started
-- [STATUS](STATUS.md) — Current project status and known limitations
+- [STATUS](STATUS.md) — Where to find current project status
 - [ROADMAP](ROADMAP.md) — Development phases and feature status
 - [Launch PRD](plans/PRD-launch-v1.md), [Backlog](plans/BACKLOG.md), [Progress](plans/PROGRESS.md) — Launch v1 plan, ordered tasks, state
 - [Launch architecture diagrams](developer/07-launch-architecture.md) — Booking, payments, RLS model
