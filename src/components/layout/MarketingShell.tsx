@@ -16,6 +16,7 @@ import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { LEGAL_LINKS } from "@/content/legal";
 import { STUDIO_SIGNUP_HREF } from "@/lib/audience";
+import { SHOW_SISTER_APPS, SISTER_APPS } from "@/config/sisterApps";
 
 const NAV = [
   { to: "/", label: "For studios", end: true },
@@ -124,6 +125,21 @@ export function MarketingShell({
               <Link key={l.to} to={l.to} className="hover:text-paper">{l.label}</Link>
             ))}
           </div>
+          {SHOW_SISTER_APPS && (
+            <div className="mt-8 border-t border-paper/15 pt-6 text-sm text-paper/70" data-placement="more_from_purafield">
+              <p className="font-semibold text-paper">More from Purafield Studio</p>
+              <ul className="mt-2 space-y-1">
+                {SISTER_APPS.map((app) => (
+                  <li key={app.name}>
+                    <a href={app.href} target="_blank" rel="noopener" className="text-paper underline underline-offset-4 hover:text-lime">
+                      {app.name}
+                    </a>{" "}
+                    {app.blurb}.
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <p className="mt-6 font-brand-mono text-xs uppercase tracking-[0.2em] text-paper/60">
             Purafield Studio, Austin, Texas
           </p>
