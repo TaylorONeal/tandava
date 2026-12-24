@@ -1,6 +1,6 @@
 /**
  * Building blocks for the marketing site's look, taken from the Tandava Studio
- * store art (/mnt/project-files/tandava-studio-store/set_tandavastudio.py):
+ * store art set:
  * mono eyebrow, highlighter band, chunky ink buttons, scanner-corner frame
  * and a phone frame for real app captures. Colors are fixed brand values
  * (tailwind.config.ts: ink, paper, lime, brand-teal, coral, plum).

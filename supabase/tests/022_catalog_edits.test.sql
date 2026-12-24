@@ -216,8 +216,10 @@ BEGIN
 
   -- CAT-18: below the bookings after a cut, a cancellation does not promote the waitlist.
   INSERT INTO auth.users (id, email) VALUES ('a3000000-0000-0000-0000-0000000000a3', 'student-a3@test.dev');
-  INSERT INTO bookings (studio_id, class_occurrence_id, profile_id, status, waitlist_position)
-  VALUES (pg_temp.id('studio_a'), pg_temp.id('occ_a_open'), 'a3000000-0000-0000-0000-0000000000a3', 'waitlisted', 1);
+  -- Paid drop-in on the waitlist: a priced class only promotes a booking that is paid for (00055).
+  INSERT INTO bookings (studio_id, class_occurrence_id, profile_id, status, waitlist_position, transaction_id)
+  VALUES (pg_temp.id('studio_a'), pg_temp.id('occ_a_open'), 'a3000000-0000-0000-0000-0000000000a3', 'waitlisted', 1,
+          (SELECT id FROM transactions WHERE studio_id = pg_temp.id('studio_a') LIMIT 1));
   UPDATE bookings SET status = 'cancelled', cancelled_at = NOW()
    WHERE class_occurrence_id = pg_temp.id('occ_a_open') AND profile_id = pg_temp.id('student_a2');
   SELECT status::text = 'waitlisted' INTO ok FROM bookings

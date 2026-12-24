@@ -16,6 +16,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { classifyChannel } from "../../../src/lib/analytics/channel.ts";
+import { clientIp } from "../../../src/lib/net/clientIp.ts";
 import { sanitizeUrl } from "../../../src/lib/analytics/landing.ts";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -30,7 +31,7 @@ const PER_STUDIO_PER_HOUR = 20_000;
 
 async function sourceBucket(req: Request): Promise<string | null> {
   if (!ipSalt) return null;
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+  const ip = clientIp(req.headers);
   if (!ip) return null;
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${ipSalt}:${ip}`));
   return "src:" + Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
