@@ -54,6 +54,9 @@ up() {
   # The functions import ../../../src/lib, so keep the repo layout.
   cp -R "$repo/supabase/migrations" "$repo/supabase/functions" "$work/supabase/"
   cp -R "$repo/src" "$work/src"
+  # The repo's lockfile is for the typecheck's newer Deno; the CLI's edge runtime
+  # can't read its format, so the stack resolves the functions' imports fresh.
+  rm -f "$work/supabase/functions/deno.lock"
   cat > "$work/supabase/config.toml" <<TOML
 project_id = "$project_id"
 
