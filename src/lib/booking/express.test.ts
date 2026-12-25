@@ -8,6 +8,7 @@ import {
   decideExpressBooking,
   rejectMessage,
   guestFieldMessage,
+  treatAsExistingAccount,
 } from "./express";
 import type {
   ExpressGuest,
@@ -373,6 +374,23 @@ describe("decideExpressBooking", () => {
 // ---------------------------------------------------------------------------
 // Copy
 // ---------------------------------------------------------------------------
+
+describe("treatAsExistingAccount", () => {
+  it("is false when no profile has this email", () => {
+    expect(treatAsExistingAccount(null, null)).toBe(false);
+  });
+  it("is true for a claimed account, whatever the studio", () => {
+    expect(treatAsExistingAccount({ is_guest: false }, true)).toBe(true);
+    expect(treatAsExistingAccount({ is_guest: false }, false)).toBe(true);
+  });
+  it("books an unclaimed guest only at a studio they already belong to", () => {
+    expect(treatAsExistingAccount({ is_guest: true }, true)).toBe(false);
+    expect(treatAsExistingAccount({ is_guest: true }, false)).toBe(true);
+  });
+  it("fails closed when the membership lookup failed", () => {
+    expect(treatAsExistingAccount({ is_guest: true }, null)).toBe(true);
+  });
+});
 
 describe("visitor-facing copy", () => {
   const reasons: ExpressRejectReason[] = [
