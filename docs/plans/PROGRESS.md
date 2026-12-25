@@ -1,6 +1,6 @@
 # Launch v1 progress and continuation
 
-Latest state: [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
+Latest state: [December 25](#2026-12-25-refund-read-and-a-stripe-smoke-that-runs) and [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
 
 Original launch branch: `codex/launch-v1` (merged). Plan docs (kept outside this repo):
 `docs/plans/2026-10-04-launch-v1.md`, `docs/plans/2026-10-04-test-plan.md`.
@@ -602,6 +602,21 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Open: Android AAB with #142 (Codemagic, the maintainer's click); LP-1 money proof
   (the maintainer types the test card); 00046 to 00051 on prod still undecided.
 
+## 2026-12-25: refund read, and a Stripe smoke that runs
+
+- **Refunds for a cancelled paid class could not be sent.** `cancel-class` reads the card
+  payment through `refund_requests`, but 00046 left `service_role` without that read on
+  `transactions`. Reproduced on a local database (ACL-10 fails with "permission denied for
+  table transactions") and confirmed on tandava-prod with a read-only privilege check.
+  Nobody is owed money: `refund_requests` has 0 rows. Migration 00057 grants two columns.
+- **Not on prod yet.** Apply with `scripts/db/prod/preflight-00057.sql`, `apply-00057.sql`,
+  `verify-00057.sql`. No function deploy is needed. Do it before a paid class is cancelled.
+- **Stripe smoke has its fixture.** `scripts/smoke/fixture.sh` builds a throwaway local
+  Supabase inside the job. The webhook half needs no secrets and runs daily and on payment
+  PRs; the checkout half needs `SMOKE_STRIPE_TEST_KEY`. LP-1a closes after the first
+  checkout run passes from main.
+- 00055 and 00056 (guest booking payment and identity) were applied to prod on December 24.
+
 ## 2026-12-24: current state
 
 Checked live on December 24 unless a line says otherwise.
@@ -613,12 +628,10 @@ Checked live on December 24 unless a line says otherwise.
 - **Merged since November 27:** #153 (00054), #158 (bug template warns about fake-fix
   commands), #163 (competitor and loyalty plan), #164 (studio method docs), #165 (store
   badges, Studio on Android).
-- **Open PRs:** #162 (fake-fix comment guard; checks pass, waiting on a decision about
-  inline comments from forks) and #150 (draft: Android upload to Play internal testing,
+- **Open PRs:** #167 (draft: December 4 directory refresh) and #150 (draft: Android upload to Play internal testing,
   needs the `google_play` variable group in Codemagic).
-- **Stripe smoke is not evidence yet.** The daily job has failed since November 8. It stops
-  before checkout because `SMOKE_SUPABASE_URL` and `SMOKE_DATABASE_URL` are unset, by
-  design, until a disposable local Supabase fixture exists. LP-1 and LP-1a stay open.
+- **Stripe smoke was not evidence.** The daily job failed from November 8 because no
+  disposable local database existed. Replaced on December 25, see above.
 - **Directory:** the December 4 refresh pushed its branch but could not open a PR. The
   repo setting that blocked it is now on; the next scheduled run is January 3.
 

@@ -146,35 +146,38 @@ financial-table access to `service_role`; the harness must not restore those
 permissions. Its fixed SQL inspection/cleanup operations live only in
 `scripts/smoke/local-store.mjs`, outside migrations and the public RPC API.
 
-Before an actual sandbox run, provision a disposable local Supabase fixture with
-the candidate's migrations and edge functions, a test studio/catalog, and Stripe
-sandbox credentials. Install `psql`. Set `SUPABASE_URL` to its loopback HTTP URL,
-`SMOKE_DATABASE_URL` to its loopback PostgreSQL owner URL, and the matching local
-`SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SMOKE_CLASS_PACK_TYPE_ID`,
-`STRIPE_TEST_KEY` and `STRIPE_WEBHOOK_SECRET`. `SMOKE_EMAIL` remains optional.
-Do not point either connection at hosted or shared data.
+`scripts/smoke/fixture.sh` provides the disposable target. In a new directory it starts
+a local Supabase in Docker with the checkout's migrations and the two payment functions,
+seeds one studio and one class pack, marks that database as disposable, and writes the
+values the smoke scripts need to `smoke.env`. It needs Docker, `psql` and the Supabase CLI:
 
-Mark only that disposable database explicitly (local Supabase normally calls
-its database `postgres`; use the actual disposable name):
-
-```sql
-COMMENT ON DATABASE postgres IS 'tandava-stripe-smoke-disposable';
+```bash
+bash scripts/smoke/fixture.sh /tmp/tandava-smoke
+set -a; . /tmp/tandava-smoke/smoke.env; set +a
+node scripts/smoke/webhook-smoke.mjs     # no Stripe account: webhook and database
+supabase stop --no-backup --workdir /tmp/tandava-smoke
 ```
+
+To start from a real test-mode Checkout Session, set `STRIPE_TEST_KEY` (test mode, allowed
+to write Checkout Sessions and read Charges and Refunds) before `fixture.sh`, then run `node scripts/smoke/stripe-smoke.mjs`.
+The webhook checks each refund with Stripe before recording it, so only this run covers
+refunds end to end. The fixture uses `STRIPE_CONNECT_MODE=direct`, so routing money to a connected account is
+not covered.
 
 The runner rejects hosted/ambiguous targets and libpq host/service overrides
 before authentication or Stripe requests. Its database preflight requires the
 marker and verifies that the scoped financial-table runtime grants remain in
 place. Checkout and webhook requests still use the application interfaces;
 inspection and fallback cleanup use fixed, parameterized local SQL. Failed
-final cleanup fails the run. Destroy the disposable fixture after use.
+final cleanup fails the run.
 
-The scheduled GitHub workflow retains its schedule and protected environment,
-but **does not provision this local fixture yet**. It fails at a read-only
-prerequisite check until the isolated runner is provided. Its inputs are
-environment variables `SMOKE_SUPABASE_URL`, `SMOKE_CLASS_PACK_TYPE_ID` and secrets
+The `Stripe smoke` workflow builds the same fixture inside the job. The webhook half runs
+daily and on pull requests that touch payments or migrations, with no secrets. The checkout
+half runs only from main and needs one secret, `SMOKE_STRIPE_TEST_KEY`, in the `stripe-smoke`
+environment. Without it the daily run warns that checkout was not tested, and a manual run
+fails. The webhook signing secret is made up per run. The older `SMOKE_SUPABASE_URL`,
 `SMOKE_DATABASE_URL`, `SMOKE_SUPABASE_ANON_KEY`, `SMOKE_SUPABASE_SECRET_KEY`,
-`SMOKE_STRIPE_TEST_KEY`, `SMOKE_STRIPE_WEBHOOK_SECRET`. Adding these references
-does not configure credentials or restore hosted provider evidence.
+`SMOKE_STRIPE_WEBHOOK_SECRET` and `SMOKE_CLASS_PACK_TYPE_ID` settings are no longer read.
 
 Focused offline validation:
 
