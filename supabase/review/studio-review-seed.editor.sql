@@ -9,7 +9,7 @@ INSERT INTO review_people VALUES
   ('owner',   'review-owner@purafieldstudio.com',   'Riley',  'Owner (review)'),
   ('teacher', 'review-teacher@purafieldstudio.com', 'Sam',    'Teacher (review)'),
   ('member1', 'review-member-1@purafieldstudio.com', 'Avery',  'Member One'),
-  ('member2', 'review-member-2@purafieldstudio.com', 'Jordan', 'Member Two'),
+  ('member2', 'review-member-2@purafieldstudio.com', 'Jules', 'Member Two'),
   ('member3', 'review-member-3@purafieldstudio.com', 'Quinn',  'Member Three');
 
 DO $$

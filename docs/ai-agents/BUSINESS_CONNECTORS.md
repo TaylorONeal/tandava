@@ -171,7 +171,7 @@ Date,Time,Transaction ID,Member Name,Member ID,Location,Product,Product Type,Uni
 ```csv
 Teacher Name,Teacher ID,Email,Pay Period,Total Classes,Total Hours,Base Pay,Revenue Share,Tips,Gross Pay,Deductions,Net Pay
 Maya Patel,staff_123,maya@email.com,2026-01-16 to 2026-01-31,24,36.0,1800.00,420.00,185.00,2405.00,0.00,2405.00
-Jordan Lee,staff_456,jordan@email.com,2026-01-16 to 2026-01-31,18,27.0,1350.00,280.00,92.00,1722.00,0.00,1722.00
+Jules Lee,staff_456,jules@email.com,2026-01-16 to 2026-01-31,18,27.0,1350.00,280.00,92.00,1722.00,0.00,1722.00
 ```
 
 **Detailed Breakdown Export:**

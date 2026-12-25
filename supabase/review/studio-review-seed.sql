@@ -42,7 +42,7 @@ INSERT INTO review_people VALUES
   ('owner',   :'owner_email',   'Riley',  'Owner (review)'),
   ('teacher', :'teacher_email', 'Sam',    'Teacher (review)'),
   ('member1', :'member1_email', 'Avery',  'Member One'),
-  ('member2', :'member2_email', 'Jordan', 'Member Two'),
+  ('member2', :'member2_email', 'Jules', 'Member Two'),
   ('member3', :'member3_email', 'Quinn',  'Member Three');
 
 DO $$
