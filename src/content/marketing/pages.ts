@@ -20,11 +20,13 @@ import { SUPPORT_EMAIL } from "./schema";
  * Hosted beta price (decision D1, Nov 27, 2026): about half the average entry
  * price of Mindbody, Arketa and Momence. Sources and math:
  * docs/plans/PRICING-BETA.md. Change the number there and here together.
+ * Terms: month to month, no fee to leave, no fixed price hold (maintainer's
+ * pick, Dec 24, 2026); see PRICING-BETA.md "Beta terms".
  */
 export const BETA_PRICE = {
   monthlyUsd: 29,
   line: "Beta pricing: $29 a month per location, with no cut of your payments. Stripe's card fees are the only other cost.",
-  contact: `This price holds while we onboard our first studios. Write to ${SUPPORT_EMAIL} to start.`,
+  contact: `Month to month, with no fee to leave. This price holds while we onboard our first studios. Write to ${SUPPORT_EMAIL} to start.`,
 } as const;
 
 export interface MarketingSection {
@@ -398,9 +400,8 @@ const asOf = `as of ${COMPETITOR_PRICES_CHECKED.label}`;
  * /mindbody-alternatives. Facts: competitor prices from each vendor's own
  * pricing page (links below); benchmark from
  * src/content/blog/studio-software-market-benchmark-2026.md; switching scope
- * from src/content/help.ts id "switching". The contract term, cancellation
- * terms and any price lock for beta studios are not decided, so this page
- * says nothing about them.
+ * from src/content/help.ts id "switching". Beta terms come from
+ * BETA_PRICE.contact.
  */
 function mindbodyAlternativesPage(): MarketingPage {
   return {
@@ -434,7 +435,7 @@ function mindbodyAlternativesPage(): MarketingPage {
           "Walla: Core from $299 a month per location, with a one-year minimum contract. Pro is from $499 and Scale from $749.",
           "Momence: no public price. Its pricing page asks you to request a custom package.",
           "Punchpass: plans from $59 a month, month to month, with no add-on processing fee.",
-          "Tandava: $29 a month per location during the beta. No platform cut. Card payments run through your own Stripe account, so Stripe's own fee is the only other cost. For reference, Stripe's standard US online card rate is 2.9% plus 30 cents.",
+          "Tandava: $29 a month per location during the beta, month to month. No platform cut. Card payments run through your own Stripe account, so Stripe's own fee is the only other cost. For reference, Stripe's standard US online card rate is 2.9% plus 30 cents.",
         ],
         links: [
           { href: "https://www.mindbodyonline.com/business/pricing", label: "Mindbody pricing" },
