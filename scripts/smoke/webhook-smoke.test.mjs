@@ -32,3 +32,15 @@ test("refuses a hosted target before any request", async () => {
   const fetchImpl = () => assert.fail("no request expected");
   await assert.rejects(runWebhookSmoke({ ...ENV, SUPABASE_URL: "https://x.supabase.co" }, { fetchImpl }), /disposable local/);
 });
+
+test("a refund is recorded only after the webhook refused to trust it without Stripe", async () => {
+  const event = { id: "evt_1", type: "charge.refunded", data: { object: { id: "ch_1", payment_intent: "pi_1", amount: 8000, amount_refunded: 8000 } } };
+  const send = (webhookStatus, calls = []) => withoutStripe(ENV, async (url) => {
+    calls.push(new URL(url).pathname);
+    return new Response("{}", { status: url.includes("stripe-webhook") ? webhookStatus : 200 });
+  })(`${ENV.SUPABASE_URL}/functions/v1/stripe-webhook`, { method: "POST", headers: {}, body: JSON.stringify(event) });
+  const calls = [];
+  assert.equal((await send(500, calls)).status, 200);
+  assert.deepEqual(calls, ["/functions/v1/stripe-webhook", "/rest/v1/rpc/record_stripe_refund"]);
+  await assert.rejects(send(200), /expected 500/);
+});

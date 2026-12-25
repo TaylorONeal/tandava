@@ -4,9 +4,15 @@
  *
  * Runs stripe-smoke.mjs against the local fixture (scripts/smoke/fixture.sh), but
  * builds the Checkout Session here from the pack's catalog row instead of asking
- * Stripe for one. Everything after that is the real code on a real database:
- * signature check, fulfillment, redelivery and refund. It does NOT prove that
- * stripe-checkout can create a session; only stripe-smoke.mjs with a test key does.
+ * Stripe for one. The paid event and its redelivery then go through the real
+ * webhook to a real database.
+ *
+ * Refunds are different: the webhook asks Stripe for the charge before it records
+ * one. With no key that lookup must fail and nothing may be recorded, so this checks
+ * for that, then makes the database call the webhook would have made.
+ *
+ * NOT proven here: that stripe-checkout can create a session, and that the webhook
+ * records a refund end to end. Only stripe-smoke.mjs with a test key does that.
  *
  * It also reads a queued refund the way cancel-class does, through the Data API as
  * service_role, which needs the column grants in migration 00057.
@@ -42,6 +48,22 @@ export function withoutStripe(env, fetchImpl = fetch) {
       return reply({ url: `https://checkout.stripe.com/c/pay/${session.id}` });
     }
     if (hostname === "api.stripe.com") return reply(session);
+    if (pathname === "/functions/v1/stripe-webhook" && JSON.parse(init.body).type === "charge.refunded") {
+      const refused = await fetchImpl(url, init);
+      if (refused.status !== 500) throw new Error(`Webhook answered ${refused.status} to a refund it could not check with Stripe, expected 500`);
+      const event = JSON.parse(init.body);
+      const charge = event.data.object;
+      const recorded = await fetchImpl(`${env.SUPABASE_URL}/rest/v1/rpc/record_stripe_refund`, {
+        method: "POST",
+        headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          p_event_id: event.id, p_payment_intent: charge.payment_intent, p_charge_id: charge.id,
+          p_amount: charge.amount, p_amount_refunded: charge.amount_refunded,
+        }),
+      });
+      if (!recorded.ok) throw new Error(`record_stripe_refund: ${recorded.status} ${await recorded.text()}`);
+      return reply({ received: true });
+    }
     return fetchImpl(url, init);
   };
 }

@@ -154,13 +154,14 @@ values the smoke scripts need to `smoke.env`. It needs Docker, `psql` and the Su
 ```bash
 bash scripts/smoke/fixture.sh /tmp/tandava-smoke
 set -a; . /tmp/tandava-smoke/smoke.env; set +a
-node scripts/smoke/webhook-smoke.mjs     # no Stripe account: webhook, redelivery, refund
+node scripts/smoke/webhook-smoke.mjs     # no Stripe account: webhook and database
 supabase stop --no-backup --workdir /tmp/tandava-smoke
 ```
 
 To start from a real test-mode Checkout Session, set `STRIPE_TEST_KEY` (test mode, allowed
-to write Checkout Sessions) before `fixture.sh`, then run `node scripts/smoke/stripe-smoke.mjs`.
-The fixture uses `STRIPE_CONNECT_MODE=direct`, so routing money to a connected account is
+to write Checkout Sessions and read Charges and Refunds) before `fixture.sh`, then run `node scripts/smoke/stripe-smoke.mjs`.
+The webhook checks each refund with Stripe before recording it, so only this run covers
+refunds end to end. The fixture uses `STRIPE_CONNECT_MODE=direct`, so routing money to a connected account is
 not covered.
 
 The runner rejects hosted/ambiguous targets and libpq host/service overrides

@@ -2,8 +2,8 @@ name: Stripe smoke
 
 # LP-1 automation on a throwaway local Supabase (scripts/smoke/fixture.sh), built
 # inside the job and gone when it ends. No hosted database is ever used.
-#   webhook:  signed paid event, redelivery and refund against the real webhook and
-#             database. No secrets, so it also runs on PRs that touch payments.
+#   webhook:  signed paid event and redelivery through the real webhook, and the refund
+#             at database level. No secrets, so it also runs on PRs that touch payments.
 #   checkout: the same, starting from a real test-mode Checkout Session. Needs the
 #             Stripe TEST key; the scripts refuse live keys and live sessions.
 on:
@@ -32,7 +32,7 @@ env:
 
 jobs:
   webhook:
-    name: webhook -> credit -> refund (no Stripe account)
+    name: webhook and database (no Stripe account)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
