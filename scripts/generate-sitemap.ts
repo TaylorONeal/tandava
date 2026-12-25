@@ -37,15 +37,18 @@ const staticRoutes = [
 
 // Blog routes are only added once the blog is published (see src/config/blog.ts).
 // While unpublished the pages render `noindex`, so they're kept out of the map.
+const publishedPosts = BLOG_PUBLISHED ? loadPublishedPosts() : [];
 const blogRoutes = BLOG_PUBLISHED
   ? [
       { path: "/blog", priority: "0.8", changefreq: "weekly" },
-      ...BLOG_CATEGORIES.map((c) => ({
+      // Only categories with posts: scripts/prerender-blog.ts skips empty ones,
+      // so listing them sent crawlers to an empty app shell with no canonical.
+      ...BLOG_CATEGORIES.filter((c) => publishedPosts.some((p) => p.category === c.slug)).map((c) => ({
         path: `/blog/category/${c.slug}`,
         priority: "0.6",
         changefreq: "weekly",
       })),
-      ...loadPublishedPosts().map((p) => ({
+      ...publishedPosts.map((p) => ({
         path: `/blog/${p.slug}`,
         priority: "0.7",
         changefreq: "monthly",
