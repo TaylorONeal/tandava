@@ -138,13 +138,16 @@ ENV
   nohup supabase --workdir "$work" functions serve --env-file "$work/functions.env" > "$work/functions.log" 2>&1 &
   echo $! > "$work/functions.pid"
 
-  # First requests download the functions' imports; wait until both answer.
-  local fn ok
-  for fn in stripe-checkout stripe-webhook; do
+  # First requests download the functions' imports; wait until each answers as
+  # itself: checkout's CORS preflight is 200, and the webhook refuses an
+  # unsigned call with 400 (a gateway or boot error is 5xx).
+  local fn method expect ok
+  for check in "stripe-checkout OPTIONS 200" "stripe-webhook POST 400"; do
+    read -r fn method expect <<<"$check"
     ok=""
     for _ in $(seq 1 90); do
-      code="$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS "$api/functions/v1/$fn" || true)"
-      if [[ "$code" == 200 ]]; then ok=1; break; fi
+      code="$(curl -s -o /dev/null -w '%{http_code}' -X "$method" "$api/functions/v1/$fn" || true)"
+      if [[ "$code" == "$expect" ]]; then ok=1; break; fi
       sleep 2
     done
     [[ -n "$ok" ]] || { echo "local-stack: $fn did not start; see $work/functions.log" >&2; tail -20 "$work/functions.log" >&2; exit 1; }
