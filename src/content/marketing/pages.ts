@@ -20,13 +20,13 @@ import { SUPPORT_EMAIL } from "./schema";
  * Hosted beta price (decision D1, Nov 27, 2026): about half the average entry
  * price of Mindbody, Arketa and Momence. Sources and math:
  * docs/plans/PRICING-BETA.md. Change the number there and here together.
- * Terms (month to month, 12-month price hold) are a DRAFT pending the
- * maintainer's decision; see PRICING-BETA.md "Beta terms".
+ * Terms: month to month, no fee to leave, no fixed price hold (maintainer's
+ * pick, Dec 24, 2026); see PRICING-BETA.md "Beta terms".
  */
 export const BETA_PRICE = {
   monthlyUsd: 29,
   line: "Beta pricing: $29 a month per location, with no cut of your payments. Stripe's card fees are the only other cost.",
-  contact: `Month to month, with no fee to leave. Beta studios keep this price for 12 months from their start date. Write to ${SUPPORT_EMAIL} to start.`,
+  contact: `Month to month, with no fee to leave. This price holds while we onboard our first studios. Write to ${SUPPORT_EMAIL} to start.`,
 } as const;
 
 export interface MarketingSection {
@@ -401,7 +401,7 @@ const asOf = `as of ${COMPETITOR_PRICES_CHECKED.label}`;
  * pricing page (links below); benchmark from
  * src/content/blog/studio-software-market-benchmark-2026.md; switching scope
  * from src/content/help.ts id "switching". Beta terms come from
- * BETA_PRICE.contact (draft pending the maintainer's decision).
+ * BETA_PRICE.contact.
  */
 function mindbodyAlternativesPage(): MarketingPage {
   return {
