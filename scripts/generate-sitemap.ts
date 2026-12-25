@@ -53,14 +53,14 @@ const blogRoutes = BLOG_PUBLISHED
     ]
   : [];
 
+// No <lastmod>: the build date on every URL told crawlers that every page
+// changed on every deploy, and Google ignores lastmod that is not accurate.
+// Add it back per route only from a real "last edited" date.
 function generateSitemap(routes: typeof staticRoutes): string {
-  const today = new Date().toISOString().split("T")[0];
-
   const urls = routes
     .map(
       (route) => `  <url>
     <loc>${SITE_URL}${route.path}</loc>
-    <lastmod>${today}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
   </url>`
