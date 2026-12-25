@@ -1,49 +1,94 @@
 name: Stripe smoke
 
-# LP-1 automation: buys a test class pack on a disposable local project through
-# stripe-checkout, delivers the signed webhook events (paid, redelivered,
-# refunded) and checks the database. Stripe TEST mode only; the script refuses
-# live keys and live sessions. See scripts/smoke/stripe-smoke.mjs.
-# Runs only from main (schedule or manual), never on pull requests.
-# Provisioning that local Supabase/DB fixture is an explicit prerequisite.
-# Until it exists, fail before authentication/provider requests; do not restore
-# broad financial-table runtime grants to make the old hosted harness pass.
+# LP-1 automation on a throwaway local Supabase (scripts/smoke/fixture.sh), built
+# inside the job and gone when it ends. No hosted database is ever used.
+#   webhook:  signed paid event, redelivery and refund against the real webhook and
+#             database. No secrets, so it also runs on PRs that touch payments.
+#   checkout: the same, starting from a real test-mode Checkout Session. Needs the
+#             Stripe TEST key; the scripts refuse live keys and live sessions.
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 9 * * *" # daily, 09:17 UTC
+  pull_request:
+    paths:
+      - ".github/workflows/stripe-smoke.yml"
+      - "scripts/smoke/**"
+      - "supabase/migrations/**"
+      - "supabase/functions/_shared/**"
+      - "supabase/functions/stripe-checkout/**"
+      - "supabase/functions/stripe-webhook/**"
+
+permissions:
+  contents: read
 
 concurrency:
-  group: stripe-smoke
-  cancel-in-progress: false
+  group: stripe-smoke-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  SUPABASE_CLI_VERSION: 3.8.0
+  DO_NOT_TRACK: "1"
 
 jobs:
-  smoke:
-    name: stripe checkout -> webhook -> refund (test mode)
+  webhook:
+    name: webhook -> credit -> refund (no Stripe account)
     runs-on: ubuntu-latest
-    timeout-minutes: 10 # requests time out at 20s; leaves room for the refund and cleanup
-    # Secrets live in the "stripe-smoke" environment, which only main may use,
-    # so branch or PR code never receives them. The script is unit-tested in CI
-    # (npm test) without secrets.
-    if: github.ref == 'refs/heads/main'
-    environment: stripe-smoke
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Require isolated smoke target
+      - name: Install the Supabase CLI
+        run: npm install --global "supabase@$SUPABASE_CLI_VERSION"
+      - name: Start the local fixture
+        run: bash scripts/smoke/fixture.sh "$RUNNER_TEMP/smoke"
+      - name: Run webhook smoke test
+        run: node scripts/smoke/webhook-smoke.mjs
+      - name: Function logs
+        if: failure()
+        run: docker logs supabase_edge_runtime_tandava-stripe-smoke 2>&1 | tail -60
+
+  checkout:
+    name: stripe checkout -> webhook -> refund (test mode)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20 # requests time out at 20s; leaves room for the refund and cleanup
+    # The key lives in the "stripe-smoke" environment, which only main may use, so
+    # branch or PR code never receives it.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment: stripe-smoke
+    steps:
+      - name: Look for the Stripe test key
+        id: key
         env:
-          SUPABASE_URL: ${{ vars.SMOKE_SUPABASE_URL }}
-          SMOKE_DATABASE_URL: ${{ secrets.SMOKE_DATABASE_URL }}
-        run: node --input-type=module -e 'import { assertLocalTargets } from "./scripts/smoke/local-store.mjs"; assertLocalTargets(process.env);'
-      - name: Run smoke test
-        env:
-          SUPABASE_URL: ${{ vars.SMOKE_SUPABASE_URL }}
-          SMOKE_DATABASE_URL: ${{ secrets.SMOKE_DATABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SMOKE_SUPABASE_ANON_KEY }}
-          SMOKE_CLASS_PACK_TYPE_ID: ${{ vars.SMOKE_CLASS_PACK_TYPE_ID }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SMOKE_SUPABASE_SECRET_KEY }}
           STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
-          STRIPE_WEBHOOK_SECRET: ${{ secrets.SMOKE_STRIPE_WEBHOOK_SECRET }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [[ -n "$STRIPE_TEST_KEY" ]]; then echo "present=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          message="SMOKE_STRIPE_TEST_KEY is not set in the stripe-smoke environment, so checkout was NOT tested."
+          # A manual run asked for this test, so it fails. The daily run only warns.
+          if [[ "$EVENT" == workflow_dispatch ]]; then echo "::error::$message"; exit 1; fi
+          echo "::warning::$message"
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.present
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.present
+        with:
+          node-version: 22
+      - name: Install the Supabase CLI
+        if: steps.key.outputs.present
+        run: npm install --global "supabase@$SUPABASE_CLI_VERSION"
+      - name: Start the local fixture
+        if: steps.key.outputs.present
+        env:
+          STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
+        run: bash scripts/smoke/fixture.sh "$RUNNER_TEMP/smoke"
+      - name: Run smoke test
+        if: steps.key.outputs.present
+        env:
+          STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
         run: node scripts/smoke/stripe-smoke.mjs
+      - name: Function logs
+        if: failure()
+        run: docker logs supabase_edge_runtime_tandava-stripe-smoke 2>&1 | tail -60 || true
