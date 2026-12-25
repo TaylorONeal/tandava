@@ -210,6 +210,23 @@ export function formatRefreshed(iso: string): string {
   return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }
 
+/**
+ * The same studio's page on whereyoga.com, or null. `paths` is
+ * src/data/directory/where-yoga.json, written by scripts/directory/where-yoga-links.mjs.
+ */
+export function whereYogaUrl(s: Pick<DirectoryStudio, "slug" | "is_active" | "address">, paths: Record<string, string>): string | null {
+  const path = paths[s.slug];
+  if (!path || !s.is_active) return null;
+  const place = norm(s.address.locality).replace(/[^a-z0-9]+/g, "_");
+  const q = new URLSearchParams({
+    utm_source: "tandava_site",
+    utm_medium: "referral",
+    utm_campaign: "tandava_also_useful",
+    utm_content: `link.same_as.${place}`.slice(0, 40),
+  });
+  return `https://whereyoga.com${path}?${q}`;
+}
+
 /** mailto for update/removal requests, subject prefilled with the studio. */
 export function updateMailto(email: string, s?: Pick<DirectoryStudio, "name" | "slug">, kind: "update" | "remove" | "add" = "update"): string {
   const subject =

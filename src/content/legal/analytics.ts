@@ -30,7 +30,7 @@ export function websiteAnalyticsParagraphs(c: Switches): string[] {
   const lines: string[] = [];
   if (c.vercel) {
     lines.push(
-      "- Vercel Web Analytics counts visits to our public pages (this website, Discover and studio pages) without cookies. Signed-in pages are not counted.",
+      "- Vercel Web Analytics counts visits to our public pages (this website, Discover, studio pages and the studio directory) without cookies. Signed-in pages are not counted.",
     );
   }
   if (c.ga4Id) {
