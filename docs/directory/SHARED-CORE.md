@@ -1,6 +1,6 @@
 # Shared Directory Core: one directory engine, two entity types
 
-Status: spec, not built. Written 2026-10-23. Owner: the maintainer.
+Status: spec, not built. Written 2026-10-23, corrected 2026-12-24. Owner: the maintainer.
 Canonical copy: this file in `TaylorONeal/tandava`. An identical copy lives in
 the TeacherTree project at the same path. Any edit lands in both repos in the
 same work session, or the copies have diverged and that is a bug.
@@ -18,7 +18,8 @@ Consumers:
 
 Tandava wants a public directory of yoga studios. TeacherTree is already
 building a directory of yoga teachers (directory-v2 PRD, phases D1 to D4, and a
-private sourced-draft foundation in TeacherTree PR #79). These are the same
+private sourced-draft foundation designed in TeacherTree PR #79, which was
+closed without merging, so no such tables exist yet). These are the same
 machine with a different entity plugged in:
 
 - discover entities from public sources
@@ -71,7 +72,7 @@ Sourced directory records are **never** the first-party records.
 | | Sourced (directory) | First-party (product) |
 |---|---|---|
 | Tandava | `directory_studios` | `studios` (migration 00001, has Stripe, members, bookings) |
-| TeacherTree | sourced teacher drafts (PR #79 foundation) | `profiles`, `/t/:handle` pages |
+| TeacherTree | sourced teacher drafts (PR #79 design, not built) | `profiles`, `/t/:handle` pages |
 | Written by | pipeline + admin review | the studio / teacher themselves |
 | Trust level | "we observed this on their public site on this date" | "they told us this" |
 | On claim | linked to the first-party record; first-party values win on the public page | unchanged |
@@ -165,7 +166,8 @@ Instagram handle, slug), never on name alone.
 
 ### 4.7 Review, corrections, audit, suppression
 
-Both products reuse the model already built in TeacherTree PR #79:
+Both products follow the model designed in TeacherTree PR #79. That PR was
+closed without merging, so neither product has it yet:
 
 - admin review queue with revision conflicts (an edit cannot silently
   overwrite a correction in flight)
@@ -250,14 +252,15 @@ market:
 
 ## 10. Build order across both products
 
-TeacherTree is ahead: directory-v2 PRD, D-phase plan, and the PR #79 private
-foundation exist. Tandava ports that foundation's pattern for studios
-(PRD-028) rather than inventing a parallel one. The shared pieces land in this
+TeacherTree has the directory-v2 PRD and D-phase plan. Its private foundation
+(PR #79) was closed without merging and is a design reference only. Tandava
+follows the same pattern for studios (PRD-028) rather than inventing a
+parallel one. The shared pieces land in this
 order:
 
 1. This spec + the platform taxonomy (done as documents, 2026-10-23).
-2. TeacherTree PR #79 foundation merged when its own gates allow (its call,
-   not this spec's).
+2. TeacherTree private teacher foundation, rebuilt from the closed PR #79
+   design when its own gates allow (its call, not this spec's).
 3. Tandava private studio foundation (SD1 in PRD-028 tasks): sourced drafts,
    review queue, platform history, no public pages.
 4. First public launch in one US market per product, separately approved.
