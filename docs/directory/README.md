@@ -44,3 +44,13 @@ Other directory sites, whereyoga.com among them, copy records from
 
 Studios with a Tandava account are separate: they live in the database
 (`public.studios`), are private to the studio, and are never copied into these files.
+
+## Links with whereyoga.com
+
+A studio listed on both sites gets a link on each page. whereyoga.com works out
+the pairs and publishes them at `whereyoga.com/data/links/tandava-studios.json`:
+our `id` and its page path. The monthly refresh runs
+`scripts/directory/where-yoga-links.mjs`, which writes
+`src/data/directory/where-yoga.json` (our slug to its page). No studio facts move
+this way. If the file can't be read, the last copy stays. Clicks count as
+`outbound_click` with placement `where_yoga`.

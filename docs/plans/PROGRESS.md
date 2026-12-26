@@ -602,6 +602,14 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Open: Android AAB with #142 (Codemagic, the maintainer's click); LP-1 money proof
   (the maintainer types the test card); 00046 to 00051 on prod still undecided.
 
+## 2026-12-26: studio directory linked with Where Yoga (#175)
+
+- 64 studios are on both `/studios` and whereyoga.com. Each open one links to its page
+  there, and Where Yoga links back.
+- The monthly directory refresh rereads the shared list from whereyoga.com and keeps the
+  last good copy if that fails.
+- `/studios` pages are now counted by Vercel Web Analytics, not GA4.
+
 ## 2026-12-24: current state
 
 Checked live on December 24 unless a line says otherwise.

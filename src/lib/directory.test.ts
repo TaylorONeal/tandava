@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type DirectoryStudio, facets, filterStudios, softwareLine, styleFacet, updateMailto, STYLES, PLATFORMS } from "./directory";
+import { type DirectoryStudio, facets, filterStudios, softwareLine, styleFacet, updateMailto, whereYogaUrl, STYLES, PLATFORMS } from "./directory";
 
 const base: DirectoryStudio = {
   slug: "sun-yoga-austin",
@@ -36,6 +36,15 @@ const closed: DirectoryStudio = {
 };
 
 describe("studio directory", () => {
+  it("links a studio to its Where Yoga page, tagged so the visit is counted", () => {
+    const paths = { "sun-yoga-austin": "/listing/sun-yoga-austin/", "old-yoga-seattle": "/listing/old/" };
+    expect(whereYogaUrl(base, paths)).toBe(
+      "https://whereyoga.com/listing/sun-yoga-austin/?utm_source=tandava_site&utm_medium=referral&utm_campaign=tandava_also_useful&utm_content=link.same_as.austin",
+    );
+    expect(whereYogaUrl(closed, paths)).toBeNull();
+    expect(whereYogaUrl(base, {})).toBeNull();
+  });
+
   it("taxonomy loads", () => {
     expect(STYLES.length).toBeGreaterThan(50);
     expect(PLATFORMS.some((p) => p.id === "momence")).toBe(true);
