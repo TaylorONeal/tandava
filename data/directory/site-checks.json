@@ -25,7 +25,7 @@
       ]
     },
     "3rdeyemeditationlounge.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://3rdeyemeditationlounge.com/",
       "status": "http_error",
       "http_status": 403,
@@ -99,7 +99,7 @@
       ]
     },
     "absolutepowergym.net": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.absolutepowergym.net/",
       "status": "fetch_error",
       "http_status": null,
@@ -164,7 +164,7 @@
       ]
     },
     "allyoganyc.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "http://allyoganyc.com/",
       "status": "robots_disallowed",
       "http_status": null,
@@ -236,6 +236,13 @@
         }
       ]
     },
+    "ashtanga-yoga-raum-frankfurt.de": {
+      "checked_on": "2026-12-04",
+      "homepage": "https://www.ashtanga-yoga-raum-frankfurt.de/",
+      "status": "ok",
+      "http_status": 200,
+      "platforms": []
+    },
     "ashtangayogaaustin.com": {
       "checked_on": "2026-11-10",
       "homepage": "https://ashtangayogaaustin.com/",
@@ -266,7 +273,7 @@
       "platforms": []
     },
     "austinbodycollective.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://austinbodycollective.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -302,7 +309,7 @@
       "platforms": []
     },
     "balanceyoga.de": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.balanceyoga.de/",
       "status": "fetch_error",
       "http_status": null,
@@ -469,7 +476,7 @@
       "platforms": []
     },
     "bluespiritcostarica.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.bluespiritcostarica.com/",
       "status": "http_error",
       "http_status": 403,
@@ -627,6 +634,13 @@
       "http_status": 200,
       "platforms": []
     },
+    "brightstarpilates.com": {
+      "checked_on": "2026-12-04",
+      "homepage": "https://www.brightstarpilates.com/",
+      "status": "ok",
+      "http_status": 200,
+      "platforms": []
+    },
     "brooklynbornpilates.com": {
       "checked_on": "2026-11-10",
       "homepage": "https://www.brooklynbornpilates.com/",
@@ -767,6 +781,13 @@
         }
       ]
     },
+    "corelabstudios.com": {
+      "checked_on": "2026-12-04",
+      "homepage": "https://corelabstudios.com/",
+      "status": "ok",
+      "http_status": 200,
+      "platforms": []
+    },
     "corepoweryoga.com": {
       "checked_on": "2026-11-10",
       "homepage": "https://www.corepoweryoga.com/",
@@ -804,7 +825,7 @@
       ]
     },
     "dahnyoga.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "http://www.dahnyoga.com/",
       "status": "timeout",
       "http_status": null,
@@ -841,7 +862,7 @@
       ]
     },
     "deryoga.eu": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.deryoga.eu/",
       "status": "fetch_error",
       "http_status": null,
@@ -863,7 +884,7 @@
       ]
     },
     "divineyogastudiosf.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.divineyogastudiosf.com/",
       "status": "http_error",
       "http_status": 404,
@@ -1121,7 +1142,7 @@
       "platforms": []
     },
     "flychicago.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.flychicago.com/",
       "status": "http_error",
       "http_status": 403,
@@ -1209,14 +1230,14 @@
       "platforms": []
     },
     "gaiayogashalla.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.gaiayogashalla.com/",
       "status": "fetch_error",
       "http_status": null,
       "platforms": []
     },
     "genesiscentre.info": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://genesiscentre.info/",
       "status": "fetch_error",
       "http_status": null,
@@ -1304,7 +1325,7 @@
       ]
     },
     "haleayoga.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://haleayoga.com/",
       "status": "http_error",
       "http_status": 403,
@@ -1340,10 +1361,10 @@
       "platforms": []
     },
     "haumsf.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://haumsf.com/",
-      "status": "http_error",
-      "http_status": 404,
+      "status": "fetch_error",
+      "http_status": null,
       "platforms": []
     },
     "hausofbpilates.com": {
@@ -1573,7 +1594,7 @@
       "platforms": []
     },
     "ipstudio.co": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://coremvmt.ipstudio.co/",
       "status": "fetch_error",
       "http_status": null,
@@ -1639,7 +1660,7 @@
       ]
     },
     "jahnvolk.de": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.jahnvolk.de/",
       "status": "http_error",
       "http_status": 403,
@@ -1723,6 +1744,35 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://app.arketa.co/juniperyogafitness/pricing",
           "confidence": 0.95
+        }
+      ]
+    },
+    "kenpilates.com": {
+      "checked_on": "2026-12-04",
+      "homepage": "https://kenpilates.com/",
+      "status": "ok",
+      "http_status": 200,
+      "platforms": [
+        {
+          "platform_id": "momence",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://momence.com/plugin/webchat/webchat.js",
+          "confidence": 0.95
+        },
+        {
+          "platform_id": "classpass",
+          "role": "marketplace",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://classpass.com/studios/ken-pilates-hoboken-xrue",
+          "confidence": 0.7
+        },
+        {
+          "platform_id": "wellhub",
+          "role": "marketplace",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://wellhub.com/en-us/search/partners/ken-pilates/",
+          "confidence": 0.7
         }
       ]
     },
@@ -1829,11 +1879,19 @@
       ]
     },
     "livinghotelnosara.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://livinghotelnosara.com/",
-      "status": "robots_disallowed",
-      "http_status": null,
-      "platforms": []
+      "status": "ok",
+      "http_status": 200,
+      "platforms": [
+        {
+          "platform_id": "squarespace",
+          "role": "website",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://static1.squarespace.com/static/65af0aaeee38dd0114941417/t/65af102c246edb31d1afee77/1705971756140/Wordmark_Night.png",
+          "confidence": 0.5
+        }
+      ]
     },
     "lizardyoga.com": {
       "checked_on": "2026-11-11",
@@ -1851,14 +1909,14 @@
       ]
     },
     "llstudioyoga.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.llstudioyoga.com/",
       "status": "fetch_error",
       "http_status": null,
       "platforms": []
     },
     "loomyoga.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://loomyoga.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -1967,7 +2025,7 @@
       "platforms": []
     },
     "mercerislandpilates.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://mercerislandpilates.com/",
       "status": "http_error",
       "http_status": 403,
@@ -2105,14 +2163,14 @@
       "platforms": []
     },
     "myonyxfit.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.myonyxfit.com/",
       "status": "http_error",
       "http_status": 404,
       "platforms": []
     },
     "myplantedpilates.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.myplantedpilates.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -2273,7 +2331,7 @@
       ]
     },
     "ommvibe.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.ommvibe.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -2648,7 +2706,7 @@
       ]
     },
     "premierpilates1.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "http://www.premierpilates1.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -2705,7 +2763,7 @@
       "platforms": []
     },
     "pureyoga.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://pureyoga.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -3147,7 +3205,7 @@
       ]
     },
     "stralaseattle.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "http://stralaseattle.com/",
       "status": "http_error",
       "http_status": 404,
@@ -3307,7 +3365,7 @@
       ]
     },
     "sw3at.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://sw3at.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -3343,7 +3401,7 @@
       "platforms": []
     },
     "techniquepilatesandfitness.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.techniquepilatesandfitness.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -3548,14 +3606,14 @@
       ]
     },
     "thestudiojsb.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://thestudiojsb.com/",
       "status": "fetch_error",
       "http_status": null,
       "platforms": []
     },
     "theyesstudio.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://theyesstudio.com/",
       "status": "timeout",
       "http_status": null,
@@ -3803,7 +3861,7 @@
       "platforms": []
     },
     "veroyoganyc.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.veroyoganyc.com/",
       "status": "fetch_error",
       "http_status": null,
@@ -3825,7 +3883,7 @@
       ]
     },
     "vitalitypilates.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://www.vitalitypilates.com/",
       "status": "http_error",
       "http_status": 403,
@@ -4014,11 +4072,19 @@
       ]
     },
     "yogabydegrees.net": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "http://www.yogabydegrees.net/",
-      "status": "timeout",
-      "http_status": null,
-      "platforms": []
+      "status": "ok",
+      "http_status": 200,
+      "platforms": [
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://widgets.healcode.com/javascripts/healcode.js",
+          "confidence": 0.95
+        }
+      ]
     },
     "yogaeastaustin.com": {
       "checked_on": "2026-11-11",
@@ -4043,10 +4109,10 @@
       ]
     },
     "yogaflowsf.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "https://yogaflowsf.com/",
-      "status": "http_error",
-      "http_status": 403,
+      "status": "robots_disallowed",
+      "http_status": null,
       "platforms": []
     },
     "yogaforallbeings.com": {
@@ -4181,7 +4247,7 @@
       "platforms": []
     },
     "yogasaraswatiubud.com": {
-      "checked_on": "2026-11-11",
+      "checked_on": "2026-12-04",
       "homepage": "http://yogasaraswatiubud.com/",
       "status": "fetch_error",
       "http_status": null,

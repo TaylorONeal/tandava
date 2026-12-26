@@ -1,8 +1,8 @@
 {
  "market": "seattle",
- "fetched_at": "2026-11-11T05:36:30.624Z",
+ "fetched_at": "2026-12-04T06:59:19.236Z",
  "endpoint": "https://overpass-api.de/api/interpreter",
- "osm_base": "2026-11-11T05:35:51Z",
+ "osm_base": "2026-12-04T06:58:39Z",
  "license": "ODbL-1.0",
  "attribution": "(c) OpenStreetMap contributors",
  "query": "[out:json][timeout:300];\n(\n  nwr[\"sport\"~\"yoga|pilates\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"disused:sport\"~\"yoga|pilates\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"leisure\"~\"fitness_centre|sports_centre|sports_hall|studio|dance\"][\"name\"~\"yoga|pilates|ashtanga|vinyasa|bikram|kundalini|iyengar\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"club\"][\"name\"~\"yoga|pilates|ashtanga|vinyasa|bikram|kundalini|iyengar\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"healthcare\"][\"name\"~\"yoga\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"amenity\"~\"community_centre|social_centre|events_venue\"][\"name\"~\"yoga\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"shop\"~\"yoga\"](47.48,-122.44,47.74,-122.22);\n  nwr[\"disused:leisure\"~\"fitness_centre|sports_centre|studio\"][\"name\"~\"yoga|pilates|ashtanga|vinyasa|bikram|kundalini|iyengar\",i](47.48,-122.44,47.74,-122.22);\n  nwr[\"was:name\"~\"yoga\",i](47.48,-122.44,47.74,-122.22);\n);\nout center tags meta;",
@@ -645,19 +645,21 @@
    "id": 2270112963,
    "lat": 47.641085,
    "lon": -122.3202154,
-   "timestamp": "2026-06-27T01:43:07Z",
-   "version": 4,
-   "changeset": 184675341,
-   "user": "Lumikeiju",
-   "uid": 20996589,
+   "timestamp": "2026-11-14T21:50:54Z",
+   "version": 5,
+   "changeset": 191961041,
+   "user": "brooke10101010",
+   "uid": 24154775,
    "tags": {
     "addr:city": "Seattle",
     "addr:housenumber": "2351",
     "addr:postcode": "98102",
     "addr:street": "10th Avenue East",
     "check_date": "2026-06-26",
+    "email": "info@pilateson10th.com",
     "leisure": "fitness_centre",
     "name": "Pilates on 10th",
+    "phone": "20677094030",
     "source": "King County GIS;data.seattle.gov",
     "sport": "pilates",
     "website": "https://www.pilateson10th.com"
@@ -710,6 +712,31 @@
     "phone": "+1-206-402-6772",
     "sport": "yoga",
     "website": "https://haleayoga.com"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2327652063,
+   "lat": 47.6176125,
+   "lon": -122.3461088,
+   "timestamp": "2026-11-28T23:00:29Z",
+   "version": 4,
+   "changeset": 192599444,
+   "user": "Lumikeiju",
+   "uid": 20996589,
+   "tags": {
+    "addr:city": "Seattle",
+    "addr:country": "US",
+    "addr:housenumber": "2517",
+    "addr:postcode": "98121",
+    "addr:state": "WA",
+    "addr:street": "5th Avenue",
+    "contact:email": "info@emeraldcitypilates.com",
+    "contact:phone": "+1-206-992-4814",
+    "contact:website": "https://emeraldcitypilates.com/",
+    "leisure": "fitness_centre",
+    "name": "Emerald City Pilates",
+    "opening_hours": "Mo 08:00-20:30; Tu-Th 07:00-20:30; Fr 07:00-18:00; Sa-Su closed"
    }
   },
   {
@@ -1312,19 +1339,21 @@
    "id": 2462449191,
    "lat": 47.681606,
    "lon": -122.3551067,
-   "timestamp": "2026-08-09T01:55:05Z",
-   "version": 10,
-   "changeset": 187158740,
-   "user": "extraordinarymachine",
-   "uid": 23955730,
+   "timestamp": "2026-12-03T05:26:32Z",
+   "version": 11,
+   "changeset": 192780304,
+   "user": "MountMapWall",
+   "uid": 24381380,
    "tags": {
     "addr:city": "Seattle",
     "addr:housenumber": "7216",
     "addr:postcode": "98103",
     "addr:street": "Greenwood Avenue North",
-    "check_date": "2026-08-08",
+    "check_date": "2026-12-02",
+    "check_date:opening_hours": "2026-12-02",
     "leisure": "fitness_centre",
     "name": "Vitality Pilates",
+    "opening_hours": "Mo,We-Fr 06:00-20:00; Sa 08:00-13:30; Su 09:00-13:00; Tu 06:00-20:30",
     "source": "King County GIS;data.seattle.gov",
     "website": "https://www.vitalitypilates.com/"
    }
@@ -1742,25 +1771,6 @@
     "source": "King County GIS",
     "sport": "yoga",
     "website": "https://www.thekoraco.com"
-   }
-  },
-  {
-   "type": "node",
-   "id": 5599290821,
-   "lat": 47.6176196,
-   "lon": -122.3461055,
-   "timestamp": "2024-03-29T02:19:25Z",
-   "version": 4,
-   "changeset": 149293347,
-   "user": "TheDutchMan13",
-   "uid": 1330847,
-   "tags": {
-    "addr:housenumber": "2517",
-    "addr:state": "WA",
-    "leisure": "fitness_centre",
-    "name": "Emerald City Pilates",
-    "phone": "+1-206-992-4814",
-    "website": "emeraldcitypilates.com"
    }
   },
   {
