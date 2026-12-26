@@ -1,7 +1,7 @@
-Original prompt: Create a blog post with a game based on the financial model posts. Draw on Cuecraft/Yogaflow and Thinkermetrics game mechanics; review current desktop/mobile game guidance. Only accessible from the blog, excluded from product, demo, landing page and normal installations. Tone must be positive and fun.
+Studio Sprout is a financial model game available only from the blog. Keep it out of the product, demo, landing page and normal installations.
 
 - Reviewed existing app: no blog or financial-model posts in this checkout. Asked for source location; using clearly labeled illustrative studio unit economics while awaiting it.
-- Reviewed Yogaflow SocialNumbers F626, ResultReveal and Thinkermetrics ResultReveal. Applying previews, responsive choices, warm explanatory feedback and short rounds.
+- Use previews, responsive choices, warm explanatory feedback and short rounds.
 - Architecture: standalone editorial Vite multi-page build outside src/public; product build and routes have zero imports. No deployment or navigation change to product.
 
 - User supplied https://tandavastudio.com/blog. Fetched origin: main checkout was behind published blog work. Created isolated `codex/blog-studio-sprout` worktree from origin/main, preserving original checkout edits.

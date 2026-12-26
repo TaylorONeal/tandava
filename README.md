@@ -75,7 +75,7 @@ Studios also reach customers outside the app: the embeddable booking widget (`pu
 
 ### Native apps (separate implementation review)
 
-Two store apps are planned, following the "two apps, one backend" model: **Tandava** for members (`com.tandava.app`) and **Tandava Studio** for owners and staff (`com.tandava.studio`). The base branch documents the Oct 8 plan; native implementation is being reviewed separately in PR #102. No native project is included in this documentation PR. Consult that PR and `docs/app-store/STORE-APPS.md` for current build and release evidence. The recommended shell is Capacitor, the same approach used by the sibling Purafield apps.
+Tandava uses one backend for two apps. **Tandava** (`com.tandava.app`) serves members. **Tandava Studio** (`com.tandava.studio`) serves owners and staff. See [the native app guide](docs/app-store/STORE-APPS.md) for build and release notes.
 
 ```mermaid
 graph TB
@@ -340,13 +340,9 @@ The database uses Row Level Security (RLS) for multi-tenant isolation. Each stud
 | [docs/developer/](docs/developer/) | Developer guides (domain model, key flows, integrations; mermaid diagrams) |
 | [docs/prd/](docs/prd/) | Product requirements documents |
 | [docs/architecture/](docs/architecture/) | Domain model, RBAC, multi-tenancy, reliability, compliance |
-| [docs/app-store/STORE-APPS.md](docs/app-store/STORE-APPS.md) | Planned native apps: two apps, one backend (decided Oct 8, 2026; nothing built yet) |
+| [docs/app-store/STORE-APPS.md](docs/app-store/STORE-APPS.md) | Native apps, shared backend and release notes |
 | [docs/data/CLASS_TYPES_TAXONOMY.md](docs/data/CLASS_TYPES_TAXONOMY.md) | Class-style taxonomy (class styles, not poses; Tandava has no pose library) |
 | [DATA_INTEROPERABILITY.md](DATA_INTEROPERABILITY.md) | Data ownership principles |
-
-### Portfolio context
-
-Tandava sits in the Purafield portfolio of yoga apps. The concrete cross-property link is attribution: PRD-024 prescribes the same attribution pattern and UTM vocabulary across purafieldstudio.com, cuecraftyoga.com, rationalyoga.com, and the CueCraft and WakeState listings. TeacherTree appears only as a link-in-bio referrer domain in `src/lib/analytics/channel.ts`; no doc describes Tandava as coupled to the other app repos, and it isn't: one SPA, one database, no shared backend with any sibling.
 
 ---
 

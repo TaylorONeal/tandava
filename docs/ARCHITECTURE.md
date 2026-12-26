@@ -157,4 +157,4 @@ For the full domain model with mermaid diagrams, see `docs/developer/01-domain-m
 
 ## Planned native apps
 
-`docs/app-store/STORE-APPS.md`: "two apps, one backend". **Tandava** for members (`com.tandava.app`) and **Tandava Studio** for owners and staff (`com.tandava.studio`). The base branch records the Oct 8 plan; native implementation is under separate review in PR #102 and is not part of this documentation PR. Check that PR and `docs/app-store/STORE-APPS.md` for dated build and release evidence. Recommended shell: Capacitor (same as the sibling Purafield apps). Storefront deep links (`/s/<slug>`, `/s/<slug>/book/<occurrenceId>`) are the future universal links; no new URL shape is planned.
+The member app (`com.tandava.app`) and Tandava Studio for owners and staff (`com.tandava.studio`) use the same backend. See [the native app guide](app-store/STORE-APPS.md) for implementation details. Storefront paths (`/s/<slug>`, `/s/<slug>/book/<occurrenceId>`) are the planned universal links.
