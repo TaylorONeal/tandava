@@ -59,7 +59,7 @@ async function heading(text) { await page.getByText(text, { exact: false }).firs
 
 await step('register', async () => {
   await page.goto(`${BASE}/auth/register?intent=studio&next=%2Fmanage%2Fonboarding`);
-  await page.getByLabel('First name').fill('Jordan');
+  await page.getByLabel('First name').fill('Jules');
   await page.getByLabel('Last name').fill('Rivera');
   await page.getByLabel('Email').fill(EMAIL);
   await page.getByLabel('Password', { exact: true }).fill(PW);

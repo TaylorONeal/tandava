@@ -42,12 +42,12 @@ flowchart TD
 4. **Add Staff**
    - Sarah (owner, also teaches)
    - Maya (teacher, per-class $50)
-   - Jordan (teacher, hybrid $35 + 10%)
+   - Jules (teacher, hybrid $35 + 10%)
 
 5. **Create Schedule Rules**
    - Vinyasa: Mon/Wed/Fri 9am, Sarah teaches
    - Yin: Tue/Thu 7pm, Maya teaches
-   - Hot Power: Sat 10am, Jordan teaches
+   - Hot Power: Sat 10am, Jules teaches
 
 6. **Connect Stripe**
    - Stripe Connect onboarding
@@ -162,7 +162,7 @@ flowchart TD
 
 ## Scenario 4: Teacher Pay Period
 
-**Story:** It's February 15th. Sarah needs to calculate pay for Maya and Jordan for the first half of February.
+**Story:** It's February 15th. Sarah needs to calculate pay for Maya and Jules for the first half of February.
 
 ### Flow
 
@@ -179,8 +179,8 @@ sequenceDiagram
     DB-->>SYS: 8 classes
     SYS->>SYS: 8 × $50 = $400
 
-    Note over SYS: Process Jordan (hybrid $35 + 10%)
-    SYS->>DB: GET sessions taught by Jordan
+    Note over SYS: Process Jules (hybrid $35 + 10%)
+    SYS->>DB: GET sessions taught by Jules
     DB-->>SYS: 3 classes
     SYS->>DB: GET revenue per class
     DB-->>SYS: $420, $380, $450
@@ -188,7 +188,7 @@ sequenceDiagram
 
     Note over SYS: Add tips
     SYS->>DB: GET tips Feb 1-15
-    DB-->>SYS: Maya: $45, Jordan: $32
+    DB-->>SYS: Maya: $45, Jules: $32
 
     SYS-->>SARAH: Payroll Summary
 ```
@@ -198,14 +198,14 @@ sequenceDiagram
 | Teacher | Classes | Base Pay | Revenue Share | Tips | Total |
 |---------|---------|----------|---------------|------|-------|
 | Maya | 8 | $400 | — | $45 | $445 |
-| Jordan | 3 | $105 | $125 | $32 | $262 |
+| Jules | 3 | $105 | $125 | $32 | $262 |
 
 ### Export for Bookkeeper
 
 ```csv
 Teacher,Period,Classes,Hours,Base Pay,Revenue Share,Tips,Total
 Maya Patel,Feb 1-15,8,10.0,400.00,0.00,45.00,445.00
-Jordan Lee,Feb 1-15,3,3.75,105.00,125.00,32.00,262.00
+Jules Lee,Feb 1-15,3,3.75,105.00,125.00,32.00,262.00
 ```
 
 **Concepts exercised:**
@@ -261,7 +261,7 @@ Date,Location,Category,Gross,Discounts,Net,Tax,Refunds,Revenue
 
 ## Scenario 6: Handling a Substitution
 
-**Story:** Maya can't teach Tuesday's Yin class. Jordan will sub.
+**Story:** Maya can't teach Tuesday's Yin class. Jules will sub.
 
 ### Flow
 
@@ -269,29 +269,29 @@ Date,Location,Category,Gross,Discounts,Net,Tax,Refunds,Revenue
 sequenceDiagram
     participant MAYA as Maya
     participant SYS as System
-    participant JORDAN as Jordan
+    participant JULES as Jules
     participant SARAH as Sarah
 
     MAYA->>SYS: Request sub for Feb 11 Yin
     SYS->>SYS: Mark session as "sub_needed"
 
-    SYS->>JORDAN: Notification: Sub available
+    SYS->>JULES: Notification: Sub available
     SYS->>SARAH: Notification: Sub requested
 
-    JORDAN->>SYS: Accept sub
-    SYS->>SYS: Update session teacher = Jordan
+    JULES->>SYS: Accept sub
+    SYS->>SYS: Update session teacher = Jules
 
     Note over SYS: Feb 11 arrives
     SYS->>SYS: Students check in
-    SYS->>SYS: Tips go to Jordan
-    SYS->>SYS: Payroll entry for Jordan
+    SYS->>SYS: Tips go to Jules
+    SYS->>SYS: Payroll entry for Jules
 ```
 
 ### Key Points
 
 - Session teacher updated, not duplicated
 - Bookings unchanged (students still attending same session)
-- Tips go to actual teacher (Jordan), not originally scheduled (Maya)
+- Tips go to actual teacher (Jules), not originally scheduled (Maya)
 - Payroll reflects who actually taught
 
 **Concepts exercised:**

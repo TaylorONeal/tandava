@@ -431,7 +431,7 @@ All exports include the pay model used for transparency:
 Teacher,Date,Class,Pay Model,Base Rate,Students,Revenue,Calculated Pay,Bonus,Total
 Maya Patel,2026-02-01,Morning Vinyasa,hybrid,$35 + 10%,22,$550.00,$35.00,$55.00,$0,$90.00
 Maya Patel,2026-02-01,Hot Power,hybrid,$35 + 10%,28,$700.00,$35.00,$70.00,$25.00,$130.00
-Jordan Lee,2026-02-01,Yin Yoga,per_class,$50,15,$375.00,$50.00,$0,$0,$50.00
+Jules Lee,2026-02-01,Yin Yoga,per_class,$50,15,$375.00,$50.00,$0,$0,$50.00
 ```
 
 **Columns explained:**
