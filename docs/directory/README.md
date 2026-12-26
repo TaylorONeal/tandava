@@ -9,7 +9,7 @@ engines yet. The docs below began as the spec, so check the code for what is bui
 | Doc | What it is |
 |---|---|
 | [PRD-028](../prd/PRD-028-studio-directory.md) | The product spec: pages, tiers, rollout phases SD0 to SD5, gates |
-| [SHARED-CORE.md](SHARED-CORE.md) | The directory engine shared with TeacherTree's teacher directory: schema pattern, attribute tiers, status vocabulary, gates. Canonical copy lives here; an identical copy lives in the teachertree repo |
+| [SHARED-CORE.md](SHARED-CORE.md) | Directory schema, attribute tiers, status vocabulary and publication gates |
 | [BOOKING-PLATFORMS.md](BOOKING-PLATFORMS.md) | Vendor taxonomy (shared seed list) + detection fingerprints + the platform history model |
 | [SCRAPING-PLAN.md](SCRAPING-PLAN.md) | Collection pipeline, sources, politeness and legal gates, accuracy rules |
 | [TASKS.md](TASKS.md) | The ordered task board with acceptance lines and decision gates |

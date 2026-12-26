@@ -11,8 +11,7 @@ nothing is published. This PRD authorizes design only.
 built from publicly available information on their own sites. Not a review
 site. Positive only. Each listing shows the studio's status and the booking
 software it uses now and used previously, and links out to the studio.
-**Companions:** [Shared Directory Core](../directory/SHARED-CORE.md) (the
-architecture this shares with the TeacherTree teacher directory),
+**Companions:** [Shared Directory Core](../directory/SHARED-CORE.md),
 [Booking Platforms](../directory/BOOKING-PLATFORMS.md),
 [Scraping Plan](../directory/SCRAPING-PLAN.md),
 [Task board](../directory/TASKS.md).
@@ -52,9 +51,7 @@ and where is its real site and socials."
    page is a door into Tandava for owners and a useful answer for students.
 3. **The claim funnel.** A studio page an owner can claim is a warmer first
    contact than any ad: they arrive to correct or complete their own listing
-   and find the product behind it. TeacherTree runs the same loop for
-   teachers; the two loops reinforce each other once teacher to studio
-   associations land (Shared Core, section 4.6).
+   and find the product behind it.
 4. **Goodwill.** A directory that is accurate, positive, and easy to correct
    or leave is a genuinely useful thing for the community, and it makes
    Tandava known as the people who keep the map, not the people who scrape
@@ -124,16 +121,14 @@ Supabase rule from the Oct 30 Data API change):
 - `booking_platforms`, `booking_platform_history` (section 4.5; seed data
   from Booking Platforms, section 1)
 - `directory_corrections`, `directory_audit_log`, `directory_suppressions`
-  (section 4.7, ported from the TeacherTree PR #79 pattern)
+  (section 4.7)
 - `directory_relationships` is **not** built in Tandava v1. Teacher to
-  studio associations are built in TeacherTree first and synced per D4.
+  studio associations depend on a future one-way sync from TeacherTree.
 
 RLS: public read only through a `directory_public_studios` view that exposes
 published entities and verified public-tier facts only. The base tables are
 service-role / admin only. An anonymous caller must never be able to read an
-internal-tier field; this gets an explicit RLS test (TeacherTree had exactly
-this bug class in its studios table in Oct 2026 and closed it; do not
-re-open it here).
+internal-tier field. Cover that boundary with an explicit RLS test.
 
 ## Collection
 
@@ -145,7 +140,7 @@ the booking platform from fingerprints, dedupe on domain, and put everything
 in front of a human before it publishes. Monthly light re-crawl watches for
 the two changes that matter: status and platform migrations.
 
-## Rollout (SD phases; names mirror TeacherTree D phases on purpose)
+## Rollout
 
 | Phase | What | Gate to exit |
 |---|---|---|
@@ -154,7 +149,7 @@ the two changes that matter: status and platform migrations.
 | SD2 | Pilot collection, Austin, 100 to 200 studios, **stays private** | Platform precision at least 95% on a 50-studio hand-checked sample; status corroboration rule exercised |
 | SD3 | Public launch, Austin only: `/studios` + detail pages, claim + correction doors live, crawler info page live | All Shared Core section 8 gates pass for Austin; explicit owner go-ahead to publish |
 | SD4 | More markets (Seattle, then NYC/SF/LA), Bali/Koh Phangan only after jurisdiction review | Per-market go-ahead, same gates each time |
-| SD5 | Associations + sync: teachers on studio pages come from TeacherTree via its D4 sync; claimed studios merge their directory page with their storefront | TeacherTree D4 shipped |
+| SD5 | Import teacher associations from TeacherTree and merge claimed directory pages with studio storefronts | One-way sync available |
 
 Phases do not auto-advance. Each gate is a decision for the maintainer, and SD3 is
 the bright line: before it, everything is private drafts.
@@ -182,4 +177,4 @@ become the point, the product has drifted from this PRD.
 | Q3 | Studio chains with one site, many locations: entity per location (scraping plan) may flood a market | Review at SD2 |
 | Q4 | "Booking via" line could read as endorsement or as surveillance depending on tone; copy needs one careful pass with real examples before SD3 | Open |
 | Q5 | Interaction with PRD-023 Studio Network and Discover if a listed studio joins Tandava: directory page and storefront must merge gracefully, not duplicate | Design at SD5 |
-| Q6 | Fitness scope creep (pilates, barre, gyms): v1 is yoga studios, TeacherTree's world, on purpose | Decided for v1 |
+| Q6 | Should we include pilates, barre and gyms? | Yoga studios only for v1 |

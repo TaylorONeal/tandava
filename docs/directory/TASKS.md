@@ -38,7 +38,7 @@ Related: [PRD-028](../prd/PRD-028-studio-directory.md),
       published entities and verified public-tier facts.
       Acceptance: automated tests prove anon cannot read internal-tier
       columns, draft entities, or suppressed entities.
-- [ ] **SD1-3** Admin review queue (port the TeacherTree PR #79 pattern):
+- [ ] **SD1-3** Admin review queue:
       list drafts, inspect facts with evidence and source links, publish /
       edit / reject / suppress, revision conflict handling, audit entries.
       Acceptance: a hand-entered studio flows through every state; an edit
@@ -115,7 +115,7 @@ Related: [PRD-028](../prd/PRD-028-studio-directory.md),
 
 ## SD5: Associations and claim merge
 
-- [ ] **SD5-1** Consume TeacherTree D4 one-way studio fact sync; reconcile
+- [ ] **SD5-1** Consume TeacherTree one-way studio fact sync; reconcile
       conflicts in favour of the claimed / first-party record.
 - [ ] **SD5-2** Teacher chips on studio pages from TeacherTree associations
       (Shared Core 4.6), each linking to the teacher's TeacherTree page.
@@ -137,7 +137,7 @@ Related: [PRD-028](../prd/PRD-028-studio-directory.md),
 | Date | Decision | By |
 |---|---|---|
 | 2026-10-23 | Directory concept approved as spec only. Nothing collected, nothing published. Route working name `/studios`, index also reachable as `/directory` | The maintainer (concept), Muse (docs) |
-| 2026-10-23 | Shared core with TeacherTree teacher directory: one spec, two implementations, no shared database at v1 | The maintainer (direction), Muse (design) |
+| 2026-10-23 | Keep studio data in Tandava and use stable identifiers for teacher associations | The maintainer (direction), Muse (design) |
 | 2026-11-10 | Build v1 now as a static directory on `/studios`: listings generated from OpenStreetMap (ODbL) plus named seeds, bundled into the site, no database change. Archived studios stay listed, hidden from search unless asked for | The maintainer (direction), Claude (build) |
 | 2026-11-10 | Attributes: status (active vs archived), Instagram, website, phone, description, styles (multi-select from the shared taxonomy, hidden sub-styles like Power Vinyasa roll up), current and previous studio software from a full list (118 entries incl. gym, salon, scheduling). Filters: country, state, city, style, software | The maintainer |
 | 2026-11-10 | Phone and street address are shown (studio business details, never anyone's home). Supersedes PRD-028 "What the page never shows" for those two fields | The maintainer |

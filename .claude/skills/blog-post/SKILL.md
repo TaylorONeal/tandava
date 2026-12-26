@@ -12,9 +12,7 @@ description: >-
 Turn a topic, outline, or rough draft into a publish-ready markdown post for the
 Tandava blog. Output is a single `.md` file in `src/content/blog/`.
 
-> This is a starter skill. If you have a preferred blog-post workflow (e.g. the
-> one used for cuecraft), drop its instructions in here — the frontmatter
-> contract below is what the Tandava blog actually reads, so keep that intact.
+> Keep the frontmatter contract below intact when adapting this workflow.
 
 ## Before writing
 

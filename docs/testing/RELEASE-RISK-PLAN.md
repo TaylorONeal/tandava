@@ -54,8 +54,8 @@ result and evidence path. Any test retry records its first failure too.
    validation FAILED because its App Store app record is missing. Studio validation
    NOT RUN: conditional payload approval has since been received, but its app record
    is still absent.
-4. Verify physical iPhone identities and preserve installed data. TestFlight109
-   belongs to TeacherTree; Tandava build2 has not been uploaded. No generic
+4. Verify physical iPhone identities and preserve installed data. Tandava
+   build 2 has not been uploaded. No generic
    reinstall/reset instruction is an acceptable substitute for diagnosis.
 5. With existing review accounts and sandbox configuration verified, execute P0
    role journeys and payment/notification cases, then accessibility and interruption
