@@ -33,8 +33,8 @@ Reviewed current primary guidance and local examples:
 - [Apple: Game controls](https://developer.apple.com/design/human-interface-guidelines/game-controls): direct touch controls, visible interaction feedback.
 - [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/full-list/): keyboard operation, no essential color-only feedback, readable instructions, reduced motion.
 - [Google: Lessons learned building games](https://developers.google.com/assistant/games/guide/lessons-learned): teach the goal through the opening, immediate pressed feedback.
-- Cuecraft/Yogaflow `F626-socialnumbers-game-feel.md`, `ResultReveal.tsx`: pre-decision forecasts, tradeoffs, a warm reveal, reduced motion.
-- Thinkermetrics `src/components/game/ResultReveal.tsx`: tie result feedback to a concrete learning concept. Adapted the pattern, not code or dependencies.
+
+Show tradeoffs before each decision. Explain the financial concept behind each result and respect reduced motion preferences.
 
 No claim of measured retention or “world-class fun” is made; playtesting with real readers remains useful.
 

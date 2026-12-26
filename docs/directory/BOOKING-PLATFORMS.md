@@ -2,7 +2,7 @@
 
 Status: spec, not built. Written 2026-10-23. Owner: the maintainer.
 Part of [PRD-028](../prd/PRD-028-studio-directory.md). The seed list in
-section 1 is shared verbatim with TeacherTree (see
+section 1 defines the booking platform vocabulary (see
 [SHARED-CORE.md](SHARED-CORE.md) section 4.5).
 
 Spelling note: the platform Tay named as "Arqueta" is **Arketa**
@@ -38,7 +38,7 @@ Spelling note: the platform Tay named as "Arqueta" is **Arketa**
 
 Rules:
 
-- Adding a platform is a taxonomy change in both repos in the same session.
+- When adding a platform, update the taxonomy and its detection signatures together.
 - `unknown` and `none` are observations, not insults, and `none` only displays
   when a human verified there is genuinely no booking link.
 

@@ -149,7 +149,7 @@ Data the member gives the studio (their name shown after a scan) is the studio's
 | Field | URL | Exists? |
 |---|---|---|
 | Privacy Policy URL | https://tandavastudio.com/privacy | Route exists (`/privacy` in `src/App.tsx`, text in `src/content/legal/index.ts`, updated Oct 10, 2026). The page is a client-side app, so a fetch shows only "Loading..."; open it in a browser to confirm. **Gap:** it doesn't mention the camera. Add one line: "The Tandava Studio app uses your camera only to read a member's check-in pass on your device. No photos or video are stored or sent." |
-| Support URL | **None yet.** | No `/support` or `/help` route in `src/App.tsx`. Apple says the support URL must lead to real contact info. Options: add `https://tandavastudio.com/support` (contact email, Austin TX, short FAQ: how staff get invited, camera permission, how to delete an account), or add Tandava Studio to https://www.purafieldstudio.com/support, which today covers CueCraft, WakeState, JetSweep and Alpine Pack only. |
+| Support URL | **None yet.** | No `/support` or `/help` route in `src/App.tsx`. Apple says the support URL must lead to real contact info. Options: add `https://tandavastudio.com/support` (contact email, Austin TX, short FAQ: how staff get invited, camera permission, how to delete an account), or add Tandava Studio to https://www.purafieldstudio.com/support. |
 | Marketing URL (optional) | https://tandavastudio.com/for-studios | Route exists in `src/App.tsx` |
 
 ### App Review notes (paste into App Store Connect > App Review Information > Notes) [2820]

@@ -13,7 +13,7 @@ one business name, and the maintainer's personal account stays a member, not the
 
 | Service | Why it must be this identity |
 |---|---|
-| Supabase | Free-project limit is per account holder (2), not per org. The maintainer's login already uses both (ThinkerMetrics, CueCraft). A separate Supabase account signed up as the operator account gets its own 2 free projects. Pro ($25/mo) is optional later: removes the 7-day inactivity pause and adds backups. Do NOT host Tandava inside the CueCraft or ThinkerMetrics projects (shared auth, colliding `stripe_events`, `waitlist`, `sessions`, `users`/`profiles` tables) |
+| Supabase | Create a dedicated project for Tandava. Check the operator account’s project quota first. Reusing another application’s project risks shared authentication and table name collisions. |
 | Vercel | Hobby teams are for non-commercial use. A paid booking product needs Pro ($20/mo) |
 | Stripe | The Connect platform account is verified against a legal entity (EIN or SSN) and a bank account. Longest lead time |
 | Resend | Supabase's built-in mail is 2 emails per hour. Sign-up confirmations need custom SMTP from a verified domain |

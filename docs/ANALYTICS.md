@@ -20,7 +20,7 @@ Events carry an anonymous visitor id (`tandava.vid`, a random id in localStorage
 
 ### Events
 
-The original six funnel names are unchanged. The rest follow the shared portfolio taxonomy (snake_case, same names in every Purafield app).
+The original six funnel names are unchanged. New event names use `snake_case`.
 
 | Event | When | Props | Emitted by |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Separate from the funnel, Tandava has first-party attribution for marketing sour
 | Edge function | `supabase/functions/analytics-session` | Server-side session endpoint with a per-source rate limit (salted IP hash kept at most a day; salt via `ANALYTICS_IP_SALT` Supabase secret, falling back to `EXPRESS_IP_SALT`) |
 | Owner UI | `/manage/analytics/sources`, `/manage/utm-builder` | Attribution sources dashboard and UTM builder for studio owners |
 
-Specs: `docs/prd/ATTRIBUTION_TRACKING.md` and PRD-024, which applies the same pattern and UTM vocabulary across Purafield's sites and store listings.
+Specs are in [Attribution tracking](prd/ATTRIBUTION_TRACKING.md) and [PRD-024](prd/PRD-024-attribution-everywhere.md).
 
 ```mermaid
 graph LR
