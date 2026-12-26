@@ -1,49 +1,99 @@
 name: Stripe smoke
 
-# LP-1 automation: buys a test class pack on a disposable local project through
-# stripe-checkout, delivers the signed webhook events (paid, redelivered,
-# refunded) and checks the database. Stripe TEST mode only; the script refuses
-# live keys and live sessions. See scripts/smoke/stripe-smoke.mjs.
-# Runs only from main (schedule or manual), never on pull requests.
-# Provisioning that local Supabase/DB fixture is an explicit prerequisite.
-# Until it exists, fail before authentication/provider requests; do not restore
-# broad financial-table runtime grants to make the old hosted harness pass.
+# LP-1 automation. Both jobs start a disposable local Supabase stack inside the
+# runner (scripts/smoke/local-stack.sh): every migration on an empty database,
+# one test studio and pack, the real edge functions. Nothing hosted is reachable:
+# the script and the smoke both refuse non-loopback targets, and no Supabase
+# credential is ever given to this workflow.
+#
+#   offline: on pull requests that touch payments, and on demand. No secrets.
+#            Sign-in, signed webhook delivery, fulfilment and idempotent
+#            redelivery, without any Stripe call.
+#   stripe:  daily and on demand, main only. Adds the real Stripe TEST-mode
+#            Checkout session and the refund webhook. Uses one secret,
+#            SMOKE_STRIPE_TEST_KEY, from the "stripe-smoke" environment, which
+#            only main may use. The script refuses live keys and live sessions.
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 9 * * *" # daily, 09:17 UTC
+  pull_request:
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/functions/stripe-checkout/**"
+      - "supabase/functions/stripe-webhook/**"
+      - "supabase/functions/_shared/**"
+      - "src/lib/stripeAppScope.ts"
+      - "src/lib/classCancel.ts"
+      - "scripts/smoke/**"
+      - ".github/workflows/stripe-smoke.yml"
 
 concurrency:
-  group: stripe-smoke
+  group: stripe-smoke-${{ github.ref }}
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
-  smoke:
-    name: stripe checkout -> webhook -> refund (test mode)
+  offline:
+    name: local stack -> webhook -> fulfilment (no Stripe)
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 10 # requests time out at 20s; leaves room for the refund and cleanup
-    # Secrets live in the "stripe-smoke" environment, which only main may use,
-    # so branch or PR code never receives them. The script is unit-tested in CI
-    # (npm test) without secrets.
-    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.67.1
+      - name: Start the disposable local stack
+        run: bash scripts/smoke/local-stack.sh up
+      - name: Run the offline smoke
+        run: |
+          set -a; . .smoke/local.env; set +a
+          SMOKE_OFFLINE=1 node scripts/smoke/stripe-smoke.mjs
+      - name: Function logs on failure
+        if: failure()
+        run: tail -n 80 .smoke/stack/functions.log || true
+      - name: Stop the stack
+        if: always()
+        run: bash scripts/smoke/local-stack.sh down
+
+  stripe:
+    name: stripe checkout -> webhook -> refund (test mode)
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     environment: stripe-smoke
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Require isolated smoke target
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.67.1
+      - name: Start the disposable local stack
         env:
-          SUPABASE_URL: ${{ vars.SMOKE_SUPABASE_URL }}
-          SMOKE_DATABASE_URL: ${{ secrets.SMOKE_DATABASE_URL }}
-        run: node --input-type=module -e 'import { assertLocalTargets } from "./scripts/smoke/local-store.mjs"; assertLocalTargets(process.env);'
-      - name: Run smoke test
-        env:
-          SUPABASE_URL: ${{ vars.SMOKE_SUPABASE_URL }}
-          SMOKE_DATABASE_URL: ${{ secrets.SMOKE_DATABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SMOKE_SUPABASE_ANON_KEY }}
-          SMOKE_CLASS_PACK_TYPE_ID: ${{ vars.SMOKE_CLASS_PACK_TYPE_ID }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SMOKE_SUPABASE_SECRET_KEY }}
           STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
-          STRIPE_WEBHOOK_SECRET: ${{ secrets.SMOKE_STRIPE_WEBHOOK_SECRET }}
-        run: node scripts/smoke/stripe-smoke.mjs
+        run: |
+          if [ -z "$STRIPE_TEST_KEY" ]; then
+            echo "SMOKE_STRIPE_TEST_KEY is not set in the stripe-smoke environment; see docs/developer/stripe-setup.md."
+            exit 1
+          fi
+          bash scripts/smoke/local-stack.sh up
+      - name: Run the Stripe test-mode smoke
+        env:
+          STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
+        run: |
+          set -a; . .smoke/local.env; set +a
+          node scripts/smoke/stripe-smoke.mjs
+      - name: Function logs on failure
+        if: failure()
+        run: tail -n 80 .smoke/stack/functions.log || true
+      - name: Stop the stack
+        if: always()
+        run: bash scripts/smoke/local-stack.sh down
