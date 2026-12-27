@@ -686,3 +686,8 @@ Checked live on December 24 unless a line says otherwise.
   provider and client compatibility, partial setup/import recovery, deletion
   operations, physical device checks and release approval. The isolated
   full-stack smoke workflow from #178 remains intact and needs a separate run.
+- Review follow-up on #181. Reproduced an earlier admin assignment masking
+  a later owner assignment and configured demo setup rendering blank.
+  Setup and Team now resolve the active owner. The configured demo advanced
+  without function requests. All 60 synthetic browser tests passed, along
+  with app typecheck, lint, 925 unit tests and both native web asset builds.

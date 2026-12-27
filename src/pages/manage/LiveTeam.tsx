@@ -15,7 +15,9 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { useMyAdminStudio } from "@/hooks/useAttribution";
+import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/contexts/AuthContext";
+import { loadOwnerSetup } from "@/lib/hosted/ownerSetup";
 import { api } from "@/lib/backend";
 import { Link } from "react-router-dom";
 import { CalendarClock, History, Loader2, Mail, UserPlus } from "lucide-react";
@@ -25,13 +27,22 @@ import { TEAM_ROLES, TEAM_STEPS, assignmentNote, offboardingSummary, statusOf, t
 const ROLE_LABEL: Record<string, string> = { owner: "Owner", teacher: "Teacher", front_desk: "Front desk", admin: "Admin" };
 
 export default function LiveTeam() {
-  const studio = useMyAdminStudio();
+  const { user } = useAuth();
+  const studio = useQuery({
+    queryKey: ["team-owner", user?.id],
+    enabled: Boolean(user?.id),
+    retry: false,
+    queryFn: async () => {
+      const status = await loadOwnerSetup();
+      return { id: status.studioId, name: status.studio?.name };
+    },
+  });
   if (studio.isLoading) return <ManageLayout><p>Loading your studio…</p></ManageLayout>;
-  if (studio.isError || !studio.data?.studio_id || studio.data.staff_role !== "owner") {
+  if (studio.isError || !studio.data?.id) {
     return <ManageLayout><p role="alert">Couldn’t verify studio ownership.</p>
       <Button onClick={() => void studio.refetch()}>Try again</Button></ManageLayout>;
   }
-  return <StudioTeam key={studio.data.studio_id} studioId={studio.data.studio_id} name={studio.data.name} />;
+  return <StudioTeam key={studio.data.id} studioId={studio.data.id} name={studio.data.name || "your studio"} />;
 }
 
 function StudioTeam({ studioId, name }: { studioId: string; name: string }) {

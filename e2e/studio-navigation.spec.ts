@@ -299,3 +299,32 @@ test("returning from Stripe cannot claim readiness while charges are disabled", 
   await expect(page.getByText("Stripe is reviewing your details").first()).toBeVisible();
   await expect(page.getByText("Payments are set up")).toHaveCount(0);
 });
+
+test("an earlier admin assignment cannot redirect owner setup or Team", async ({ page }) => {
+  await studioSession(page);
+  const adminId = "22222222-2222-2222-2222-222222222222";
+  const ownerId = "11111111-1111-1111-1111-111111111111";
+  const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
+  const targets: string[] = [];
+  await page.route("http://127.0.0.1:54321/**", async route => {
+    const request = route.request();
+    if (request.method() === "OPTIONS") return route.fallback();
+    if (request.url().includes("/rpc/get_my_admin_studio")) {
+      return route.fulfill({ headers, json: [{ studio_id: adminId, name: "Admin studio", staff_role: "admin" }] });
+    }
+    if (request.url().includes("/functions/v1/onboarding")) {
+      const body = request.postDataJSON();
+      if (body.studioId === adminId) return route.fulfill({ headers, status: 409, json: {} });
+      if (body.step === "status") return route.fulfill({ headers, json: {
+        ok: true, studioId: ownerId, studio: { name: "Owned studio" }, completedSteps: [], currentStep: "studio",
+      } });
+      if (body.step === "staff_list") targets.push(body.studioId);
+    }
+    return route.fallback();
+  });
+  await page.goto("/manage/onboarding");
+  await expect(page.getByLabel("Studio Name")).toHaveValue("Owned studio");
+  await page.goto("/manage/teachers");
+  await expect.poll(() => targets).toContain(ownerId);
+  expect(targets.every(id => id === ownerId)).toBe(true);
+});

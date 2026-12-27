@@ -281,3 +281,7 @@ flags unchanged. Record candidate results in [PROGRESS](../plans/PROGRESS.md).
   before any retry. Deny access to existing accounts.
 - Verify Escape closes the discovery help dialog immediately after opening,
   returning keyboard focus to the triggering button.
+- Give one user an earlier admin assignment and a later owner assignment.
+  Setup and Team must use the owned studio. An ambiguous owner lookup must
+  still stop. With demo mode and backend settings both enabled, open setup
+  without a session, save a step and verify no function request leaves the page.

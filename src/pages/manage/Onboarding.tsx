@@ -11,7 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { api, data as backendData, isBackendConfigured } from "@/lib/backend";
+import { api } from "@/lib/backend";
+import { loadOwnerSetup, type OnboardingStatus } from "@/lib/hosted/ownerSetup";
 import { Textarea } from "@/components/ui/textarea";
 import { TimeZoneSelect } from "@/components/time/TimeZoneSelect";
 import { localTimeZone } from "@/lib/time/timeZones";
@@ -62,23 +63,6 @@ interface StaffRow {
 }
 
 const emptyStaffRow = (): StaffRow => ({ name: "", email: "", role: "teacher", payType: "per_class", payRate: "" });
-
-interface OnboardingStatus {
-  studioId: string | null;
-  studio?: {
-    name?: string; description?: string; timezone?: string; currency?: string;
-    primaryColor?: string; secondaryColor?: string; discoverable?: boolean; pageLive?: boolean; address?: string;
-    locationName?: string | null;
-  } | null;
-  completedSteps?: string[];
-  currentStep?: string;
-  isLaunched?: boolean;
-  stripeConnected?: boolean;
-  chargesEnabled?: boolean;
-  offerings?: { id: string; name: string }[];
-  staff?: { id: string; name: string }[];
-  rooms?: string[];
-}
 
 interface StepResult {
   ok?: boolean;
@@ -138,10 +122,10 @@ function Sel({ label, value, onChange, options, placeholder, disabled }: {
 }
 
 export default function Onboarding() {
-  const { user } = useAuth();
-  if (isBackendConfigured() && !user?.id) return null;
+  const { user, isDemoMode } = useAuth();
+  if (!isDemoMode && !user?.id) return null;
   // Legacy drafts do not identify an owner. Never attach one to a signed-in account.
-  const draftKey = DRAFT_KEY + ":" + (user?.id ?? "demo");
+  const draftKey = DRAFT_KEY + ":" + (isDemoMode ? "demo" : user?.id);
   return <SetupWizard key={draftKey} draftKey={draftKey} />;
 }
 
@@ -149,9 +133,9 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { refreshProfile } = useAuth();
+  const { refreshProfile, isDemoMode } = useAuth();
   // Fixed at build/config time: real backend vs demo dry-run.
-  const production = isBackendConfigured();
+  const production = !isDemoMode;
   const [step, setStep] = useState(0);
   const [done, setDone] = useState<Set<number>>(new Set());
   const [f, setF] = useState<Record<string, string>>(() => ({
@@ -171,7 +155,7 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
   const [launching, setLaunching] = useState(false);
   const [restoreFailed, setRestoreFailed] = useState(false);
   const [restoreAttempt, setRestoreAttempt] = useState(0);
-  const [restoring, setRestoring] = useState(isBackendConfigured());
+  const [restoring, setRestoring] = useState(production);
   const [studioId, setStudioId] = useState<string | null>(null);
   const [stripeConnected, setStripeConnected] = useState(false);
   const [stripeBusy, setStripeBusy] = useState(false);
@@ -364,12 +348,7 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
     let cancelled = false;
     (async () => {
       try {
-        const studio = await backendData.getMyAdminStudio();
-        if (studio.error) throw new Error();
-        const id = studio.data?.studio_id;
-        const { data, error } = await api.invoke<OnboardingStatus>("onboarding", { step: "status", studioId: id });
-        if (error || !data || (data.studioId !== null && !data.studioId?.trim())
-            || (id && id !== data.studioId)) throw new Error();
+        const data = await loadOwnerSetup();
         if (!cancelled) applyStatus(data, true);
       } catch {
         if (!cancelled) setRestoreFailed(true);
@@ -426,7 +405,7 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
   const handleSave = async () => {
     // Persist the step server-side when a backend is configured; demo just advances.
     let invited: number | undefined;
-    if (isBackendConfigured()) {
+    if (production) {
       setSaving(true);
       const isFirstStudioSave = STEPS[step].key === "studio" && !studioId;
       const { data, error } = await submitStep(STEPS[step].key);
@@ -484,7 +463,7 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
   };
 
   const handleConnectStripe = async () => {
-    if (!isBackendConfigured()) {
+    if (!production) {
       toast({ title: "Demo mode", description: "Payout setup is available once a backend is configured." });
       return;
     }
@@ -500,7 +479,7 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
 
   const handleLaunch = async () => {
     setLaunching(true);
-    if (isBackendConfigured()) {
+    if (production) {
       const { data, error } = await submitStep("launch");
       if (error || !confirmedStep(data, studioId)) {
         setLaunching(false);
@@ -511,7 +490,7 @@ function SetupWizard({ draftKey }: { draftKey: string }) {
     setLaunching(false);
     try { localStorage.removeItem(draftKey); } catch { /* best-effort */ }
     toast({ title: "Studio launched!", description: "Your studio is now live. Welcome to Tandava!" });
-    if (isBackendConfigured()) navigate("/manage");
+    if (production) navigate("/manage");
   };
 
   const updateStaff = (i: number, key: keyof StaffRow, value: string) =>
