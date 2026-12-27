@@ -1,6 +1,6 @@
 # Tandava Studio and Member release acceptance
 
-Updated October 21, 2026. Local integration branch `codex/app-store-excellence` combines main with draft PR #102 and held draft PR #106. Current execution receipts are in [PROGRESS](../plans/PROGRESS.md). Historical candidate evidence below keeps its original source/build.
+Historical baseline from October 21, 2026. Local integration branch `codex/app-store-excellence` combines main with draft PR #102 and held draft PR #106. Current execution receipts are in [PROGRESS](../plans/PROGRESS.md). Historical candidate evidence below keeps its original source/build.
 This is an acceptance plan and evidence ledger, not a claim of release readiness.
 Every pass names its layer. Local mocks and synthetic database fixtures do not
 establish hosted configuration, payment delivery or native reviewer acceptance.
@@ -243,3 +243,41 @@ completion screen. Verify the current studio ID accompanies the request and only
 confirmed server counts appear. Demo validation must never dispatch imports and
 must be labeled unsaved. Only member imports are offered; history must not show
 fixtures in live mode.
+
+### Synthetic regression checks for Member and Studio
+
+Use mocked adapters, a loopback browser build and synthetic fixtures. Keep release
+flags unchanged. Record candidate results in [PROGRESS](../plans/PROGRESS.md).
+
+- Exercise the account deletion adapter with an empty read, a broken response,
+  then a valid request. Only a null read means no request. Reject blank references,
+  non-scalar status, invalid timestamps and completion before receipt. Use the
+  in-memory fulfillment fixtures to check partial failure, recovery, ownership
+  and financial invariants. Never initiate a real request during this check.
+- Fail a drop-in booking lookup on web and native. Verify no hold or payment
+  session. Reject malformed purchase and portal inputs. Simulate overlapping
+  browser opens, delayed rejection, mismatched billing links and late launch
+  events. Preserve the current return and verify a genuine cold start still works.
+- Open Team by direct link as an owner and an admin. Only the owner should send
+  a staff-list request. Fail owner lookup, change the studio after restoring
+  setup, and fail Studio Info, branding and progress writes separately. Check
+  the draft remains visible on an absent or mismatched save receipt. Compare
+  the setup counter with the navigation count, including Launch.
+- Preview a generic CSV on a phone. Confirm the studio name, then send one valid
+  row and simulate two successes. Keep the preview available. Mix invalid,
+  duplicate and valid rows and check errors map back to the original body rows.
+  With access to two studios, omit the destination and expect no job, then
+  specify the second studio and verify only its job is written.
+- With two owned studios, verify each Team and payment action carries the displayed
+  studio. Reject missing, foreign or inactive ownership before calling Stripe.
+  Decline an account mismatch. Return with details submitted and charges disabled.
+  Keep the payment checklist incomplete. Verify Settings can retry a failed read.
+- Restore an unowned draft and a different account's draft. Neither should load.
+  Reload the current account's saved draft. Fail setup restore and skip separately.
+  Never show a fresh studio or advance on an unverified response.
+- Fail the import job insert and profile lookup before creating an account.
+  Simulate an account created without a confirmed profile update. Report the row
+  for reconciliation and do not attach it to a roster. Check for partial writes
+  before any retry. Deny access to existing accounts.
+- Verify Escape closes the discovery help dialog immediately after opening,
+  returning keyboard focus to the triggering button.

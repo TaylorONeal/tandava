@@ -1,7 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 const rpc = vi.hoisted(() => vi.fn());
-vi.mock('@/lib/supabase', () => ({ supabase: { rpc } }));
-import { deletionExpectedBy, parseDeletionRequest, requestAccountDeletion } from './accountDeletion';
+const maybeSingle = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/supabase', () => ({ supabase: { rpc, from: () => ({ select: () => ({ maybeSingle }) }) } }));
+import { getDeletionRequest, deletionExpectedBy, parseDeletionRequest, requestAccountDeletion } from './accountDeletion';
 describe('account deletion initiation', () => {
   beforeEach(() => { rpc.mockReset(); });
   it('requires explicit confirmation before calling server', async () => {
@@ -23,6 +24,26 @@ describe('account deletion initiation', () => {
     rpc.mockResolvedValue({ data: result, error: null });
     expect(await requestAccountDeletion('DELETE')).toEqual(result);
     expect(rpc).toHaveBeenCalledWith('request_account_deletion', { p_confirmation: 'DELETE' });
+  });
+  const receipt = { id: 'ref', requested_at: '2026-10-19T00:00:00.123456+00:00', status: 'processing' };
+  it.each([
+    { status: ['pending'] }, { id: ' ' }, { requested_at: '0' }, { requested_at: '2026-02-31T00:00:00Z' },
+    { status: 'completed' }, { status: 'completed', completed_at: '2026-10-18T00:00:00Z' },
+    { completed_at: '2026-10-20T00:00:00Z' },
+  ])('rejects contradictory or malformed receipt fields %j', fields => {
+    expect(() => parseDeletionRequest({ ...receipt, ...fields })).toThrow('could not be verified');
+  });
+  it('distinguishes an empty read from a malformed read and can recover', async () => {
+    maybeSingle.mockResolvedValueOnce({ data: null }).mockResolvedValueOnce({ data: false })
+      .mockResolvedValueOnce({ data: receipt });
+    expect(await getDeletionRequest()).toBeNull();
+    await expect(getDeletionRequest()).rejects.toThrow('could not be verified');
+    expect(await getDeletionRequest()).toEqual(receipt);
+    expect(rpc).not.toHaveBeenCalled();
+  });
+  it('accepts a dated completion and only returns display fields', () => {
+    const completed = { ...receipt, status: 'completed' };
+    expect(parseDeletionRequest({ ...completed, completed_at: '2026-10-20T00:00:00Z' })).toEqual(completed);
   });
   it('rejects unverified success payloads', () => {
     for (const result of [null, {}, { id: 'ref', requested_at: 'date', status: 'deleted' }]) {

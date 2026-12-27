@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
-import { api, isBackendConfigured } from "@/lib/backend";
+import { api, data as backendData, isBackendConfigured } from "@/lib/backend";
 import { Textarea } from "@/components/ui/textarea";
 import { TimeZoneSelect } from "@/components/time/TimeZoneSelect";
 import { localTimeZone } from "@/lib/time/timeZones";
@@ -74,6 +74,7 @@ interface OnboardingStatus {
   currentStep?: string;
   isLaunched?: boolean;
   stripeConnected?: boolean;
+  chargesEnabled?: boolean;
   offerings?: { id: string; name: string }[];
   staff?: { id: string; name: string }[];
   rooms?: string[];
@@ -81,9 +82,15 @@ interface OnboardingStatus {
 
 interface StepResult {
   ok?: boolean;
+  skipped?: boolean;
   studioId?: string;
   invited?: number;
   staffErrors?: { email: string; message: string }[];
+}
+
+function confirmedStep(result: StepResult | null | undefined, expectedId: string | null) {
+  return result?.ok === true && typeof result.studioId === "string" && !!result.studioId.trim()
+    && (!expectedId || result.studioId === expectedId);
 }
 
 // Hoisted so inputs keep identity (and focus) across parent re-renders.
@@ -131,6 +138,14 @@ function Sel({ label, value, onChange, options, placeholder, disabled }: {
 }
 
 export default function Onboarding() {
+  const { user } = useAuth();
+  if (isBackendConfigured() && !user?.id) return null;
+  // Legacy drafts do not identify an owner. Never attach one to a signed-in account.
+  const draftKey = DRAFT_KEY + ":" + (user?.id ?? "demo");
+  return <SetupWizard key={draftKey} draftKey={draftKey} />;
+}
+
+function SetupWizard({ draftKey }: { draftKey: string }) {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -154,6 +169,8 @@ export default function Onboarding() {
   const [staffList, setStaffList] = useState<StaffRow[]>([emptyStaffRow()]);
   const [saving, setSaving] = useState(false);
   const [launching, setLaunching] = useState(false);
+  const [restoreFailed, setRestoreFailed] = useState(false);
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
   const [restoring, setRestoring] = useState(isBackendConfigured());
   const [studioId, setStudioId] = useState<string | null>(null);
   const [stripeConnected, setStripeConnected] = useState(false);
@@ -189,7 +206,7 @@ export default function Onboarding() {
     // Marked loaded however this ends (no draft, a draft, or a corrupt one).
     setDraftLoaded(true);
     try {
-      const raw = localStorage.getItem(DRAFT_KEY);
+      const raw = localStorage.getItem(draftKey);
       if (!raw) return;
       const draft = JSON.parse(raw);
       if (draft.f && typeof draft.f === "object") {
@@ -213,14 +230,14 @@ export default function Onboarding() {
     } catch {
       // Corrupt draft — start fresh.
     }
-  }, []);
+  }, [draftKey]);
 
   useEffect(() => {
     // Debounced: `f` changes on every keystroke; serialize once the user pauses.
     const timer = setTimeout(() => {
       try {
         localStorage.setItem(
-          DRAFT_KEY,
+          draftKey,
           JSON.stringify({
             f, memberUnlimited, discoverable, pageLive, staffList,
             prefill, prefillFilled,
@@ -233,7 +250,7 @@ export default function Onboarding() {
       }
     }, 400);
     return () => clearTimeout(timer);
-  }, [f, memberUnlimited, discoverable, pageLive, staffList, step, done, prefill, prefillFilled]);
+  }, [draftKey, f, memberUnlimited, discoverable, pageLive, staffList, step, done, prefill, prefillFilled]);
 
   // -------------------------------------------------------------------------
   // Pre-fill from StudioGoUp. The link's params win over the stash; both are
@@ -248,12 +265,12 @@ export default function Onboarding() {
     }
     // A draft that already shows a pre-fill note keeps it; the stash is only for a first visit.
     let draftHasPrefill = false;
-    try { draftHasPrefill = Boolean(JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "{}")?.prefill); } catch { /* no draft */ }
+    try { draftHasPrefill = Boolean(JSON.parse(localStorage.getItem(draftKey) ?? "{}")?.prefill); } catch { /* no draft */ }
     const found = fromUrl ?? (draftHasPrefill ? null : readStashedPrefill());
     if (found) setIncoming(found);
     else if (draftHasPrefill) {
       try {
-        const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "{}");
+        const draft = JSON.parse(localStorage.getItem(draftKey) ?? "{}");
         const restored = prefillFromStored(draft.prefill);
         if (restored) {
           setPrefill(restored);
@@ -268,7 +285,7 @@ export default function Onboarding() {
 
   useEffect(() => {
     // Wait for the draft and the server restore, so `f` already holds what the owner had.
-    if (!incoming || restoring || !draftLoaded) return;
+    if (!incoming || restoring || restoreFailed || !draftLoaded) return;
     // Pre-fill is for setting up a new studio. An owner who already has one resumes as is.
     if (!studioId) {
       const chose = new Set(draftKeysRef.current.has("timezone") ? ["timezone"] : []);
@@ -281,7 +298,7 @@ export default function Onboarding() {
     setIncoming(null);
     // `f` is read once, at the moment the pre-fill lands.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [incoming, restoring, draftLoaded, studioId]);
+  }, [incoming, restoring, restoreFailed, draftLoaded, studioId]);
 
   const handleClearPrefill = () => {
     if (!prefill) return;
@@ -293,7 +310,7 @@ export default function Onboarding() {
 
   const applyStatus = useCallback((status: OnboardingStatus, restoreCursor: boolean) => {
     setStudioId(status.studioId ?? null);
-    setStripeConnected(Boolean(status.stripeConnected));
+    setStripeConnected(status.chargesEnabled === true);
     setOfferings(status.offerings ?? []);
     setTeachers(status.staff ?? []);
     setRooms(status.rooms ?? []);
@@ -324,6 +341,7 @@ export default function Onboarding() {
         .map((key) => STEPS.findIndex((st) => st.key === key))
         .filter((i) => i >= 0),
     );
+    if (!status.chargesEnabled) completed.delete(STEPS.findIndex(s => s.key === "stripe"));
     setDone(completed);
     // Only reposition on the initial restore — mid-session refreshes must not
     // yank the user away from the step they're on.
@@ -335,48 +353,57 @@ export default function Onboarding() {
 
   // Re-pull offerings/staff/rooms after a save so later steps (Schedule) can
   // reference entities created earlier in the same session.
-  const refreshStatus = useCallback(async () => {
-    const { data, error } = await api.invoke<OnboardingStatus>("onboarding", { step: "status" });
-    if (!error && data) applyStatus(data, false);
+  const refreshStatus = useCallback(async (id: string) => {
+    const { data, error } = await api.invoke<OnboardingStatus>("onboarding", { step: "status", studioId: id });
+    if (!error && data?.studioId === id) applyStatus(data, false);
   }, [applyStatus]);
 
-  // -------------------------------------------------------------------------
-  // Resume from the server: restores completed steps + prefills studio data.
-  // -------------------------------------------------------------------------
+  // Use the same studio as the dashboard. A failed read is never a new studio.
   useEffect(() => {
-    if (!isBackendConfigured()) return;
+    if (!production) return;
     let cancelled = false;
     (async () => {
-      const { data, error } = await api.invoke<OnboardingStatus>("onboarding", { step: "status" });
-      if (!cancelled) {
-        if (!error && data) applyStatus(data, true);
-        setRestoring(false);
+      try {
+        const studio = await backendData.getMyAdminStudio();
+        if (studio.error) throw new Error();
+        const id = studio.data?.studio_id;
+        const { data, error } = await api.invoke<OnboardingStatus>("onboarding", { step: "status", studioId: id });
+        if (error || !data || (data.studioId !== null && !data.studioId?.trim())
+            || (id && id !== data.studioId)) throw new Error();
+        if (!cancelled) applyStatus(data, true);
+      } catch {
+        if (!cancelled) setRestoreFailed(true);
+      } finally {
+        if (!cancelled) setRestoring(false);
       }
     })();
     return () => { cancelled = true; };
-  }, [applyStatus]);
+  }, [applyStatus, production, restoreAttempt]);
 
   // -------------------------------------------------------------------------
   // Returning from Stripe's hosted onboarding (?stripe=return|refresh).
   // -------------------------------------------------------------------------
   useEffect(() => {
     const stripeParam = searchParams.get("stripe");
-    if (!stripeParam || !isBackendConfigured()) return;
+    if (!stripeParam || !production || restoring || restoreFailed || !studioId) return;
     searchParams.delete("stripe");
     setSearchParams(searchParams, { replace: true });
     pinStepRef.current = true;
     setStep(STEPS.findIndex((s) => s.key === "stripe"));
     if (stripeParam !== "return") return;
     (async () => {
-      const { data } = await api.invoke<{ connected?: boolean }>("stripe-connect", { action: "status" });
-      if (data?.connected) {
-        setStripeConnected(true);
+      const { data, error } = await api.invoke<{ connected?: boolean; chargesEnabled?: boolean }>("stripe-connect", { action: "status", studioId });
+      setStripeConnected(!error && data?.chargesEnabled === true);
+      if (!error && data?.chargesEnabled === true) {
         setDone((prev) => new Set([...prev, STEPS.findIndex((s) => s.key === "stripe")]));
         toast({ title: "Payments set up", description: "Your studio can now take payments." });
+      } else {
+        toast({ title: data?.connected ? "Stripe is reviewing your details" : "Payments not confirmed",
+          description: "Check payment status in Settings before accepting online bookings." });
       }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }, [searchParams, production, restoring, restoreFailed, studioId]);
 
   const stepPayload = (): Record<string, unknown> => {
     if (STEPS[step].key === "staff") {
@@ -388,19 +415,24 @@ export default function Onboarding() {
     return { ...f, memberUnlimited };
   };
 
+  const submitStep = async (key: string) => {
+    try {
+      return await api.invoke<StepResult>("onboarding", { step: key, studioId, data: stepPayload() });
+    } catch {
+      return { data: null, error: { message: "Connection lost. Refresh to check your progress before retrying." } };
+    }
+  };
+
   const handleSave = async () => {
     // Persist the step server-side when a backend is configured; demo just advances.
     let invited: number | undefined;
     if (isBackendConfigured()) {
       setSaving(true);
       const isFirstStudioSave = STEPS[step].key === "studio" && !studioId;
-      const { data, error } = await api.invoke<StepResult>("onboarding", {
-        step: STEPS[step].key,
-        data: stepPayload(),
-      });
+      const { data, error } = await submitStep(STEPS[step].key);
       setSaving(false);
-      if (error) {
-        toast({ title: "Couldn't save", description: error.message, variant: "destructive" });
+      if (error || !confirmedStep(data, studioId)) {
+        toast({ title: "Couldn't save", description: error?.message ?? "We couldn’t confirm the save for this studio. Refresh to check your progress.", variant: "destructive" });
         return;
       }
       if (data?.studioId) setStudioId(data.studioId);
@@ -417,7 +449,9 @@ export default function Onboarding() {
         await refreshProfile();
       }
       // Refresh offerings/staff/rooms so later steps see what was just created.
-      void refreshStatus();
+      if (data?.studioId) void refreshStatus(data.studioId).catch(() => {
+        toast({ title: "Saved. Refresh to see the latest setup details." });
+      });
     }
     setDone((prev) => new Set([...prev, step]));
     toast({
@@ -429,10 +463,22 @@ export default function Onboarding() {
     if (step < STEPS.length - 1) setStep(step + 1);
   };
 
-  const handleSkip = () => {
-    if (isBackendConfigured() && studioId) {
-      // Record the skip so resuming (on any device) lands on the next step.
-      api.invoke("onboarding", { step: STEPS[step].key, skip: true });
+  const handleSkip = async () => {
+    if (production && studioId) {
+      setSaving(true);
+      try {
+        const { data, error } = await api.invoke<StepResult>("onboarding", {
+          step: STEPS[step].key, studioId, skip: true,
+        });
+        if (error || !confirmedStep(data, studioId) || data?.skipped !== true) {
+          throw new Error("Skip not confirmed");
+        }
+      } catch {
+        toast({ title: "Couldn't skip", description: "Your draft is here. Please try again.", variant: "destructive" });
+        return;
+      } finally {
+        setSaving(false);
+      }
     }
     if (step < STEPS.length - 1) setStep(step + 1);
   };
@@ -443,7 +489,7 @@ export default function Onboarding() {
       return;
     }
     setStripeBusy(true);
-    const { data, error } = await api.invoke<{ url?: string }>("stripe-connect", { action: "start" });
+    const { data, error } = await api.invoke<{ url?: string }>("stripe-connect", { action: "start", studioId });
     setStripeBusy(false);
     if (error || !data?.url) {
       toast({ title: "Couldn't start payout setup", description: error?.message ?? "No URL returned", variant: "destructive" });
@@ -455,15 +501,15 @@ export default function Onboarding() {
   const handleLaunch = async () => {
     setLaunching(true);
     if (isBackendConfigured()) {
-      const { error } = await api.invoke("onboarding", { step: "launch", data: stepPayload() });
-      if (error) {
+      const { data, error } = await submitStep("launch");
+      if (error || !confirmedStep(data, studioId)) {
         setLaunching(false);
-        toast({ title: "Couldn't launch", description: error.message, variant: "destructive" });
+        toast({ title: "Couldn't launch", description: error?.message ?? "Refresh to check the launch status for this studio.", variant: "destructive" });
         return;
       }
     }
     setLaunching(false);
-    try { localStorage.removeItem(DRAFT_KEY); } catch { /* best-effort */ }
+    try { localStorage.removeItem(draftKey); } catch { /* best-effort */ }
     toast({ title: "Studio launched!", description: "Your studio is now live. Welcome to Tandava!" });
     if (isBackendConfigured()) navigate("/manage");
   };
@@ -646,7 +692,8 @@ export default function Onboarding() {
               <CreditCard className="h-10 w-10 text-muted-foreground mx-auto" />
               <h3 className="text-sm font-semibold mt-3">Set up your payouts</h3>
               <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">Students pay by card when they book, and the money is paid out to your bank. Payments are processed by Stripe: you'll fill in a short form on their site (bank details and identity check), then come back here.</p>
-              <Button className="mt-4" onClick={handleConnectStripe} disabled={stripeBusy}>
+              {production && !studioId && <p className="mt-2 text-sm">Save Studio Info before connecting Stripe.</p>}
+              <Button className="mt-4" onClick={handleConnectStripe} disabled={stripeBusy || (production && !studioId)}>
                 {stripeBusy ? <Loader2 className="h-4 w-4 me-2 animate-spin" /> : null}
                 Set up payouts
               </Button>
@@ -655,7 +702,7 @@ export default function Onboarding() {
         </StepCard>
       );
       case 10: {
-        const checklist = STEPS.slice(0, -1).map((s, i) => ({ label: s.label, ok: done.has(i) }));
+        const checklist = STEPS.slice(0, -1).map((s, i) => ({ label: s.label, ok: production && s.key === "stripe" ? stripeConnected : done.has(i) }));
         return (
           <StepCard title="Ready to Launch" desc="Review your setup and go live when you are ready">
             <div className="space-y-2">
@@ -688,7 +735,7 @@ export default function Onboarding() {
             </div>
             <Separator />
             <div className="text-center pt-2">
-              <p className="text-sm text-muted-foreground mb-4">{done.size} of {STEPS.length - 1} steps completed</p>
+              <p className="text-sm text-muted-foreground mb-4">{checklist.filter(item => item.ok).length} of {checklist.length} setup tasks completed</p>
               <Button size="lg" className="px-8" onClick={handleLaunch} disabled={launching}>
                 {launching ? <Loader2 className="h-4 w-4 me-2 animate-spin" /> : <Rocket className="h-4 w-4 me-2" />}
                 Launch Studio
@@ -708,7 +755,16 @@ export default function Onboarding() {
           <h1 className="text-2xl font-bold tracking-tight">Studio Setup</h1>
           <p className="text-sm text-muted-foreground mt-1">Complete these steps to get your studio up and running. Every step can be skipped and finished later. Your progress is saved as you go.</p>
         </div>
-        {restoring ? (
+        {restoreFailed ? (
+          <div role="alert" className="space-y-3">
+            <p>We couldn’t load your studio setup. Your draft is still here.</p>
+            <Button onClick={() => {
+              setRestoreFailed(false);
+              setRestoring(true);
+              setRestoreAttempt(value => value + 1);
+            }}>Try again</Button>
+          </div>
+        ) : restoring ? (
           <div className="flex items-center gap-3 text-sm text-muted-foreground py-12 justify-center">
             <Loader2 className="h-4 w-4 animate-spin" />Restoring your progress…
           </div>
@@ -724,7 +780,7 @@ export default function Onboarding() {
                     const isDone = done.has(i);
                     const Icon = s.icon;
                     return (
-                      <button key={s.key} type="button" aria-current={isCurrent ? "step" : undefined} onClick={() => setStep(i)} className={`flex min-h-11 items-center gap-2.5 px-3 py-2 rounded-xl text-start text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 lg:shrink lg:whitespace-normal lg:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${isCurrent ? "bg-primary text-primary-foreground shadow-sm" : isDone ? "text-foreground hover:bg-secondary" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}>
+                      <button key={s.key} type="button" disabled={saving || launching} aria-current={isCurrent ? "step" : undefined} onClick={() => setStep(i)} className={`flex min-h-11 items-center gap-2.5 px-3 py-2 rounded-xl text-start text-sm font-medium transition-all duration-200 whitespace-nowrap shrink-0 lg:shrink lg:whitespace-normal lg:w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${isCurrent ? "bg-primary text-primary-foreground shadow-sm" : isDone ? "text-foreground hover:bg-secondary" : "text-muted-foreground hover:text-foreground hover:bg-secondary"}`}>
                         <span className="shrink-0" aria-hidden="true">{isDone && !isCurrent ? <Check className="h-4 w-4 text-primary" /> : <Icon className="h-4 w-4" />}</span>
                         <span>{s.label}</span>
                       </button>
@@ -734,9 +790,9 @@ export default function Onboarding() {
               </CardContent>
             </Card>
             <div className="mt-3 px-1">
-              <p className="text-xs text-muted-foreground">{done.size} of {STEPS.length - 1} completed</p>
+              <p className="text-xs text-muted-foreground">{done.size} of {STEPS.length} completed</p>
               <div className="mt-1.5 h-1.5 rounded-full bg-secondary overflow-hidden">
-                <div className="h-full bg-primary rounded-full transition-all duration-300" style={{ width: `${(done.size / (STEPS.length - 1)) * 100}%` }} />
+                <div className="h-full bg-primary rounded-full transition-all duration-300" style={{ width: `${(done.size / STEPS.length) * 100}%` }} />
               </div>
             </div>
           </div>
@@ -758,7 +814,7 @@ export default function Onboarding() {
             {renderStep()}
             {step < STEPS.length - 1 && (
               <div className="flex items-center justify-between pt-2">
-                <Button variant="ghost" size="sm" onClick={handleSkip} className="text-muted-foreground">
+                <Button variant="ghost" size="sm" onClick={handleSkip} disabled={saving} className="text-muted-foreground">
                   <SkipForward className="h-4 w-4 me-1.5" />Skip for now
                 </Button>
                 <Button onClick={handleSave} disabled={saving}>{saving ? "Saving…" : "Save & Continue"}<ChevronRight className="h-4 w-4 ms-1.5" /></Button>

@@ -30,11 +30,31 @@ describe('native checkout lifecycle', () => {
     expect(mocks.navigate).not.toHaveBeenCalled(); expect(mocks.remove).toHaveBeenCalledTimes(2);
   });
   it('refreshes billing changes and returns to the account', async () => {
-    await mount(); mocks.appOpen?.({ url: 'tandava-member://billing-return' });
+    await mount(); mocks.consume.mockReturnValue('/account'); mocks.appOpen?.({ url: 'tandava-member://billing-return' });
     expect(mocks.navigate).toHaveBeenCalledWith('/account', { replace: true });
     expect(mocks.invalidate).toHaveBeenCalledOnce();
   });
+  it('ignores a stale launch URL after the current billing return', async () => {
+    let resolveLaunch!: (result: { url: string }) => void;
+    const launch = new Promise<{ url: string }>(resolve => { resolveLaunch = resolve; });
+    mocks.launch.mockReturnValue(launch);
+    await mount();
+    mocks.consume.mockReturnValue('/account');
+    mocks.appOpen?.({ url: 'tandava-member://billing-return' });
+    resolveLaunch({ url: 'tandava-member://checkout-return' });
+    await launch;
+    expect(mocks.navigate).toHaveBeenCalledOnce();
+    expect(mocks.navigate).toHaveBeenCalledWith('/account', { replace: true });
+  });
+  it('leaves the active window open when the return does not match', async () => {
+    await mount();
+    mocks.consume.mockReturnValue(null);
+    mocks.appOpen?.({ url: 'tandava-member://billing-return' });
+    expect(mocks.close).not.toHaveBeenCalled();
+    expect(mocks.navigate).not.toHaveBeenCalled();
+  });
   it('recovers a cold return from the browser', async () => {
+    mocks.consume.mockReturnValue(null);
     mocks.launch.mockResolvedValue({ url: 'tandava-member://checkout-return' }); await mount();
     expect(mocks.navigate).toHaveBeenCalledOnce();
   });

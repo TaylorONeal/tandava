@@ -20,6 +20,7 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 ## Quick Links
 
 - [Release acceptance](testing/RELEASE-RISK-PLAN.md) — Candidate-specific checks for Member and Studio, including physical purchases, native returns and live Studio/import recovery
+- [Member and Studio regression checks](testing/RELEASE-RISK-PLAN.md#synthetic-regression-checks-for-member-and-studio)
 - [Reviewer walkthrough](app-store/REVIEWER-WALKTHROUGH.md) — Real-account journeys and review setup
 - [Data API permissions](security/data-api-permissions.md) — Restricted access rollout, staff email boundaries and verification
 - [Cancellation refund access](security/data-api-permissions.md#cancellation-refund-access)

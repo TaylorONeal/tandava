@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { useMyAdminStudio } from "@/hooks/useAttribution";
 import { api } from "@/lib/backend";
 import { Link } from "react-router-dom";
 import { CalendarClock, History, Loader2, Mail, UserPlus } from "lucide-react";
@@ -24,6 +25,16 @@ import { TEAM_ROLES, TEAM_STEPS, assignmentNote, offboardingSummary, statusOf, t
 const ROLE_LABEL: Record<string, string> = { owner: "Owner", teacher: "Teacher", front_desk: "Front desk", admin: "Admin" };
 
 export default function LiveTeam() {
+  const studio = useMyAdminStudio();
+  if (studio.isLoading) return <ManageLayout><p>Loading your studio…</p></ManageLayout>;
+  if (studio.isError || !studio.data?.studio_id || studio.data.staff_role !== "owner") {
+    return <ManageLayout><p role="alert">Couldn’t verify studio ownership.</p>
+      <Button onClick={() => void studio.refetch()}>Try again</Button></ManageLayout>;
+  }
+  return <StudioTeam key={studio.data.studio_id} studioId={studio.data.studio_id} name={studio.data.name} />;
+}
+
+function StudioTeam({ studioId, name }: { studioId: string; name: string }) {
   const { toast } = useToast();
   const [team, setTeam] = useState<TeamMember[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -34,18 +45,18 @@ export default function LiveTeam() {
   const [roleChange, setRoleChange] = useState<{ member: TeamMember; role: string } | null>(null);
 
   const load = useCallback(async () => {
-    const { data, error } = await api.invoke<{ staff: TeamMember[] }>("onboarding", { step: "staff_list" });
+    const { data, error } = await api.invoke<{ staff: TeamMember[] }>("onboarding", { studioId, step: "staff_list" });
     if (error) { setLoadError(error.message); setTeam([]); return; }
     setLoadError(null);
     setTeam(data?.staff ?? []);
-    const log = await api.invoke<{ history: TeamEvent[] }>("onboarding", { step: "staff_history" });
+    const log = await api.invoke<{ history: TeamEvent[] }>("onboarding", { studioId, step: "staff_history" });
     setHistory(log.data?.history ?? []);
-  }, []);
+  }, [studioId]);
   useEffect(() => { void load(); }, [load]);
 
   const act = async (member: TeamMember, step: "staff_set_active" | "staff_set_role" | "staff_resend", data: Record<string, unknown>, done: string) => {
     setBusyId(member.id);
-    const { error } = await api.invoke("onboarding", { step, data: { staffId: member.id, ...data } });
+    const { error } = await api.invoke("onboarding", { studioId, step, data: { staffId: member.id, ...data } });
     setBusyId(null);
     if (error) { toast({ title: "That didn't work", description: error.message, variant: "destructive" }); return; }
     toast({ title: done });
@@ -58,9 +69,9 @@ export default function LiveTeam() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Team</h1>
-            <p className="text-sm text-muted-foreground mt-1">Teachers and front desk who sign in to the Tandava Studio app.</p>
+            <p className="text-sm text-muted-foreground mt-1">Teachers and front desk at {name}.</p>
           </div>
-          <Button size="sm" onClick={() => setOpen(true)}>
+          <Button size="sm" disabled={!team || !!loadError} onClick={() => setOpen(true)}>
             <UserPlus className="h-4 w-4 me-2" />
             Add team member
           </Button>
@@ -194,12 +205,12 @@ export default function LiveTeam() {
         </DialogContent>
       </Dialog>
 
-      <AddDialog open={open} onOpenChange={setOpen} onAdded={load} />
+      <AddDialog studioId={studioId} open={open} onOpenChange={setOpen} onAdded={load} />
     </ManageLayout>
   );
 }
 
-function AddDialog({ open, onOpenChange, onAdded }: { open: boolean; onOpenChange: (open: boolean) => void; onAdded: () => void }) {
+function AddDialog({ studioId, open, onOpenChange, onAdded }: { studioId: string; open: boolean; onOpenChange: (open: boolean) => void; onAdded: () => void }) {
   const { toast } = useToast();
   const nameId = useId(); const emailId = useId(); const roleId = useId();
   const [name, setName] = useState("");
@@ -214,7 +225,7 @@ function AddDialog({ open, onOpenChange, onAdded }: { open: boolean; onOpenChang
     if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) { setError("Enter a name and a valid email."); return; }
     setSaving(true);
     const { data, error: apiError } = await api.invoke<{ emailed?: number }>("onboarding", {
-      step: "staff_add", data: { staff: [{ name: name.trim(), email: email.trim(), role }] },
+      studioId, step: "staff_add", data: { staff: [{ name: name.trim(), email: email.trim(), role }] },
     });
     setSaving(false);
     if (apiError) { setError(apiError.message); return; }

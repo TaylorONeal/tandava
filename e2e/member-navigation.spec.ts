@@ -52,3 +52,38 @@ test('member sign-out failure is visible and retryable', async ({ page }) => {
   expect(state.logoutAttempts).toBeGreaterThanOrEqual(2);
   expect(await page.evaluate(() => localStorage.getItem('sb-127-auth-token'))).toBeNull();
 });
+
+test('Manage billing keeps the chosen membership on failure and retry', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await memberSession(page);
+  const studioId = 'aaaaaaaa-0000-0000-0000-000000000001';
+  const plans = ['Morning', 'Evening'].map((name, index) => ({
+    kind: 'membership', entitlement_id: 'bbbbbbbb-0000-0000-0000-00000000000' + (index + 1),
+    studio_id: studioId, studio_name: 'Test studio', studio_slug: 'test', currency: 'USD',
+    name, status: 'active', price_cents: 9900, billing_cycle: 'monthly',
+    ends_at: null, classes_remaining: null, has_subscription: true,
+  }));
+  const calls: unknown[] = [];
+  const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  let release!: () => void;
+  const wait = new Promise<void>(resolve => { release = resolve; });
+  await page.route('http://127.0.0.1:54321/**', async route => {
+    const request = route.request();
+    if (request.method() === 'OPTIONS') return route.fallback();
+    if (request.url().includes('/rpc/get_my_entitlements')) return route.fulfill({ headers, json: plans });
+    if (!request.url().includes('/functions/v1/stripe-portal')) return route.fallback();
+    calls.push(request.postDataJSON());
+    await wait;
+    return route.fulfill({ headers, status: 503, json: { error: 'PRIVATE_PROVIDER_DETAIL' } });
+  });
+  await page.goto('/account');
+  const button = (name: string) => page.getByRole('button', { name: 'Manage billing for ' + name });
+  await button('Evening').click();
+  await expect(button('Morning')).toBeDisabled();
+  await expect.poll(() => calls.length).toBe(1);
+  release();
+  await expect(page.getByText('Billing page unavailable').first()).toBeVisible();
+  await expect(page.getByText('PRIVATE_PROVIDER_DETAIL')).toHaveCount(0);
+  await button('Morning').click();
+  await expect.poll(() => calls).toEqual([plans[1], plans[0]].map(plan => ({ studioId, membershipId: plan.entitlement_id })));
+});

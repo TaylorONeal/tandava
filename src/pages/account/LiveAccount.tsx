@@ -177,7 +177,7 @@ export default function LiveAccount() {
                     </p>
                   </div>
                   {v.canManageBilling && (
-                    <Button variant="outline" size="sm" onClick={() => manageBilling(v.studioId, v.id)} disabled={portalFor !== null}>
+                    <Button variant="outline" size="sm" aria-label={`Manage billing for ${v.name} at ${v.studioName}`} onClick={() => manageBilling(v.studioId, v.id)} disabled={portalFor !== null}>
                       {portalFor === v.id && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
                       Manage billing
                     </Button>

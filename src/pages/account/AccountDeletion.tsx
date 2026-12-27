@@ -24,7 +24,7 @@ export function AccountDeletion({ userId }: { userId: string }) {
     <CardContent className="space-y-3">
       <p className="text-sm">Request deletion of your Tandava account and personal data. Financial and legally required records may need to be retained. Submitting a request does not immediately cancel subscriptions or upcoming bookings. You can request deletion now; billing, bookings and any studio ownership will be resolved during review.</p>
       {request.data ? <div role="status" className="text-sm">
-        <p>{request.data.status === 'pending' ? 'Request received' : request.data.status === 'processing' ? 'Deletion in progress' : 'Deletion completed'}. Reference: {request.data.id}</p>
+        <p>{request.data.status === 'completed' ? 'Deletion completed' : request.data.status === 'processing' ? 'Deletion in progress' : 'Request received'}. Reference: {request.data.id}</p>
         <p>Submitted {new Date(request.data.requested_at).toLocaleDateString()}.</p>
         {request.data.status !== 'completed' && <p>Expected by {deletionExpectedBy(request.data.requested_at).toLocaleDateString()}. We will explain any records that must be legally retained. A request is not confirmation that your account has been deleted.</p>}
       </div> : <>

@@ -91,12 +91,13 @@ async function recordProgress(
   const idx = STEP_ORDER.indexOf(enumStep);
   const nextStep = STEP_ORDER[Math.min(idx + 1, STEP_ORDER.length - 1)];
 
-  const { data: existing } = await db
+  const { data: existing, error: readError } = await db
     .from("studio_onboarding")
     .select("id, completed_steps")
     .eq("studio_id", studioId)
     .maybeSingle();
 
+  if (readError) throw new Error("Could not load setup progress");
   const steps = new Set<string>(existing?.completed_steps ?? []);
   if (completed) steps.add(enumStep);
 
@@ -111,11 +112,10 @@ async function recordProgress(
     row.completed_at = new Date().toISOString();
   }
 
-  if (existing) {
-    await db.from("studio_onboarding").update(row).eq("id", existing.id);
-  } else {
-    await db.from("studio_onboarding").insert({ studio_id: studioId, ...row });
-  }
+  const { error } = existing
+    ? await db.from("studio_onboarding").update(row).eq("id", existing.id)
+    : await db.from("studio_onboarding").insert({ studio_id: studioId, ...row });
+  if (error) throw new Error("Could not save setup progress");
 }
 
 // ---------------------------------------------------------------------------
@@ -127,7 +127,7 @@ async function buildStatus(db: SupabaseClient, studioId: string | undefined) {
 
   const [studioRes, progressRes, offeringsRes, staffRes, locationsRes] = await Promise.all([
     db.from("studios")
-      .select("id, name, description, timezone, currency, brand_primary_color, brand_secondary_color, stripe_account_id, stripe_onboarding_complete, discoverable, page_live")
+      .select("id, name, description, timezone, currency, brand_primary_color, brand_secondary_color, stripe_account_id, stripe_onboarding_complete, stripe_charges_enabled, discoverable, page_live")
       .eq("id", studioId).single(),
     db.from("studio_onboarding")
       .select("completed_steps, current_step, is_launched")
@@ -139,6 +139,9 @@ async function buildStatus(db: SupabaseClient, studioId: string | undefined) {
     db.from("locations").select("name, address_line1, rooms, is_primary").eq("studio_id", studioId),
   ]);
 
+  if (!studioRes.data || [studioRes, progressRes, offeringsRes, staffRes, locationsRes].some(result => result.error)) {
+    throw new Error("Could not load studio setup");
+  }
   const studio = studioRes.data;
   const progress = progressRes.data;
 
@@ -188,6 +191,7 @@ async function buildStatus(db: SupabaseClient, studioId: string | undefined) {
     currentStep: toClientKey(currentStep),
     isLaunched: progress?.is_launched ?? false,
     stripeConnected: Boolean(studio?.stripe_onboarding_complete),
+    chargesEnabled: Boolean(studio?.stripe_account_id && studio?.stripe_charges_enabled),
     stripeAccountId: studio?.stripe_account_id ?? null,
     offerings: offeringsRes.data ?? [],
     staff,
@@ -460,28 +464,39 @@ serve(async (req) => {
   const { data: { user }, error: userErr } = await userClient.auth.getUser();
   if (userErr || !user) return json({ error: "Not authenticated" }, 401);
 
-  let payload: { step?: string; skip?: boolean; data?: Record<string, unknown> };
+  let payload: { studioId?: string | null; step?: string; skip?: boolean; data?: Record<string, unknown> };
   try {
     payload = await req.json();
   } catch {
     return json({ error: "Invalid JSON body" }, 400);
   }
-  const step = String(payload.step ?? "");
+  if (!payload || typeof payload.step !== "string") return json({ error: "Invalid setup request" }, 400);
+  const step = payload.step;
   const f = payload.data ?? {};
 
   const db = createClient(supabaseUrl, serviceKey);
 
   // Resolve only an active owner; removed staff must not retain service-role access.
-  const { data: ownerRow } = await db
+  let owners = db
     .from("studio_staff")
     .select("studio_id")
     .eq("profile_id", user.id)
     .eq("role", "owner")
-    .eq("is_active", true)
-    .limit(1)
-    .maybeSingle();
-
-  let studioId = ownerRow?.studio_id as string | undefined;
+    .eq("is_active", true);
+  if (payload.studioId != null) {
+    if (typeof payload.studioId !== "string" || !payload.studioId.trim()) {
+      return json({ error: "Invalid studio" }, 400);
+    }
+    owners = owners.eq("studio_id", payload.studioId);
+  }
+  const { data: ownerRows, error: ownerError } = await owners.limit(2);
+  if (ownerError || !ownerRows) return json({ error: "Could not verify studio ownership" }, 503);
+  if (ownerRows.length > 1) return json({ error: "Choose a studio before continuing." }, 409);
+  let studioId = ownerRows[0]?.studio_id as string | undefined;
+  // The client can confirm the studio it loaded, never select another owner's studio.
+  if (payload.studioId !== undefined && payload.studioId !== (studioId ?? null)) {
+    return json({ error: "Studio access changed. Refresh before continuing." }, 409);
+  }
 
   try {
     if (step === "status") {
@@ -631,27 +646,32 @@ serve(async (req) => {
       if (error) return json({ error: error.message }, 500);
       studioId = studio.id as string;
 
-      await db.from("studio_staff").insert({ studio_id: studioId, profile_id: user.id, role: "owner" });
+      const { error: linkError } = await db.from("studio_staff").insert({ studio_id: studioId, profile_id: user.id, role: "owner" });
+      if (linkError) return json({ error: "Could not link the studio owner. Contact support before retrying." }, 500);
       await recordProgress(db, studioId, "studio_info", true);
       return json({ ok: true, studioId });
     }
 
     switch (step) {
-      case "studio":
-        await db.from("studios").update({
+      case "studio": {
+        const { error } = await db.from("studios").update({
           name: f.studioName ?? undefined,
           description: f.studioDesc ?? null,
           timezone: f.timezone ?? undefined,
           currency: f.currency ?? undefined,
         }).eq("id", studioId);
+        if (error) return json({ error: "Could not save studio information" }, 500);
         break;
+      }
 
-      case "branding":
-        await db.from("studios").update({
+      case "branding": {
+        const { error } = await db.from("studios").update({
           brand_primary_color: f.primaryColor ?? undefined,
           brand_secondary_color: f.secondaryColor ?? undefined,
         }).eq("id", studioId);
+        if (error) return json({ error: "Could not save branding" }, 500);
         break;
+      }
 
       case "location": {
         const rooms = String(f.rooms ?? "").split(",").map((r) => r.trim()).filter(Boolean);
@@ -958,8 +978,7 @@ serve(async (req) => {
 
     await recordProgress(db, studioId, enumStep, true);
     return json({ ok: true, studioId });
-  } catch (err) {
-    console.error("[onboarding] error:", err);
-    return json({ error: (err as Error).message ?? "Onboarding step failed" }, 500);
+  } catch {
+    return json({ error: "Could not confirm studio setup. Refresh before retrying." }, 500);
   }
 });

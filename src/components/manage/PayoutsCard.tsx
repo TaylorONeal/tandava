@@ -15,25 +15,34 @@ import { CreditCard, Loader2 } from "lucide-react";
 /** Studios use Stripe Standard accounts: the owner manages bank and business details in their own Stripe dashboard. */
 const STRIPE_DASHBOARD_URL = "https://dashboard.stripe.com";
 
-export function PayoutsCard() {
+export function PayoutsCard({ studioId }: { studioId: string }) {
   const { toast } = useToast();
   const [status, setStatus] = useState<PayoutStatus | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const { data } = await api.invoke<PayoutStatus>("stripe-connect", { action: "status" });
-      if (!cancelled) setStatus({ connected: Boolean(data?.connected), chargesEnabled: Boolean(data?.chargesEnabled) });
+      try {
+        const { data, error } = await api.invoke<PayoutStatus>("stripe-connect", { action: "status", studioId });
+        if (error || typeof data?.connected !== "boolean" || (data.connected && typeof data.chargesEnabled !== "boolean")) {
+          throw new Error();
+        }
+        if (!cancelled) setStatus({ connected: data.connected, chargesEnabled: data.chargesEnabled === true });
+      } catch {
+        if (!cancelled) setFailed(true);
+      }
     })();
     return () => { cancelled = true; };
-  }, []);
+  }, [studioId, attempt]);
 
   const state = payoutState(status);
 
   const startOnboarding = async () => {
     setBusy(true);
-    const { data, error } = await api.invoke<{ url?: string }>("stripe-connect", { action: "start" });
+    const { data, error } = await api.invoke<{ url?: string }>("stripe-connect", { action: "start", studioId });
     setBusy(false);
     if (error || !data?.url) {
       toast({ title: "Couldn't open payout setup", description: error?.message ?? "Try again in a moment.", variant: "destructive" });
@@ -47,7 +56,7 @@ export function PayoutsCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           Payments
-          {state.kind === "ready" && <Badge variant="secondary">Payouts on</Badge>}
+          {state.kind === "ready" && <Badge variant="secondary">Card payments on</Badge>}
           {state.kind === "pending" && <Badge variant="outline">Stripe review</Badge>}
         </CardTitle>
         <CardDescription>Students pay by card; Stripe pays the money out to your bank.</CardDescription>
@@ -56,9 +65,11 @@ export function PayoutsCard() {
         <div className="p-4 rounded-xl border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <CreditCard className="h-6 w-6 text-muted-foreground shrink-0" />
-            <p className="text-sm text-muted-foreground">{state.message}</p>
+            <p className="text-sm text-muted-foreground">{failed ? "Couldn’t verify payment status." : state.message}</p>
           </div>
-          {state.kind === "ready" ? (
+          {failed ? (
+            <Button onClick={() => { setFailed(false); setAttempt(value => value + 1); }}>Try again</Button>
+          ) : state.kind === "ready" ? (
             <Button variant="outline" asChild>
               <a href={STRIPE_DASHBOARD_URL} target="_blank" rel="noreferrer">Open Stripe</a>
             </Button>

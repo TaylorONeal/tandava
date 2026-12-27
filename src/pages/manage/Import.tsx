@@ -38,11 +38,11 @@ import {
   CONNECTOR_PROVIDERS,
   CONNECTOR_LEGAL_NOTICE,
   CONNECTOR_SHORT_DISCLAIMER,
-  detectProviderFormat,
   getProviderDisplayName,
   parseCsvFile,
   autoMatchColumns,
   validateClientRows,
+  verifyImportResult,
   type ConnectorProviderInfo,
   type ParsedCsv,
   type ColumnMatch,
@@ -92,6 +92,7 @@ export default function ImportManage() {
   const { isDemoMode } = useAuth();
   const live = !isDemoMode;
   const { data: studio } = useMyAdminStudio();
+  const destination = studio?.studio_id?.trim() && studio.name?.trim() ? studio : null;
   const [step, setStep] = useState<ImportStep>("source");
   // ?source=mindbody (from the setup wizard) preselects a platform this tool reads; anything else is ignored.
   const [searchParams] = useSearchParams();
@@ -128,15 +129,6 @@ export default function ImportManage() {
         return;
       }
 
-      // Surface the detected provider (purely informational).
-      const detected = detectProviderFormat(result.headers);
-      if (detected && detected.providerId !== selectedSource) {
-        toast({
-          title: "Format detected",
-          description: `Looks like a ${getProviderDisplayName(detected.providerId)} export.`,
-        });
-      }
-
       setParsed(result);
       setColumnMappings(autoMatchColumns(result.headers, result.rows, CLIENT_TARGETS));
       setStep("mapping");
@@ -147,7 +139,7 @@ export default function ImportManage() {
         variant: "destructive",
       });
     }
-  }, [toast, selectedSource]);
+  }, [toast]);
 
   const handleMappingChange = (index: number, targetField: string) => {
     setColumnMappings((prev) =>
@@ -156,7 +148,7 @@ export default function ImportManage() {
   };
 
   const handleStartImport = async () => {
-    if (live && (!isBackendConfigured() || !studio)) {
+    if (live && (!isBackendConfigured() || !destination)) {
       toast({ title: "Import unavailable", description: "Load your studio before importing members.", variant: "destructive" });
       return;
     }
@@ -174,25 +166,17 @@ export default function ImportManage() {
     // otherwise this is a local validation/dry-run (demo).
     if (live && result.records.length > 0) {
       try {
-        const { data, error } = await api.invoke<{
-          total: number;
-          success: number;
-          skipped: number;
-          errors: { row: number; message: string }[];
-        }>("import-members", {
-          studioId: studio!.studio_id,
+        const { data, error } = await api.invoke<unknown>("import-members", {
+          studioId: destination!.studio_id,
           source: selectedSource,
           fileName,
           records: result.records,
         });
         if (error) throw new Error(error.message);
-        if (!data || !Number.isInteger(data.success) || data.success < 0 || !Number.isInteger(data.skipped) || data.skipped < 0 || !Array.isArray(data.errors)) {
-          throw new Error("The server did not confirm the import. Please try again.");
-        }
-        const serverErrors = data?.errors ?? [];
-        finalErrors = [...result.errors, ...serverErrors];
-        success = data?.success ?? 0;
-        skipped = result.duplicates + (data?.skipped ?? 0);
+        const receipt = verifyImportResult(data, result.recordRows);
+        finalErrors = [...result.errors, ...receipt.errors];
+        success = receipt.success;
+        skipped = result.duplicates + receipt.skipped;
       } catch (err) {
         toast({
           title: "Import failed",
@@ -416,7 +400,7 @@ export default function ImportManage() {
               <div className="flex items-center gap-2 px-4 py-3 bg-blue-50 border border-blue-200 rounded-xl text-sm">
                 <Sparkles className="h-4 w-4 text-blue-500" />
                 <span className="text-blue-800">
-                  Auto-detected format: <strong>{getProviderDisplayName(selectedSource)}</strong>. Columns are mapped for you.
+                  Selected source is <strong>{getProviderDisplayName(selectedSource)}</strong>. Review the column matches below.
                 </span>
               </div>
             )}
@@ -433,7 +417,7 @@ export default function ImportManage() {
                   <div className="flex items-center gap-2">
                     <FileSpreadsheet className="h-4 w-4 text-muted-foreground" />
                     <span className="text-sm text-muted-foreground">{fileName}</span>
-                    <span className="text-xs text-muted-foreground">({(fileSize / 1024).toFixed(0)} KB)</span>
+                    <span className="text-xs text-muted-foreground">({fileSize < 1024 ? `${fileSize} bytes` : `${Math.round(fileSize / 1024)} KB`})</span>
                   </div>
                 </div>
               </CardHeader>
@@ -524,10 +508,9 @@ export default function ImportManage() {
                   <div className="flex items-start gap-2">
                     <CheckCircle2 className="h-4 w-4 text-accent-sage mt-0.5" />
                     <div>
-                      <p className="text-sm font-medium">Ready to import</p>
+                      <p className="text-sm font-medium">{live ? (destination ? `Import into ${destination.name}` : "Load your studio to continue") : "Preview only"}</p>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        {(parsed?.rows.length ?? 0).toLocaleString()} {selectedImportType} records from {sourceOptions.find(s => s.value === selectedSource)?.label} will be validated and imported.
-                        Duplicates (matched by email) will be skipped.
+                        {live ? "Only valid rows will be sent. Duplicate email addresses in this file will be skipped." : "We’ll check the rows without saving any members."}
                       </p>
                     </div>
                   </div>
@@ -568,7 +551,7 @@ export default function ImportManage() {
               <Button variant="outline" onClick={() => setStep("mapping")}>
                 Back
               </Button>
-              <Button onClick={handleStartImport} disabled={live && !studio}>
+              <Button onClick={handleStartImport} disabled={live && !destination}>
                 Start Import <ArrowRight className="h-4 w-4 ms-2" />
               </Button>
             </div>
@@ -597,10 +580,12 @@ export default function ImportManage() {
           <div className="space-y-6">
             <Card>
               <CardContent className="py-12 text-center space-y-4">
-                <CheckCircle2 className="h-16 w-16 text-accent-sage mx-auto" />
+                {importResults.errors > 0
+                  ? <AlertTriangle className="h-16 w-16 text-accent-gold mx-auto" />
+                  : <CheckCircle2 className="h-16 w-16 text-accent-sage mx-auto" />}
                 <div>
                   <h3 className="text-xl font-semibold">{live ? "Import results" : "Validation results"}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">{live ? `${importResults.success} member records imported.` : "Demo validation only. No member records were saved."}</p>
+                  <p className="text-sm text-muted-foreground mt-1">{live ? `${importResults.success} ${importResults.success === 1 ? "member" : "members"} imported.` : "Demo validation only. No member records were saved."}</p>
                 </div>
 
                 <div className="grid grid-cols-4 gap-4 max-w-md mx-auto pt-4">

@@ -1,6 +1,6 @@
 # Launch v1 progress and continuation
 
-Latest state: [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
+[December 27 local release checks](#december-27-local-release-checks). Previous checkpoint: [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
 
 Original launch branch: `codex/launch-v1` (merged). Plan docs (kept outside this repo):
 `docs/plans/2026-10-04-launch-v1.md`, `docs/plans/2026-10-04-test-plan.md`.
@@ -671,3 +671,18 @@ Checked live on December 24 unless a line says otherwise.
   unit tests and 79 script cases passed locally (one SQL integration skipped).
   Test-mode provider ownership, history, cancellation and device returns still
   need verification. See [portal rollout](../developer/stripe-setup.md#customer-portal).
+- Combined local candidate. App and 16 Edge entry points typechecked. Lint,
+  web build, 925 unit tests and 79 script tests passed. The optional SQL case
+  also passed in the four-case disposable store suite. All 59 Chromium tests
+  passed with mocked services. An intermittent discovery dialog dismissal
+  failed before the keyboard fix, then passed ten consecutive checks.
+  Member and Studio web assets built with local fixture settings and native
+  physical payments off. No installed binary or device acceptance is implied.
+- [Regression coverage](../testing/RELEASE-RISK-PLAN.md#synthetic-regression-checks-for-member-and-studio)
+  includes billing selection, checkout return races, deletion receipts, Team,
+  studio setup, payout status and member imports. Browser drafts without a
+  verified account key stay untouched and are no longer auto-restored.
+- Hold rollout for hosted payment proof, webhook delivery and reconciliation,
+  provider and client compatibility, partial setup/import recovery, deletion
+  operations, physical device checks and release approval. The isolated
+  full-stack smoke workflow from #178 remains intact and needs a separate run.

@@ -52,7 +52,11 @@ describe("import never claims or rewrites an existing account", () => {
     mocks.createClient
       .mockReturnValueOnce({ auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: "owner" } } }) } })
       .mockReturnValueOnce({ from, auth: { admin: { createUser: mocks.createUser } } });
-    mocks.createUser.mockResolvedValue({ data: { user: { id: "new-member" } }, error: null });
+    mocks.createUser.mockImplementation(async () => {
+      // The auth insert trigger creates the profile before the update returns its id.
+      mocks.profiles.push({ id: "new-member", email: "member@example.test" });
+      return { data: { user: { id: "new-member" } }, error: null };
+    });
   });
   afterEach(() => { vi.unstubAllGlobals(); });
 
