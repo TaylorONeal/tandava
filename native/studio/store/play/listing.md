@@ -90,6 +90,6 @@ Questions? Email hello@purafieldstudio.com.
 
 ## Release (Test and release)
 
-1. Internal testing first: upload the signed AAB from Codemagic workflow `studio-android-aab`, release name `1.0 (1xx)`.
+1. Internal testing first: run Codemagic workflow `studio-android-aab`. It builds the signed AAB and publishes it to the internal testing track (needs the `google_play` variable group, see `codemagic.yaml`). Then promote that release to production in Play Console.
 2. Production needs a closed test with 12 testers for 14 days on a new personal-style account. Check whether Purafield Studio LLC (organization account) is exempt before planning that.
 3. Nothing is sent for review without the maintainer's yes.

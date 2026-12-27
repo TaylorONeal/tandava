@@ -89,7 +89,12 @@ workflows:
 
   # Signed AAB for Play. Needs the upload keystore saved in Codemagic as
   # "tandava_studio_upload" (Team settings > Code signing identities > Android keystores).
-  # Upload to Play by hand: nothing here publishes.
+  # Publishes the AAB to the Play internal testing track only, as a completed
+  # release. Production is never touched from here: promote it in Play Console.
+  # Needs a Play service account with release access to com.tandava.studio, its
+  # JSON key saved in Codemagic: tandava app > Environment variables > group
+  # google_play > GCLOUD_SERVICE_ACCOUNT_CREDENTIALS (Secret). The AAB also stays
+  # as a build artifact.
   studio-android-aab:
     name: Tandava Studio Android signed AAB
     instance_type: linux_x2
@@ -97,6 +102,7 @@ workflows:
     environment:
       groups:
         - tandava_native
+        - google_play
       android_signing:
         - tandava_studio_upload
       node: 22
@@ -117,6 +123,11 @@ workflows:
           ./gradlew --no-daemon bundleRelease
     artifacts:
       - native/studio/android/app/build/outputs/bundle/release/*.aab
+    publishing:
+      google_play:
+        credentials: $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS
+        track: internal
+        submit_as_draft: false
 
   # Uploads the 7 iPhone 6.9-inch screenshots and the listing text
   # (native/studio/store/metadata: name, subtitle, description, keywords,
