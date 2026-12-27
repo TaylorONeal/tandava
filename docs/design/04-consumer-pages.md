@@ -219,7 +219,7 @@ This defines **how it feels**.
 │  ClassScheduleGrid                                              │
 │  ┌──────────────────────────────────────────────────────────┐  │
 │  │ 6:00 AM  │ Morning Flow      │ Maya P.  │ 8 spots │ Book │  │
-│  │ 9:00 AM  │ Vinyasa           │ Jordan L.│ 12 spots│ Book │  │
+│  │ 9:00 AM  │ Vinyasa           │ Jules L. │ 12 spots│ Book │  │
 │  │ 12:00 PM │ Power Lunch       │ Sarah C. │ FULL    │ Wait │  │
 │  │ ...                                                       │  │
 │  └──────────────────────────────────────────────────────────┘  │

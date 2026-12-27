@@ -17,6 +17,10 @@ describe("which pages get which analytics", () => {
   it("Vercel counts public pages and never signed-in areas", () => {
     expect(isPublicPath("/discover", false)).toBe(true);
     expect(isPublicPath("/s/oxatl", false)).toBe(true);
+    expect(isPublicPath("/studios", true)).toBe(true);
+    expect(isPublicPath("/studios/sun-yoga-austin", true)).toBe(true);
+    expect(isPublicPath("/studiosx", true)).toBe(false);
+    expect(isMarketingPath("/studios", true)).toBe(false);
     expect(isPublicPath("/manage/members/123", true)).toBe(false);
     expect(isPublicPath("/my-schedule", true)).toBe(false);
   });

@@ -6,6 +6,7 @@ import { inferStyles, isStudioCandidate, statusOf, normalizePhone, instagramHand
 import { recordFromElement, dedupe, carryHistory, toPublic, applySiteCheck, sameStudio } from "./build-studios.mjs";
 import { robotsAllows, vendorCandidates, checkSite } from "./site-check.mjs";
 import { freshEnough } from "./osm-pull.mjs";
+import { linkMap, prune } from "./where-yoga-links.mjs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const software = read("../../src/data/taxonomy/studio-software.json");
@@ -216,4 +217,23 @@ test("a lagging map mirror is not used", () => {
   assert.equal(freshEnough("2026-06-01T08:52:28Z", { now }), false);
   assert.equal(freshEnough("2026-11-05T00:00:00Z", { now, previousBase: "2026-11-10T19:57:39Z" }), false);
   assert.equal(freshEnough(null, { now }), false);
+});
+
+test("whereyoga.com links: only studios we show, only listing paths, never an empty file", () => {
+  const studios = [{ id: "a", slug: "a-austin" }, { id: "b", slug: "b-austin" }, { id: "c", slug: "c-austin" }];
+  const shown = new Set(["a-austin", "c-austin"]);
+  const links = [{ id: "a", path: "/listing/a/" }, { id: "b", path: "/listing/b/" }, { id: "c", path: "https://evil.example/" }, { id: "gone", path: "/listing/x/" }];
+  assert.deepEqual(linkMap({ to: "tandava-studios", links }, studios, shown), { "a-austin": "/listing/a/" });
+  assert.throws(() => linkMap({ to: "tandava-studios", links: [] }, studios, shown));
+  assert.throws(() => linkMap({ error: "not found" }, studios, shown));
+  assert.deepEqual(prune({ "a-austin": "/listing/a/", "old-austin": "/listing/old/" }, shown), { "a-austin": "/listing/a/" });
+});
+
+test("whereyoga.com links in the repo point at studios we show", () => {
+  const map = read("../../src/data/directory/where-yoga.json");
+  const slugs = new Set(read("../../src/data/directory/studios.public.json").map((s) => s.slug));
+  for (const [slug, path] of Object.entries(map)) {
+    assert.ok(slugs.has(slug), slug);
+    assert.match(path, /^\/listing\/[a-z0-9-]+\/$/);
+  }
 });

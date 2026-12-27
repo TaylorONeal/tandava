@@ -1,94 +1,99 @@
 name: Stripe smoke
 
-# LP-1 automation on a throwaway local Supabase (scripts/smoke/fixture.sh), built
-# inside the job and gone when it ends. No hosted database is ever used.
-#   webhook:  signed paid event and redelivery through the real webhook, and the refund
-#             at database level. No secrets, so it also runs on PRs that touch payments.
-#   checkout: the same, starting from a real test-mode Checkout Session. Needs the
-#             Stripe TEST key; the scripts refuse live keys and live sessions.
+# LP-1 automation. Both jobs start a disposable local Supabase stack inside the
+# runner (scripts/smoke/local-stack.sh): every migration on an empty database,
+# one test studio and pack, the real edge functions. Nothing hosted is reachable:
+# the script and the smoke both refuse non-loopback targets, and no Supabase
+# credential is ever given to this workflow.
+#
+#   offline: on pull requests that touch payments, and on demand. No secrets.
+#            Sign-in, signed webhook delivery, fulfilment and idempotent
+#            redelivery, without any Stripe call.
+#   stripe:  daily and on demand, main only. Adds the real Stripe TEST-mode
+#            Checkout session and the refund webhook. Uses one secret,
+#            SMOKE_STRIPE_TEST_KEY, from the "stripe-smoke" environment, which
+#            only main may use. The script refuses live keys and live sessions.
 on:
   workflow_dispatch:
   schedule:
     - cron: "17 9 * * *" # daily, 09:17 UTC
   pull_request:
     paths:
-      - ".github/workflows/stripe-smoke.yml"
-      - "scripts/smoke/**"
       - "supabase/migrations/**"
-      - "supabase/functions/_shared/**"
       - "supabase/functions/stripe-checkout/**"
       - "supabase/functions/stripe-webhook/**"
+      - "supabase/functions/_shared/**"
+      - "src/lib/stripeAppScope.ts"
+      - "src/lib/classCancel.ts"
+      - "scripts/smoke/**"
+      - ".github/workflows/stripe-smoke.yml"
+
+concurrency:
+  group: stripe-smoke-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
 
-concurrency:
-  group: stripe-smoke-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-env:
-  SUPABASE_CLI_VERSION: 3.8.0
-  DO_NOT_TRACK: "1"
-
 jobs:
-  webhook:
-    name: webhook and database (no Stripe account)
+  offline:
+    name: local stack -> webhook -> fulfilment (no Stripe)
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install the Supabase CLI
-        run: npm install --global "supabase@$SUPABASE_CLI_VERSION"
-      - name: Start the local fixture
-        run: bash scripts/smoke/fixture.sh "$RUNNER_TEMP/smoke"
-      - name: Run webhook smoke test
-        run: node scripts/smoke/webhook-smoke.mjs
-      - name: Function logs
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.67.1
+      - name: Start the disposable local stack
+        run: bash scripts/smoke/local-stack.sh up
+      - name: Run the offline smoke
+        run: |
+          set -a; . .smoke/local.env; set +a
+          SMOKE_OFFLINE=1 node scripts/smoke/stripe-smoke.mjs
+      - name: Function logs on failure
         if: failure()
-        run: docker logs supabase_edge_runtime_tandava-stripe-smoke 2>&1 | tail -60
+        run: tail -n 80 .smoke/stack/functions.log || true
+      - name: Stop the stack
+        if: always()
+        run: bash scripts/smoke/local-stack.sh down
 
-  checkout:
+  stripe:
     name: stripe checkout -> webhook -> refund (test mode)
-    runs-on: ubuntu-latest
-    timeout-minutes: 20 # requests time out at 20s; leaves room for the refund and cleanup
-    # The key lives in the "stripe-smoke" environment, which only main may use, so
-    # branch or PR code never receives it.
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
     environment: stripe-smoke
     steps:
-      - name: Look for the Stripe test key
-        id: key
-        env:
-          STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [[ -n "$STRIPE_TEST_KEY" ]]; then echo "present=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          message="SMOKE_STRIPE_TEST_KEY is not set in the stripe-smoke environment, so checkout was NOT tested."
-          # A manual run asked for this test, so it fails. The daily run only warns.
-          if [[ "$EVENT" == workflow_dispatch ]]; then echo "::error::$message"; exit 1; fi
-          echo "::warning::$message"
       - uses: actions/checkout@v4
-        if: steps.key.outputs.present
       - uses: actions/setup-node@v4
-        if: steps.key.outputs.present
         with:
           node-version: 22
-      - name: Install the Supabase CLI
-        if: steps.key.outputs.present
-        run: npm install --global "supabase@$SUPABASE_CLI_VERSION"
-      - name: Start the local fixture
-        if: steps.key.outputs.present
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.67.1
+      - name: Start the disposable local stack
         env:
           STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
-        run: bash scripts/smoke/fixture.sh "$RUNNER_TEMP/smoke"
-      - name: Run smoke test
-        if: steps.key.outputs.present
+        run: |
+          if [ -z "$STRIPE_TEST_KEY" ]; then
+            echo "SMOKE_STRIPE_TEST_KEY is not set in the stripe-smoke environment; see docs/developer/stripe-setup.md."
+            exit 1
+          fi
+          bash scripts/smoke/local-stack.sh up
+      - name: Run the Stripe test-mode smoke
         env:
           STRIPE_TEST_KEY: ${{ secrets.SMOKE_STRIPE_TEST_KEY }}
-        run: node scripts/smoke/stripe-smoke.mjs
-      - name: Function logs
+        run: |
+          set -a; . .smoke/local.env; set +a
+          node scripts/smoke/stripe-smoke.mjs
+      - name: Function logs on failure
         if: failure()
-        run: docker logs supabase_edge_runtime_tandava-stripe-smoke 2>&1 | tail -60 || true
+        run: tail -n 80 .smoke/stack/functions.log || true
+      - name: Stop the stack
+        if: always()
+        run: bash scripts/smoke/local-stack.sh down

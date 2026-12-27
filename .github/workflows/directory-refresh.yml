@@ -45,6 +45,8 @@ jobs:
         run: node scripts/directory/site-check.mjs
       - name: Rebuild with site check results
         run: node scripts/directory/build-studios.mjs
+      - name: Update links to whereyoga.com
+        run: node scripts/directory/where-yoga-links.mjs
       - name: Test pipeline
         run: node --test scripts/directory/*.test.mjs
       - name: Commit the refresh

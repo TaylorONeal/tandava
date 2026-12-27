@@ -1,20 +1,20 @@
--- Read-only preflight before apply-00057.sql. Changes nothing. Go only if stop_reason is null.
-with s as (
-  select
-    current_user as run_as,
-    to_regclass('public.refund_requests') is not null as refund_requests_exists,
-    has_table_privilege('service_role', 'public.refund_requests', 'SELECT') as service_reads_refund_requests,
-    has_table_privilege('service_role', 'public.transactions', 'SELECT') as service_reads_all_transactions,
-    has_column_privilege('service_role', 'public.transactions', 'id', 'SELECT')
-      and has_column_privilege('service_role', 'public.transactions', 'stripe_payment_intent_id', 'SELECT') as already_granted,
-    (select count(*) from public.refund_requests where status in ('pending', 'failed')) as refunds_owed
+-- Read-only. Proceed only with a null stop_reason and a coordinated traffic hold.
+WITH checks AS (
+  SELECT current_user = 'postgres' AS correct_role,
+    has_table_privilege('service_role', 'public.refund_requests', 'SELECT')
+      AND has_table_privilege('service_role', 'public.refund_requests', 'UPDATE') AS queue_access,
+    has_any_column_privilege('service_role', 'public.transactions', 'SELECT') AS existing_read,
+    has_any_column_privilege('service_role', 'public.transactions', 'INSERT, UPDATE')
+      OR has_table_privilege('service_role', 'public.transactions', 'DELETE, TRUNCATE') AS existing_write,
+    has_any_column_privilege('anon', 'public.transactions', 'SELECT')
+      OR has_any_column_privilege('authenticated', 'public.transactions', 'SELECT') AS browser_read,
+    (SELECT count(*) FROM public.refund_requests WHERE status IN ('pending', 'failed')) AS outstanding
 )
-select case
-         when run_as <> 'postgres' then 'not running as postgres'
-         when not refund_requests_exists then '00043 is absent'
-         when not service_reads_refund_requests then 'service_role cannot read refund_requests; 00046 is not as expected'
-         when service_reads_all_transactions then 'service_role can read all of transactions; 00046 is not applied'
-         when already_granted then 'grant already present (00057 applied?)'
-       end as stop_reason,
-       s.*
-from s;
+SELECT CASE
+  WHEN correct_role IS NOT TRUE THEN 'run as postgres'
+  WHEN queue_access IS NOT TRUE THEN 'check refund queue privileges'
+  WHEN existing_read IS NOT FALSE THEN 'grant already present or unexpected transaction access'
+  WHEN existing_write IS NOT FALSE OR browser_read IS NOT FALSE THEN 'unexpected transaction privileges'
+  WHEN outstanding > 0 THEN 'reconcile outstanding requests before rollout'
+END AS stop_reason, checks.*
+FROM checks;

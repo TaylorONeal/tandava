@@ -4,8 +4,7 @@ Status: plan only. **No scraping has been run and none is authorized by this
 document.** Written 2026-10-23. Owner: the maintainer.
 Part of [PRD-028](../prd/PRD-028-studio-directory.md). Shared rules live in
 [SHARED-CORE.md](SHARED-CORE.md); this plan is the Tandava studio
-implementation of them. TeacherTree runs the same stages for teachers under
-its directory-v2 PRD.
+implementation of them.
 
 ---
 
@@ -47,8 +46,7 @@ flowchart TD
 ### Stage 1: Seed a market
 
 A market is a city + radius with a named seed editor (a human, initially
-The maintainer or an operator he approves). Rollout order mirrors TeacherTree D3 so
-the two datasets grow in the same places: **Austin first**, then Seattle,
+the maintainer or an approved operator). Start with **Austin**, then Seattle,
 then NYC / SF / LA. Bali and Koh Phangan come after their jurisdiction review
 (SHARED-CORE gate 2), even though the data is easy to get.
 
@@ -117,8 +115,8 @@ routes to human review before the public line changes.
 
 ### Stage 7: Review
 
-Nothing publishes from the pipeline directly. The admin queue (pattern from
-TeacherTree PR #79: draft / verified / published / suppressed, revision
+Nothing publishes from the pipeline directly. The admin queue (draft /
+verified / published / suppressed, revision
 conflicts, audit log) shows the entity with its facts, evidence, and the
 source pages one click away. Reviewer actions: publish, edit (edit keeps the
 original provenance and adds a manual source), reject, suppress.
@@ -148,9 +146,9 @@ of fetched HTML for evidence disputes, then drop it.
 
 - [ ] Source-terms review per source class in stage 2, written down
 - [ ] Jurisdiction review for the launch market (US first; Bali/Koh Phangan
-      wait for PDP/PDPA review, matching TeacherTree)
+      wait for PDP/PDPA review)
 - [ ] Crawler info page live with correction / removal contact
-- [ ] Removal and correction SLA adopted (TeacherTree directory-v2 model)
+- [ ] Removal and correction SLA adopted
 - [ ] No personal data in scope: business facts about studios only; teacher
       names appear only where the studio itself lists them publicly as its
       team, and teacher entities live in TeacherTree under its own rules
@@ -164,5 +162,5 @@ of fetched HTML for evidence disputes, then drop it.
 | We list a closed studio as open | Monthly status check + corroboration rule, status shown with "last checked" |
 | A studio does not want to be listed | Removal honoured, slug suppressed so crawls cannot resurrect it |
 | Crawler annoys a small site | Rate caps, honest UA, caching, blocked means blocked |
-| Two directories diverge (studio facts in TeacherTree vs Tandava) | Shared core spec + D4 one-way sync direction is already decided: TeacherTree studio facts sync to Tandava, not the reverse |
+| Two directories diverge (studio facts in TeacherTree vs Tandava) | Shared core spec + one-way sync direction is already decided: TeacherTree studio facts sync to Tandava, not the reverse |
 | This becomes a review site by drift | Page contract forbids ratings/reviews in code review checklist; adding any is a PRD change requiring owner approval |

@@ -11,6 +11,7 @@ import { SEOHead } from "@/components/seo/SEOHead";
 import { MarketingShell } from "@/components/layout/MarketingShell";
 import studiosData from "@/data/directory/studios.public.json";
 import display from "@/data/directory/display.json";
+import whereYoga from "@/data/directory/where-yoga.json";
 import {
   type DirectoryStudio,
   formatRefreshed,
@@ -20,6 +21,7 @@ import {
   styleFacet,
   styleLabel,
   updateMailto,
+  whereYogaUrl,
 } from "@/lib/directory";
 import { DirectoryNotice } from "./DirectoryNotice";
 
@@ -57,6 +59,7 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
   const tags = [...new Set(s.styles.map((id) => styleFacet(id)?.id).filter(Boolean) as string[])];
   const detail = s.styles.filter((id) => !tags.includes(id) && styleFacet(id));
   const sw = softwareLine(s);
+  const twin = whereYogaUrl(s, whereYoga);
   const links: { label: string; href: string }[] = [
     s.links.website && { label: "Website", href: s.links.website },
     s.links.booking && { label: "Book a class", href: s.links.booking },
@@ -148,6 +151,14 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
           </dd>
         </div>
       </dl>
+
+      {twin && (
+        <p className="mt-6 text-sm" data-placement="where_yoga">
+          Planning a visit?{" "}
+          <a className="font-semibold underline underline-offset-4" href={twin} target="_blank" rel="noopener">See {s.name} on Where Yoga</a>
+          , our guide to yoga when you travel.
+        </p>
+      )}
 
       <p className="mt-6 text-sm">
         Is this your studio, or is something wrong?{" "}

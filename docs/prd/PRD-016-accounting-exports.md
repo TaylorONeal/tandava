@@ -434,7 +434,7 @@ Date,Location,Revenue Category,Gross Sales,Discounts,Net Sales,Tax Collected,Ref
 ```csv
 Pay Period,Teacher Name,Teacher ID,Email,Total Classes,Total Hours,Base Pay,Revenue Share,Tips,Gross Pay,Deductions,Net Pay
 2026-01-16 to 2026-01-31,Maya Patel,staff_123,maya@email.com,24,36.00,1800.00,420.00,185.00,2405.00,0.00,2405.00
-2026-01-16 to 2026-01-31,Jordan Lee,staff_456,jordan@email.com,18,27.00,1350.00,280.00,92.00,1722.00,0.00,1722.00
+2026-01-16 to 2026-01-31,Jules Lee,staff_456,jules@email.com,18,27.00,1350.00,280.00,92.00,1722.00,0.00,1722.00
 ```
 
 ### Webhook Payload (sale.created)

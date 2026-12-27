@@ -1,6 +1,6 @@
 # Launch v1 progress and continuation
 
-Latest state: [December 25](#2026-12-25-refund-read-and-a-stripe-smoke-that-runs) and [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
+Latest state: [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
 
 Original launch branch: `codex/launch-v1` (merged). Plan docs (kept outside this repo):
 `docs/plans/2026-10-04-launch-v1.md`, `docs/plans/2026-10-04-test-plan.md`.
@@ -165,7 +165,7 @@ supabase start && supabase db reset && npm run test:db   # throwaway local DB, n
 
 ## 2026-10-18: database and PR validation completed
 - PostgreSQL16 installed after explicit approval. Fresh isolated Tandava cluster applied every migration through00044 and completed the full SQL suite:251 PASS lines, including TEACH-01..15, payment/refund/idempotency tests, attribution39 blocks, last-seat and last-credit races. Temporary socket-only server stopped and data removed.
-- Initial combined cross-app runner produced a false PAY-01 failure: TeacherTree's test creates cluster-global service_role without BYPASSRLS; Tandava's stub preserved it on duplicate-object. Separate fresh clusters per app restore the intended test environment without changing role permissions. No production/payment-code defect was found, and the temporary diagnostic change was reverted.
+- Initial combined cross-app runner produced a false PAY-01 failure: an earlier test created cluster-global service_role without BYPASSRLS; Tandava's stub preserved it on duplicate-object. Separate fresh clusters per app restore the intended test environment without changing role permissions. No production/payment-code defect was found, and the temporary diagnostic change was reverted.
 - PR100 CI run39176946297 passed all four jobs: migrations+SQL, Edge Functions typecheck, browser E2E, and web typecheck/lint/test/build. Local and CI database gates are now complete; prior notes that SQL was unexecuted describe earlier state. No hosted migration or deployment has been performed.
 
 
@@ -602,20 +602,13 @@ until Dec 9). Member app paused (Nov 11 decision: members stay on the web).
 - Open: Android AAB with #142 (Codemagic, the maintainer's click); LP-1 money proof
   (the maintainer types the test card); 00046 to 00051 on prod still undecided.
 
-## 2026-12-25: refund read, and a Stripe smoke that runs
+## 2026-12-26: studio directory linked with Where Yoga (#175)
 
-- **Refunds for a cancelled paid class could not be sent.** `cancel-class` reads the card
-  payment through `refund_requests`, but 00046 left `service_role` without that read on
-  `transactions`. Reproduced on a local database (ACL-10 fails with "permission denied for
-  table transactions") and confirmed on tandava-prod with a read-only privilege check.
-  Nobody is owed money: `refund_requests` has 0 rows. Migration 00057 grants two columns.
-- **Not on prod yet.** Apply with `scripts/db/prod/preflight-00057.sql`, `apply-00057.sql`,
-  `verify-00057.sql`. No function deploy is needed. Do it before a paid class is cancelled.
-- **Stripe smoke has its fixture.** `scripts/smoke/fixture.sh` builds a throwaway local
-  Supabase inside the job. The webhook half needs no secrets and runs daily and on payment
-  PRs; the checkout half needs `SMOKE_STRIPE_TEST_KEY`. LP-1a closes after the first
-  checkout run passes from main.
-- 00055 and 00056 (guest booking payment and identity) were applied to prod on December 24.
+- 64 studios are on both `/studios` and whereyoga.com. Each open one links to its page
+  there, and Where Yoga links back.
+- The monthly directory refresh rereads the shared list from whereyoga.com and keeps the
+  last good copy if that fails.
+- `/studios` pages are now counted by Vercel Web Analytics, not GA4.
 
 ## 2026-12-24: current state
 
@@ -628,10 +621,12 @@ Checked live on December 24 unless a line says otherwise.
 - **Merged since November 27:** #153 (00054), #158 (bug template warns about fake-fix
   commands), #163 (competitor and loyalty plan), #164 (studio method docs), #165 (store
   badges, Studio on Android).
-- **Open PRs:** #167 (draft: December 4 directory refresh) and #150 (draft: Android upload to Play internal testing,
+- **Open PRs:** #162 (fake-fix comment guard; checks pass, waiting on a decision about
+  inline comments from forks) and #150 (draft: Android upload to Play internal testing,
   needs the `google_play` variable group in Codemagic).
-- **Stripe smoke was not evidence.** The daily job failed from November 8 because no
-  disposable local database existed. Replaced on December 25, see above.
+- **Stripe smoke is not evidence yet.** The daily job has failed since November 8. It stops
+  before checkout because `SMOKE_SUPABASE_URL` and `SMOKE_DATABASE_URL` are unset, by
+  design, until a disposable local Supabase fixture exists. LP-1 and LP-1a stay open.
 - **Directory:** the December 4 refresh pushed its branch but could not open a PR. The
   repo setting that blocked it is now on; the next scheduled run is January 3.
 
@@ -662,3 +657,13 @@ Checked live on December 24 unless a line says otherwise.
   active admin staff today) and an owner settings save plus team change in the hosted app.
 - Residual: the RLS policy "Owners and admins can update studios" is unchanged, so the
   protection is ACL-only. An owner-only column guard trigger is the follow-up.
+
+## December 27 local release checks
+
+- Refund lookup on 941fec8 plus 00057. PostgreSQL 16 passed 31 groups.
+  PostgREST 16.5 passed 35 fixture checks including pending and failed
+  intent selection and denied wildcard access. Local deployment rehearsal
+  blocked partial grants, outstanding requests and repeat application.
+  Six verification checks passed and rollback restored the original grants.
+  See [rollout](../security/data-api-permissions.md#deploying-the-refund-lookup).
+  Production rollout and provider acceptance remain separate.

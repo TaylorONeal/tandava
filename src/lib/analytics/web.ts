@@ -2,7 +2,7 @@
  * Website analytics: Vercel Web Analytics and Google Analytics 4.
  *
  * - Vercel Web Analytics (cookie-free) counts public pages only: the marketing
- *   pages, Discover and studio pages. Signed-in areas (/manage, /teach, /staff,
+ *   pages, Discover, studio pages and the studio directory. Signed-in areas (/manage, /teach, /staff,
  *   /account, /admin...) are dropped before anything is sent.
  * - GA4 runs on the public marketing pages only, never in the booking app or
  *   the studio dashboard. It loads only when VITE_GA4_MEASUREMENT_ID is set,
@@ -67,11 +67,11 @@ export function isMarketingPath(pathname: string, rootIsMarketing: boolean): boo
   return MARKETING_PREFIXES.some((pre) => p === pre || p.startsWith(`${pre}/`));
 }
 
-/** Pages anyone can open without signing in: marketing, Discover and studio pages. */
+/** Pages anyone can open without signing in: marketing, Discover, studio pages and the studio directory. */
 export function isPublicPath(pathname: string, rootIsMarketing: boolean): boolean {
   const p = normalize(pathname);
   if (p === "/" || isMarketingPath(p, rootIsMarketing)) return true;
-  return p === "/discover" || p.startsWith("/s/");
+  return p === "/discover" || p.startsWith("/s/") || p === "/studios" || p.startsWith("/studios/");
 }
 
 interface PrivacySignals {

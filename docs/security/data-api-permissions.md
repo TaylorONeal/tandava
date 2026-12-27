@@ -122,7 +122,20 @@ consumers: it intentionally removes their prior broad grants. No automatic SQL
 rollout is configured in the inspected repo CI/build scripts, but external
 integration settings have not been verified.
 
-## Full retained runtime grant matrix
+## Cancellation refund access
+
+After 00056, migration 00057 grants `service_role` column SELECT on
+`public.transactions.id` and `stripe_payment_intent_id`. The first joins the
+refund request to its payment. The second supplies the intent to `cancel-class`.
+The grant covers these columns across all rows accessible to the role.
+No transaction writes, browser access or RLS changes are added.
+
+Before rollout, confirm effective privileges and migration order. Reapplying
+00046 would remove the grant. Check the exact embedded read in the isolated
+HTTP suite below and require wildcard reads to remain denied. Reconcile any
+outstanding requests against provider outcomes before authorizing a retry.
+
+## Runtime grant matrix for 00046
 
 Columns in parentheses are column grants; all other entries are table grants.
 
@@ -227,3 +240,18 @@ repository called it. A future staff send feature should build its message from
 database rows on the server instead of taking text from the caller. Template
 text and HTML attributes stay escaped, and action URLs still reject unsafe
 schemes and embedded credentials. SMS and push remain service-only.
+
+### Deploying the refund lookup
+
+Coordinate a quiet window for cancellation, retries and webhook processing.
+Run [preflight](../../scripts/db/prod/preflight-00057.sql) as postgres. Stop on
+errors, any stop reason or outstanding requests. Reconcile with provider
+outcomes before retrying. With approval, run [apply](../../scripts/db/prod/apply-00057.sql)
+once, then [verify](../../scripts/db/prod/verify-00057.sql). Require six true
+results before resuming. The apply script refuses queue contention or privilege
+drift. Never use a real cancellation as a probe.
+
+If the baseline had neither column and this change must be reversed, hold
+traffic and use the revoke in the apply script. Confirm preflight returns
+the original permissions, then reconcile the queue again. Revoking access
+blocks automated refunds and cannot reverse any provider activity.

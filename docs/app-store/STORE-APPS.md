@@ -153,7 +153,7 @@ In the member app the same flow applies: guest booking for a first class, then t
 ## Gates before store work starts
 
 1. Pilot studio live on the web (hosted product review gates: migrations verified, tenancy test, webhook idempotency, Express Booking launch gates in PRD-020).
-2. Native shell choice. Recommendation: Capacitor, same as Purafield's shipped apps, with native schedule, booking, push, offline cache and check-in QR so the member app clears 4.2 (minimum functionality). `docs/architecture/APP_STORE_COMPLIANCE.md` has the checklist.
+2. Native shell choice. Recommendation: Capacitor, with native schedule, booking, push, offline cache and check-in QR so the member app clears 4.2 (minimum functionality). `docs/architecture/APP_STORE_COMPLIANCE.md` has the checklist.
 3. Seeded review studio in a real database plus two review accounts (member, owner). Demo mode personas cannot sign in, so they don't count.
 4. Sign in with Apple wired (buttons exist, disabled).
 5. AASA and assetlinks files, Associated Domains, Android intent filters.
@@ -300,8 +300,7 @@ put reviewer passwords in source.
 Both Member and Studio 1.0 (2) now build for `iphoneos` with valid development
 signatures using the **existing** wildcard development profile and existing team.
 No provisioning update or new credential was used. The existing profile includes
-the connected iPhone12mini. These candidates have not been installed on that phone;
-it remains reserved for the TeacherTree TestFlight diagnosis.
+the connected iPhone12mini. These candidates have not been installed on that phone.
 
 Nine existing synthetic browser journeys passed for member cancellation, teacher
 attendance/recovery/authorization and owner catalog/schedule edits. Two additional
