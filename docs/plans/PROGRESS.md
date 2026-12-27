@@ -667,3 +667,7 @@ Checked live on December 24 unless a line says otherwise.
   Six verification checks passed and rollback restored the original grants.
   See [rollout](../security/data-api-permissions.md#deploying-the-refund-lookup).
   Production rollout and provider acceptance remain separate.
+- Billing portal on the same base. App and Edge type checks, build, 872
+  unit tests and 79 script cases passed locally (one SQL integration skipped).
+  Test-mode provider ownership, history, cancellation and device returns still
+  need verification. See [portal rollout](../developer/stripe-setup.md#customer-portal).

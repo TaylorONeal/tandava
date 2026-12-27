@@ -186,14 +186,28 @@ and 30-day date without representing the pending request as completed deletion.
 
 ### Native billing and live member paths
 
-- Select each of two memberships at one studio and verify billing opens the selected
-  owned subscription, not the newest. Reject another member's ID, unknown/digital
-  scope, missing/inactive configuration, upgrades enabled or cancellation disabled.
+- On web and native, use two memberships at one studio with distinct test Stripe
+  customers. Select each and verify its customer. While one opens, block another
+  selection and allow retry after failure. Reject missing or malformed IDs, a
+  different studio, another member's ID and a missing subscription before Stripe.
+  On native also reject unknown/digital scope, missing/inactive configuration,
+  upgrades enabled or cancellation disabled.
+  Block duplicate local subscription IDs, missing exact counts, mismatched
+  profile/studio/plan/app fields, deleted customers, shared customers (including
+  canceled subscriptions) and incomplete lists. Assert zero session calls for
+  these denials. Confirm older web metadata works with verified ownership.
+  Exercise provider and transport failures, check response, logs and toast for
+  sensitive text, then retry. Verify a mismatched session never redirects.
+  Confirm an alternative cancellation path for anyone blocked by these checks.
   Repeat a real test-mode cancellation/card update and inspect the webhook outcome.
   Source guard: [Stripe configuration fields](https://docs.stripe.com/api/customer_portal/configurations/object)
   and [session configuration selection](https://docs.stripe.com/api/customer_portal/sessions/create).
 - Billing returns to Account and refetches status; neither a return URL nor a query
   parameter confirms cancellation. Browser cancellation/open failures are recoverable.
+- In a disposable database run the cancellation and permission tests, then the
+  [isolated HTTP checks](../security/data-api-permissions.md#repeat-the-isolated-http-checks).
+  Require the pending and failed intents for the selected occurrence, exclude
+  sent refunds and verify denial of full transaction reads.
 - Live member screens use Tandava branding, contain no fake notification badge and
   link to real discovery/schedule/account paths. Demo-only home, events, teachers,
   on-demand, community and preference pages redirect live users to discovery.

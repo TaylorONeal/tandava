@@ -218,7 +218,32 @@ Members can manage their billing via Stripe's hosted Customer Portal:
 - Cancel or change subscription
 - Download receipts
 
-The portal is opened via `openCustomerPortal(studioId)` in `src/lib/stripe.ts`.
+Call `openCustomerPortal(studioId, membershipId)` in `src/lib/stripe.ts` with the
+selected membership's `studio_id` and `entitlement_id` from `get_my_entitlements()`.
+Both portal endpoints require UUIDs and match the signed-in profile, studio and
+membership before resolving the Stripe customer through its subscription.
+Clients that omit either ID receive HTTP 400. Check deployed callers before rollout.
+
+Stripe portal sessions are customer-scoped. Both endpoints require an exact count
+of one local membership for the subscription and a complete Stripe subscription
+list for that customer containing only the selected subscription, including
+canceled history. This deliberately excludes shared customers even when both
+subscriptions belong to the same person.
+
+The subscription must identify a membership with matching profile, studio and
+membership type. Older web subscriptions can omit the app and purchase scope.
+An app label, if present, must be `tandava`. Checkout can leave the customer
+metadata empty. Any conflicting ownership fields block the session. Native
+requires `in_person` on both the membership and subscription plus the dedicated
+configuration with cancellation enabled and subscription updates disabled.
+
+An unverifiable mapping returns 409. A failed lookup or provider exception
+returns a generic 503. Logs identify the failed operation only. Account offers
+retry and studio help without displaying upstream error text. Before release,
+verify supported clients, provider read permissions, exact counts, latency,
+legacy coverage and a staffed alternative for cancellation. Verify separately
+that each customer has no unrelated invoices or payment methods. Never infer
+ownership from email or repair metadata based on a portal request.
 
 ## Going Live
 

@@ -81,10 +81,16 @@ export default function LiveAccount() {
   };
 
   const manageBilling = async (studioId: string, membershipId: string) => {
+    if (portalFor !== null) return;
     setPortalFor(membershipId);
-    const { error } = await openCustomerPortal(studioId, membershipId);
-    setPortalFor(null);
-    if (error) toast({ title: "Billing page unavailable", description: error, variant: "destructive" });
+    try {
+      const { error } = await openCustomerPortal(studioId, membershipId);
+      if (error) toast({ title: "Billing page unavailable", description: error, variant: "destructive" });
+    } catch {
+      toast({ title: "Billing page unavailable", description: "Please try again.", variant: "destructive" });
+    } finally {
+      setPortalFor(null);
+    }
   };
 
   return (
@@ -171,7 +177,7 @@ export default function LiveAccount() {
                     </p>
                   </div>
                   {v.canManageBilling && (
-                    <Button variant="outline" size="sm" onClick={() => manageBilling(v.studioId, v.id)} disabled={portalFor === v.id}>
+                    <Button variant="outline" size="sm" onClick={() => manageBilling(v.studioId, v.id)} disabled={portalFor !== null}>
                       {portalFor === v.id && <Loader2 className="h-4 w-4 me-2 animate-spin" />}
                       Manage billing
                     </Button>

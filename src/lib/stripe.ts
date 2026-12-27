@@ -145,17 +145,14 @@ export async function checkoutEvent(params: {
 }
 
 /** Open the Stripe Customer Portal for self-service billing management */
-export async function openCustomerPortal(studioId: string, membershipId?: string): Promise<{ error?: string }> {
-  const { data, error } = await api.invoke<{ url: string }>("stripe-portal", {
-    studioId,
-    ...(membershipId ? { membershipId } : {}),
-  });
-
-  if (error) return { error: error.message };
-
-  if (data?.url) {
-    return openBillingUrl(data.url);
+export async function openCustomerPortal(studioId: string, membershipId: string): Promise<{ error?: string }> {
+  const unavailable = { error: "Please try again. If you still need help managing billing, contact your studio." };
+  try {
+    const { data, error } = await api.invoke<{ url: string }>("stripe-portal", { studioId, membershipId });
+    // Older endpoints and gateways may include raw provider errors.
+    if (error || !data?.url) return unavailable;
+    return await openBillingUrl(data.url);
+  } catch {
+    return unavailable;
   }
-
-  return { error: "No portal URL returned" };
 }
