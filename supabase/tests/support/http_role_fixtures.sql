@@ -24,3 +24,20 @@ VALUES('aaaaaaaa-0000-0000-0000-000000000001','b0000000-0000-0000-0000-000000000
 INSERT INTO class_cancel_notices(studio_id,occurrence_id,person,email,message)
 VALUES('aaaaaaaa-0000-0000-0000-000000000001','aaaaaaaa-3000-0000-0000-000000000001',
 '{"first_name":"Synthetic HTTP attendee"}','synthetic-http@example.test','Synthetic HTTP message');
+
+-- Only the first two intents belong in this occurrence's outstanding queue.
+WITH cases(intent, state, occurrence) AS (VALUES
+ ('pi_http_pending','pending','aaaaaaaa-3000-0000-0000-000000000001'::uuid),
+ ('pi_http_failed', 'failed', 'aaaaaaaa-3000-0000-0000-000000000001'::uuid),
+ ('pi_http_sent',   'sent',   'aaaaaaaa-3000-0000-0000-000000000001'::uuid),
+ ('pi_http_other',  'pending','aaaaaaaa-3000-0000-0000-000000000002'::uuid)
+), payments AS (
+ INSERT INTO transactions(studio_id,profile_id,type,status,amount_cents,currency,stripe_payment_intent_id)
+ SELECT 'aaaaaaaa-0000-0000-0000-000000000001','a1000000-0000-0000-0000-0000000000a1',
+        'drop_in','completed',2400,'USD',intent
+ FROM cases
+ RETURNING id, studio_id, stripe_payment_intent_id
+)
+INSERT INTO refund_requests(studio_id,transaction_id,occurrence_id,amount_cents,reason,status)
+SELECT studio_id,id,occurrence,2400,'class_cancelled',state
+FROM payments JOIN cases ON intent = stripe_payment_intent_id;

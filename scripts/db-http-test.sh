@@ -1,5 +1,6 @@
 #!/bin/bash
 set -euo pipefail
+export LC_ALL=C
 # PostgreSQL initdb/pg_ctl/createdb/psql, Python3 and an official PostgREST
 # binary must already be available. This script never downloads or logs in.
 repo=$(cd "$(dirname "$0")/.." && pwd)
@@ -14,7 +15,9 @@ work=$(mktemp -d /tmp/tandava-http.XXXXXX)
 chmod 700 "$work"
 pids=()
 cleanup() {
- for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; done
+ if (( ${#pids[@]} )); then
+  for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; done
+ fi
  pg_ctl -D "$work/data" -m fast stop >> "$work/setup.log" 2>&1 || true
 }
 trap cleanup EXIT

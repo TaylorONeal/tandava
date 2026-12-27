@@ -657,3 +657,13 @@ Checked live on December 24 unless a line says otherwise.
   active admin staff today) and an owner settings save plus team change in the hosted app.
 - Residual: the RLS policy "Owners and admins can update studios" is unchanged, so the
   protection is ACL-only. An owner-only column guard trigger is the follow-up.
+
+## December 27 local release checks
+
+- Refund lookup on 941fec8 plus 00057. PostgreSQL 16 passed 31 groups.
+  PostgREST 16.5 passed 35 fixture checks including pending and failed
+  intent selection and denied wildcard access. Local deployment rehearsal
+  blocked partial grants, outstanding requests and repeat application.
+  Six verification checks passed and rollback restored the original grants.
+  See [rollout](../security/data-api-permissions.md#deploying-the-refund-lookup).
+  Production rollout and provider acceptance remain separate.

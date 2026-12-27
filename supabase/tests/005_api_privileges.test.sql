@@ -33,6 +33,8 @@ BEGIN
   PERFORM pg_temp.expect_denied('SELECT * FROM messages', 'ACL-03');
   PERFORM pg_temp.expect_denied('SELECT * FROM studios', 'ACL-03');
   PERFORM pg_temp.expect_denied('SELECT * FROM profiles', 'ACL-03');
+  PERFORM pg_temp.expect_denied('SELECT id FROM transactions', 'ACL-03-refund');
+  PERFORM pg_temp.expect_denied('SELECT stripe_payment_intent_id FROM transactions', 'ACL-03-refund');
   EXECUTE 'RESET ROLE';
 
   PERFORM pg_temp.as_user(pg_temp.id('student_a1'));
@@ -54,6 +56,8 @@ BEGIN
   PERFORM 1 FROM class_packs p JOIN class_pack_types t ON t.id = p.class_pack_type_id;
   PERFORM pg_temp.expect_denied('UPDATE bookings SET status = ''cancelled''', 'ACL-04');
   PERFORM pg_temp.expect_denied('SELECT * FROM transactions', 'ACL-04');
+  PERFORM pg_temp.expect_denied('SELECT id FROM transactions', 'ACL-04-refund');
+  PERFORM pg_temp.expect_denied('SELECT stripe_payment_intent_id FROM transactions', 'ACL-04-refund');
   EXECUTE 'RESET ROLE';
 
   PERFORM pg_temp.as_user(pg_temp.id('staff_a'));
@@ -114,6 +118,15 @@ BEGIN
   DELETE FROM push_subscriptions WHERE false;
   PERFORM pg_temp.ok(true, 'ACL-08', 'edge follow-up mutations have explicit table privileges');
   PERFORM pg_temp.expect_denied('SELECT * FROM transactions', 'ACL-09');
+  PERFORM pg_temp.ok((
+    SELECT array_agg(attname::text ORDER BY attname) = ARRAY['id', 'stripe_payment_intent_id']
+    FROM pg_attribute WHERE attrelid = 'public.transactions'::regclass AND attnum > 0 AND NOT attisdropped
+      AND has_column_privilege(current_user, attrelid, attnum, 'SELECT')
+  ), 'ACL-09-refund', 'only the transaction join key and intent are readable');
+  PERFORM pg_temp.expect_denied('SELECT amount_cents FROM transactions', 'ACL-09-refund');
+  PERFORM pg_temp.expect_denied('UPDATE transactions SET status = ''refunded'' WHERE false', 'ACL-09-refund');
+  PERFORM pg_temp.expect_denied('DELETE FROM transactions WHERE false', 'ACL-09-refund');
+  PERFORM pg_temp.expect_denied('INSERT INTO transactions DEFAULT VALUES', 'ACL-09-refund');
   PERFORM pg_temp.expect_denied('INSERT INTO bookings DEFAULT VALUES', 'ACL-09');
   PERFORM pg_temp.expect_denied('TRUNCATE profiles', 'ACL-09');
   EXECUTE 'RESET ROLE';
