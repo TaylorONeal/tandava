@@ -260,12 +260,7 @@ The configuration is ignored and contains no service credential. Typecheck,
 changed-file lint and ten focused native/auth-cache/telemetry tests passed.
 The native copy no longer tells installed app users that no app is needed.
 
-Owner access was restored and verified on October20: the operator account,
-Purafield Studio organization `<org-id>`, project `tandava-prod` /
-`<project-ref>`. The Auth Users page now loads. Use the canonical account
-and direct links in [Operator Setup](../OPERATOR_SETUP.md#existing-hosted-service-account-and-entry-points)
-before asking for another login. Reviewer identities and seed acceptance remain
-separate from dashboard access. No accounts or permissions were created.
+Dashboard access for the hosted service was restored and verified on October 20. The account details are kept privately by the maintainer. Reviewer identities and seed acceptance remain separate from dashboard access.
 
 Remaining acceptance: actual account-deletion fulfillment and approved hosted
 rollout; native CAPTCHA and reviewer sign-in; member booking/reopen and Studio
