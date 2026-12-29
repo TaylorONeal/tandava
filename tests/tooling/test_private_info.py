@@ -184,6 +184,42 @@ class PrivateInfoCheck(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("tasks/backlog.md: private working note file", r.stdout)
 
+    # Codex review on the Dec 29 rollout PRs.
+    def test_detail_added_then_removed_still_fails(self):
+        self.write("docs/guide.md", "Reach me at " + FAKE_EMAIL + "\n")
+        self.commit("docs: add")
+        self.write("docs/guide.md", "Reach me through the issue tracker.\n")
+        self.commit("docs: remove")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("email address", r.stdout)
+        self.assertNotIn("jane.doe", r.stdout)
+
+    def test_note_added_then_deleted_still_fails(self):
+        self.write("docs/plans/PROGRESS.md", "notes\n")
+        self.commit("add")
+        os.remove(os.path.join(self.dir, "docs/plans/PROGRESS.md"))
+        self.commit("remove")
+        r = self.run_check()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("docs/plans/PROGRESS.md: private working note file", r.stdout)
+
+    def test_private_term_in_file_name_fails_and_name_is_hidden(self):
+        self.write("docs/Zebracorn.md", "Ordinary public text.\n")
+        self.commit("docs: add")
+        r = self.run_check(env={"PRIVATE_TERMS": "zebracorn"})
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("file name: private term #1", r.stdout)
+        self.assertNotIn("ebracorn", r.stdout)
+
+    def test_hidden_name_in_content_finding(self):
+        self.write("zebracorn/PLAN.md", "Reach me at " + FAKE_EMAIL + "\n")
+        self.commit("add")
+        r = self.run_check(env={"PRIVATE_TERMS": "zebracorn"})
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("ebracorn", r.stdout)
+        self.assertIn("name hidden", r.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -125,8 +125,7 @@ def hits(text, terms):
     return found
 
 
-def added_lines(base, head):
-    diff = git("diff", "--unified=0", "--no-color", "--no-ext-diff", f"{base}...{head}")
+def parse_diff(diff):
     path, line, header = None, 0, False
     for raw in diff.splitlines():
         if raw.startswith("diff --git "):
@@ -141,6 +140,35 @@ def added_lines(base, head):
         elif not header and raw.startswith("+") and path is not None:
             yield path, line, raw[1:]
             line += 1
+
+
+def outgoing_commits(base, head):
+    return [c for c in git("rev-list", "--no-merges", f"{base}..{head}").split() if c]
+
+
+def added_lines(base, head):
+    """Lines added by each outgoing commit, so a detail added in one commit and
+    removed in a later one is still caught (both commits get published)."""
+    commits = outgoing_commits(base, head)
+    if not commits:
+        yield from ((p, n, t, None) for p, n, t in parse_diff(git("diff", "--unified=0", "--no-color", "--no-ext-diff", f"{base}...{head}")))
+        return
+    for c in commits:
+        diff = git("show", "--format=", "--unified=0", "--no-color", "--no-ext-diff", "--first-parent", c)
+        for p, n, t in parse_diff(diff):
+            yield p, n, t, c[:7]
+
+
+def added_paths(base, head):
+    paths = set()
+    commits = outgoing_commits(base, head) or [None]
+    for c in commits:
+        if c is None:
+            out = git("diff", "--name-only", "-z", "--diff-filter=ACMR", f"{base}...{head}")
+        else:
+            out = git("show", "--format=", "--name-only", "-z", "--diff-filter=ACMR", "--first-parent", c)
+        paths.update(p for p in out.split("\0") if p)
+    return sorted(paths)
 
 
 def tree_lines():
@@ -172,22 +200,32 @@ def main(argv=None):
         print("No private term list set; built-in rules only.")
 
     problems = []
-    if a.tree:
-        changed = git("ls-files", "-z").split("\0")
-    else:
-        changed = git("diff", "--name-only", "-z", "--diff-filter=ACMR", f"{a.base}...{a.head}").split("\0")
+    hidden = {}
+
+    def show(path):
+        # A path that itself holds a private detail is never printed.
+        if hits(path, terms):
+            hidden.setdefault(path, f"<file {len(hidden) + 1}, name hidden>")
+            return hidden[path]
+        return path
+
+    changed = [p for p in (git("ls-files", "-z").split("\0") if a.tree else added_paths(a.base, a.head)) if p and p not in SELF]
     for p in note_paths(changed):
-        problems.append(f"{p}: private working note file (move it to a private place, or list it in {ALLOW_FILE} if it is public on purpose)")
+        problems.append(f"{show(p)}: private working note file (move it to a private place, or list it in {ALLOW_FILE} if it is public on purpose)")
+    for p in changed:
+        for h in hits(p, terms):
+            problems.append(f"{show(p)}: file name: {h}")
     if a.tree:
         for path, n, text in tree_lines():
             for h in hits(text, terms):
-                problems.append(f"{path}:{n}: {h}")
+                problems.append(f"{show(path)}:{n}: {h}")
     else:
-        for path, n, text in added_lines(a.base, a.head):
+        for path, n, text, sha in added_lines(a.base, a.head):
             if path in SELF:
                 continue
             for h in hits(text, terms):
-                problems.append(f"{path}:{n}: {h}")
+                where = f" (commit {sha})" if sha else ""
+                problems.append(f"{show(path)}:{n}: {h}{where}")
         log = git("log", "--format=%h%x00%B%x01", f"{a.base}..{a.head}")
         for entry in log.split("\x01"):
             if "\x00" not in entry:
@@ -195,6 +233,7 @@ def main(argv=None):
             sha, body = entry.strip("\n").split("\x00", 1)
             for h in hits(body, terms):
                 problems.append(f"commit {sha} message: {h}")
+    problems = list(dict.fromkeys(problems))
 
     texts = [("PR title", os.environ.get("PR_TITLE", "")), ("PR body", os.environ.get("PR_BODY", ""))]
     for f in a.text_file:

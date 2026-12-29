@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test the checker
-        run: python3 -m unittest tests/tooling/test_private_info.py
+        run: python3 -m unittest discover -s tests/tooling -p 'test_private_info.py'
       - name: Check what this change adds
         env:
           PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
