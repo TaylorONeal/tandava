@@ -1,6 +1,6 @@
 # Launch v1 progress and continuation
 
-Latest state: [December 24](#2026-12-24-current-state). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
+Latest state: [December 24](#2026-12-24-current-state), then [December 29](#december-29-stripe-smoke). Work lands on `main` through PRs. The earlier integration on `codex/app-store-excellence` is covered in the [October 21 checkpoint](#2026-10-21-two-app-launch-integration-and-hardening-local). Earlier entries retain their original candidate and scope. Why: [PRD-launch-v1.md](PRD-launch-v1.md). Ordered tasks and IDs: [BACKLOG.md](BACKLOG.md). Diagrams: [07-launch-architecture](../developer/07-launch-architecture.md). Pick the first NEXT task whose Needs are DONE.
 
 Original launch branch: `codex/launch-v1` (merged). Plan docs (kept outside this repo):
 `docs/plans/2026-10-04-launch-v1.md`, `docs/plans/2026-10-04-test-plan.md`.
@@ -624,7 +624,7 @@ Checked live on December 24 unless a line says otherwise.
 - **Open PRs:** #162 (fake-fix comment guard; checks pass, waiting on a decision about
   inline comments from forks) and #150 (draft: Android upload to Play internal testing,
   needs the `google_play` variable group in Codemagic).
-- **Stripe smoke is not evidence yet.** The daily job has failed since November 8. It stops
+- **Stripe smoke was not evidence yet** (passing since [December 27](#december-29-stripe-smoke)). The daily job has failed since November 8. It stops
   before checkout because `SMOKE_SUPABASE_URL` and `SMOKE_DATABASE_URL` are unset, by
   design, until a disposable local Supabase fixture exists. LP-1 and LP-1a stay open.
 - **Directory:** the December 4 refresh pushed its branch but could not open a PR. The
@@ -666,4 +666,26 @@ Checked live on December 24 unless a line says otherwise.
   blocked partial grants, outstanding requests and repeat application.
   Six verification checks passed and rollback restored the original grants.
   See [rollout](../security/data-api-permissions.md#deploying-the-refund-lookup).
-  Production rollout and provider acceptance remain separate.
+  PR 174 merged and 00057 was applied to production the same day. A read-only
+  check on December 29 found both columns readable by `service_role`, the table
+  otherwise closed, and no queued refund requests. Provider acceptance (a real
+  test-mode refund) is still open.
+
+## December 29 Stripe smoke
+
+- The daily test-mode run has passed on main since December 27 (latest:
+  52490526698): a real Stripe test checkout, then signed paid, redelivery and
+  refund events against the disposable local stack. It never types a card, so
+  one 4242 purchase and a provider refund (LP-1) are still open.
+- Read-only production check: 4 transactions, none tied to a class booking, no
+  cancelled classes. No refund was missed while the lookup was broken.
+
+## December 29 directory refresh fixes
+
+- Every refresh reset `first_seen_at` and dropped software history on the 35
+  hand-seeded studios, because history was carried only for map records. It is
+  now carried for every record.
+- A US or Canadian phone with the wrong digit count is left out, not published.
+- Pilates Addiction (San Francisco) is held as a draft in `overrides.json`: the
+  map marks it open, the only dated source says it was still preparing to open.
+- PR 167 predates these fixes. The next refresh replaces it.

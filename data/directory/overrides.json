@@ -1226,6 +1226,16 @@
         "fetched_at": "2026-11-11T06:00:00Z"
       },
       "internal_notes": "2026-11-11: Bucktown space listed for rent on a venue site; check whether this location still runs."
+    },
+    "osm-node-14381951805": {
+      "review_state": "draft",
+      "source": {
+        "type": "website",
+        "ref": "https://whatnow.com/san-francisco/retail/pilates-addiction-preparing-to-open-in-san-francisco/",
+        "license": null,
+        "fetched_at": "2026-12-29T13:10:00Z"
+      },
+      "internal_notes": "2026-12-29: Mapped as open, but the only dated source (2026-10-02) says it is preparing to open. Held until classes are confirmed; then remove this entry."
     }
   }
 }
