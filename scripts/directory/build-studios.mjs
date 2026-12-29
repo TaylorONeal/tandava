@@ -258,6 +258,12 @@ export function carryHistory(rec, prev, today) {
   return rec;
 }
 
+/** Carry history for every record we had before, map elements and hand-seeded studios alike. */
+export function carryAll(records, prevById, today) {
+  for (const r of records) carryHistory(r, prevById.get(r.id), today);
+  return records;
+}
+
 /** Hand corrections win over map data. Keys are record id or slug. */
 export function applyOverride(rec, o) {
   if (!o) return rec;
@@ -428,8 +434,8 @@ async function main() {
   for (const r of records) if (r.links.website_domain) applySiteCheck(r, siteChecks.sites[r.links.website_domain]);
 
   const suppressed = new Set(suppressions.entries.flatMap((e) => [e.id, e.slug, e.website_domain].filter(Boolean)));
+  carryAll(records, prevById, today);
   for (const r of records) {
-    if (prevById.has(r.id) && r.sources[0]?.type === "openstreetmap") carryHistory(r, prevById.get(r.id), today);
     applyOverride(r, overrides.studios[r.id] ?? overrides.studios[r.slug]);
     if (prevById.get(r.id)?.slug && prevById.get(r.id).review_state === "published") r.slug = prevById.get(r.id).slug;
     if (suppressed.has(r.id) || suppressed.has(r.slug) || (r.links.website_domain && suppressed.has(r.links.website_domain))) {

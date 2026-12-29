@@ -110,15 +110,18 @@ export function instagramHandle(raw) {
   return h.toLowerCase();
 }
 
-/** E.164 for North American numbers; otherwise the trimmed original. */
+/** E.164 for North American numbers, null when one has the wrong digit count; elsewhere the trimmed original. */
 export function normalizePhone(raw, countryCode) {
   if (!raw) return null;
   const first = String(raw).split(";")[0].trim();
   const digits = first.replace(/[^\d+]/g, "");
-  if (countryCode === "US" || countryCode === "CA") {
-    const d = digits.replace(/^\+/, "");
-    if (d.length === 10) return `+1${d}`;
+  const foreign = digits.startsWith("+") && !digits.startsWith("+1");
+  if ((countryCode === "US" || countryCode === "CA") && !foreign) {
+    const d = first.replace(/\s*(?:ext\.?|x)\s*\d+$/i, "").replace(/\D/g, "");
+    if (d.length === 10 && !digits.startsWith("+")) return `+1${d}`;
     if (d.length === 11 && d.startsWith("1")) return `+${d}`;
+    // A typo in the map data would publish a number nobody can call.
+    return null;
   }
   return digits.startsWith("+") ? digits : first;
 }

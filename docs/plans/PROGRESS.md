@@ -666,4 +666,17 @@ Checked live on December 24 unless a line says otherwise.
   blocked partial grants, outstanding requests and repeat application.
   Six verification checks passed and rollback restored the original grants.
   See [rollout](../security/data-api-permissions.md#deploying-the-refund-lookup).
-  Production rollout and provider acceptance remain separate.
+  PR 174 merged and 00057 was applied to production the same day. A read-only
+  check on December 29 found both columns readable by `service_role`, the table
+  otherwise closed, and no queued refund requests. Provider acceptance (a real
+  test-mode refund) is still open.
+
+## December 29 directory refresh fixes
+
+- Every refresh reset `first_seen_at` and dropped software history on the 35
+  hand-seeded studios, because history was carried only for map records. It is
+  now carried for every record.
+- A US or Canadian phone with the wrong digit count is left out, not published.
+- Pilates Addiction (San Francisco) is held as a draft in `overrides.json`: the
+  map marks it open, the only dated source says it was still preparing to open.
+- PR 167 predates these fixes. The next refresh replaces it.
