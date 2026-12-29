@@ -240,4 +240,3 @@ ls -la src/hooks/
 | `src/lib/authReturn.ts` | Return-to-intent after auth |
 | `src/components/booking/` | BookClassButton, PurchaseButton |
 | `.github/workflows/ci.yml` | Web and database CI |
-| `docs/plans/` | PRD, BACKLOG, PROGRESS |

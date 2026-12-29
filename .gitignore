@@ -46,3 +46,6 @@ native/**/xcuserdata/
 # Python bytecode
 __pycache__/
 *.pyc
+
+# Local Stripe smoke stack (scripts/smoke/local-stack.sh)
+.smoke/

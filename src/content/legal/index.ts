@@ -9,7 +9,7 @@
  * the PR. Material changes to Terms or Privacy are emailed to account holders.
  */
 
-export const LEGAL_UPDATED = "November 6, 2026";
+export const LEGAL_UPDATED = "December 29, 2026";
 
 /**
  * These policies are the hosted service's: Purafield Studio runs

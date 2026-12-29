@@ -1,6 +1,6 @@
 # Tandava Studio and Member release acceptance
 
-Updated October 21, 2026. Local integration branch `codex/app-store-excellence` combines main with draft PR #102 and held draft PR #106. Current execution receipts are in [PROGRESS](../plans/PROGRESS.md). Historical candidate evidence below keeps its original source/build.
+Updated October 21, 2026. Local integration branch `codex/app-store-excellence` combines main with draft PR #102 and held draft PR #106. Current execution receipts are kept privately by the maintainer. Historical candidate evidence below keeps its original source/build.
 This is an acceptance plan and evidence ledger, not a claim of release readiness.
 Every pass names its layer. Local mocks and synthetic database fixtures do not
 establish hosted configuration, payment delivery or native reviewer acceptance.
@@ -54,8 +54,8 @@ result and evidence path. Any test retry records its first failure too.
    validation FAILED because its App Store app record is missing. Studio validation
    NOT RUN: conditional payload approval has since been received, but its app record
    is still absent.
-4. Verify physical iPhone identities and preserve installed data. TestFlight109
-   belongs to TeacherTree; Tandava build2 has not been uploaded. No generic
+4. Verify physical iPhone identities and preserve installed data. Tandava
+   build 2 has not been uploaded. No generic
    reinstall/reset instruction is an acceptable substitute for diagnosis.
 5. With existing review accounts and sandbox configuration verified, execute P0
    role journeys and payment/notification cases, then accessibility and interruption

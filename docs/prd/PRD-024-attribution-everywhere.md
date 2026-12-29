@@ -166,8 +166,5 @@ Steps 1 to 3 are a pilot gate. A studio on Tandava for a month with no attributi
 - Cross-device identity matching without sign-in. A phone and a laptop are two visitors until the person signs in on both; then both are linked to the profile (one-to-many), and nothing is guessed before that.
 - Fingerprinting of any kind.
 
-## Beyond Tandava (for the playbook)
-The same first-party pattern and the same UTM vocabulary should apply across Purafield's other surfaces (purafieldstudio.com, cuecraftyoga.com, rationalyoga.com, the CueCraft and WakeState store listings), so one campaign can be read end to end: the shared UTM conventions holds the shared naming and the store-link rules (Android referrer, Apple campaign links).
-
 ## Related
 `ATTRIBUTION_TRACKING.md` (technical design; to be reconciled to this), PRD-011 Campaign hub and UTM builder, PRD-007 lifecycle automation, PRD-020 Express Booking, PRD-021 privates, PRD-022 home studio and Explore, PRD-023 Studio Network, `docs/app-store/STORE-APPS.md` (deep links and install attribution).

@@ -5,7 +5,7 @@
  *   - the static HTML that scripts/prerender-pages.ts writes for crawlers
  *   - llms.txt, written by the same script
  *
- * Rules (docs/plans/AUDIENCES_AND_COPY.md):
+ * Rules:
  *   - Every claim is true of the hosted product today. The app is "coming
  *     soon" until STUDIO_APP_LIVE flips, and the copy reads that flag.
  *   - Price: BETA_PRICE below (decision D1, Nov 27, 2026). Always say it is
@@ -18,10 +18,10 @@ import { SUPPORT_EMAIL } from "./schema";
 
 /**
  * Hosted beta price (decision D1, Nov 27, 2026): about half the average entry
- * price of Mindbody, Arketa and Momence. Sources and math:
- * docs/plans/PRICING-BETA.md. Change the number there and here together.
+ * price of Mindbody, Arketa and Momence. The same price is stated in
+ * docs/HOSTED_AND_OPEN_SOURCE.md. Change the number there and here together.
  * Terms: month to month, no fee to leave, no fixed price hold (maintainer's
- * pick, Dec 24, 2026); see PRICING-BETA.md "Beta terms".
+ * pick, Dec 24, 2026).
  */
 export const BETA_PRICE = {
   monthlyUsd: 29,

@@ -22,6 +22,7 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 - [Release acceptance](testing/RELEASE-RISK-PLAN.md) — Candidate-specific checks for Member and Studio, including physical purchases, native returns and live Studio/import recovery
 - [Reviewer walkthrough](app-store/REVIEWER-WALKTHROUGH.md) — Real-account journeys and review setup
 - [Data API permissions](security/data-api-permissions.md) — Restricted access rollout, staff email boundaries and verification
+- [Cancellation refund access](security/data-api-permissions.md#cancellation-refund-access)
 - [Account deletion](operations/ACCOUNT-DELETION.md) — Approved 30-day direction, fulfillment procedure and remaining retention/processor gates
 
 - **Growth specs (Oct 2026):** [PRD-020 Express Booking](prd/PRD-020-express-booking.md) · [PRD-021 Privates](prd/PRD-021-privates-and-appointments.md) · [PRD-022 Home studio, time zones, calendar](prd/PRD-022-home-studio-time-zones-calendar.md) · [PRD-023 Studio Network](prd/PRD-023-studio-network.md) · [PRD-024 Attribution everywhere](prd/PRD-024-attribution-everywhere.md) · [PRD-025 Off-site privates and private events](prd/PRD-025-offsite-privates-and-private-events.md) · [PRD-026 Booking links and widget install](prd/PRD-026-booking-links-and-widget-install.md) · [PRD-027 CRM marketing, measured ads, switching](prd/PRD-027-crm-marketing-ads-and-migration.md) · [PRD-028 Studio Directory](prd/PRD-028-studio-directory.md) · [Store apps](app-store/STORE-APPS.md) · [Help and FAQ rule](HELP-AND-FAQ.md)
@@ -37,7 +38,6 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 - [README](../README.md) — Project overview, architecture, and getting started
 - [STATUS](STATUS.md) — Where to find current project status
 - [ROADMAP](ROADMAP.md) — Development phases and feature status
-- [Launch PRD](plans/PRD-launch-v1.md), [Backlog](plans/BACKLOG.md), [Progress](plans/PROGRESS.md) — Launch v1 plan, ordered tasks, state
 - [Launch architecture diagrams](developer/07-launch-architecture.md) — Booking, payments, RLS model
 - [FEATURE_INDEX](FEATURE_INDEX.md) — Complete feature status reference
 - [DEMO_MODE](DEMO_MODE.md) — Demo mode setup and customization

@@ -11,7 +11,7 @@ universal links or Auth handoff. Native billing requires an explicit safe Stripe
 configuration, selected owned physical membership and verified provider operation. The default
 native purchase switch remains off pending hosted and actual iPhone acceptance.
 The existing signed 1.0(3) artifacts do not contain these changes. No app was uploaded
-or submitted in this source pass. See [current results](../plans/PROGRESS.md).
+or submitted in this source pass. Current results are in the maintainer's private notes.
 
 Live Studio source now excludes sample-only CRM, financial reports, events,
 inventory, campaigns and other unsupported tools, including direct links. The
@@ -52,8 +52,7 @@ explains browser completion followed by returning to the app. Universal links ar
 still unconfigured: no AASA/associated-domain entitlement or custom URL scheme was
 found. Source lifecycle tests do not prove delivery from Mail/Safari into iOS.
 Account deletion, reviewed purchase scope, real reviewer identities/page, final
-assets and actual device/provider acceptance remain open. See the current
-[backlog](../plans/BACKLOG.md), [results](../plans/PROGRESS.md) and the draft
+assets and actual device/provider acceptance remain open. See the maintainer's private backlog and the draft
 [deletion policy and workflow](../operations/ACCOUNT-DELETION.md#hosted-deletion-policy-and-workflow--direction-approved-november-5-2026).
 
 Prepared App Store record fields for the existing team: iOS; English (US); names
@@ -79,7 +78,7 @@ Private receipt: `evidence/tandava/native/appstore-export-build3-20261020.json` 
 
 Historical planning baseline (October 8): bundle IDs were registered, before the native projects were implemented. Cross-app launch tracking lives outside this repo; release acceptance uses its final launch checklist.
 
-**2026-10-19 checkpoint:** Hosted cancellation and assigned-teacher controls are released (PR100; see [progress](../plans/PROGRESS.md)). Sandbox payment acceptance and signed-in role walkthroughs remain open. No native project, device-tested release, store-ready screenshot set or store submission was verified. Keep member and Studio screenshot/walkthrough packets separate; use [the existing screenshot brief](screenshots/README.md), checking current platform requirements when producing assets.
+**2026-10-19 checkpoint:** Hosted cancellation and assigned-teacher controls are released (PR100). Sandbox payment acceptance and signed-in role walkthroughs remain open. No native project, device-tested release, store-ready screenshot set or store submission was verified. Keep member and Studio screenshot/walkthrough packets separate; use [the existing screenshot brief](screenshots/README.md), checking current platform requirements when producing assets.
 
 This file replaces the per-studio white-label guide (archived as `ARCHIVED-white-label-guide.md`).
 
@@ -153,7 +152,7 @@ In the member app the same flow applies: guest booking for a first class, then t
 ## Gates before store work starts
 
 1. Pilot studio live on the web (hosted product review gates: migrations verified, tenancy test, webhook idempotency, Express Booking launch gates in PRD-020).
-2. Native shell choice. Recommendation: Capacitor, same as Purafield's shipped apps, with native schedule, booking, push, offline cache and check-in QR so the member app clears 4.2 (minimum functionality). `docs/architecture/APP_STORE_COMPLIANCE.md` has the checklist.
+2. Native shell choice. Recommendation: Capacitor, with native schedule, booking, push, offline cache and check-in QR so the member app clears 4.2 (minimum functionality). `docs/architecture/APP_STORE_COMPLIANCE.md` has the checklist.
 3. Seeded review studio in a real database plus two review accounts (member, owner). Demo mode personas cannot sign in, so they don't count.
 4. Sign in with Apple wired (buttons exist, disabled).
 5. AASA and assetlinks files, Associated Domains, Android intent filters.
@@ -295,8 +294,7 @@ put reviewer passwords in source.
 Both Member and Studio 1.0 (2) now build for `iphoneos` with valid development
 signatures using the **existing** wildcard development profile and existing team.
 No provisioning update or new credential was used. The existing profile includes
-the connected iPhone12mini. These candidates have not been installed on that phone;
-it remains reserved for the TeacherTree TestFlight diagnosis.
+the connected iPhone12mini. These candidates have not been installed on that phone.
 
 Nine existing synthetic browser journeys passed for member cancellation, teacher
 attendance/recovery/authorization and owner catalog/schedule edits. Two additional

@@ -29,6 +29,14 @@
  *   STRIPE_WEBHOOK_SECRET                      whsec_ of the TEST webhook endpoint
  *   SMOKE_CLASS_PACK_TYPE_ID                   pack to buy at the test studio
  *   SMOKE_EMAIL (optional)                     smoke member, default below
+ *   SMOKE_OFFLINE=1 (optional)                 no Stripe at all: see offlineSession
+ *
+ * Offline mode (SMOKE_OFFLINE=1) proves everything that needs no Stripe key:
+ * sign-in, the catalog read, signed webhook delivery, fulfilment and idempotent
+ * redelivery against the real local functions and migrations. It skips steps
+ * that call Stripe (creating the Checkout session, the refund webhook, which
+ * looks the charge up) and voids its purchase directly in the database instead.
+ * scripts/smoke/local-stack.sh starts a stack both modes can run against.
  */
 import { createHmac, randomUUID } from "node:crypto";
 import { pathToFileURL } from "node:url";
@@ -68,6 +76,37 @@ export function stripeEvent(type, object, id = `evt_smoke_${randomUUID().replace
   };
 }
 
+/**
+ * The session stripe-checkout would create for this pack (same metadata keys and
+ * values as its class_pack branch), built locally for offline mode. Never sent to
+ * Stripe: it only feeds the signed checkout.session.completed event.
+ */
+export function offlineSession({ catalog, packTypeId, profileId, currency }) {
+  return {
+    id: `cs_test_offline${randomUUID().replace(/-/g, "")}`,
+    object: "checkout.session",
+    livemode: false,
+    mode: "payment",
+    status: "open",
+    payment_status: "unpaid",
+    amount_total: catalog.price_cents,
+    currency: String(currency ?? "usd").toLowerCase(),
+    client_reference_id: profileId,
+    customer: null,
+    metadata: {
+      type: "class_pack",
+      purchase_scope: catalog.purchase_scope ?? "unknown",
+      purchase_channel: "web",
+      class_pack_type_id: packTypeId,
+      class_count: String(catalog.class_count),
+      validity_days: String(catalog.validity_days ?? 90),
+      profile_id: profileId,
+      studio_id: catalog.studio_id,
+      platform_fee_cents: "0",
+    },
+  };
+}
+
 export function sessionIdFromUrl(url) {
   const m = /\/(cs_test_[A-Za-z0-9]+)/.exec(url ?? "");
   if (!m) throw new Error(`Checkout did not return a Stripe test session URL: ${url}`);
@@ -102,11 +141,12 @@ export async function run(env = process.env, {
   const supabaseUrl = need(env, "SUPABASE_URL").replace(/\/$/, "");
   const anonKey = need(env, "SUPABASE_ANON_KEY");
   const serviceKey = need(env, "SUPABASE_SERVICE_ROLE_KEY");
-  const stripeKey = need(env, "STRIPE_TEST_KEY");
+  const offline = env.SMOKE_OFFLINE === "1";
+  const stripeKey = offline ? null : need(env, "STRIPE_TEST_KEY");
   const webhookSecret = need(env, "STRIPE_WEBHOOK_SECRET");
   const packTypeId = need(env, "SMOKE_CLASS_PACK_TYPE_ID");
   const email = env.SMOKE_EMAIL || DEFAULT_EMAIL;
-  assertTestKey(stripeKey);
+  if (!offline) assertTestKey(stripeKey);
   store ??= createLocalStore(env);
   await store.preflight();
 
@@ -146,36 +186,47 @@ export async function run(env = process.env, {
   };
   await sweep("start");
 
-  // 2. Start Checkout exactly as the storefront does. stripe-checkout reuses a
-  // session for the same buyer and item within a minute, so if this one was
-  // already fulfilled by an earlier run, wait for the next minute and ask again.
-  const startCheckout = async () => {
-    const res = await call(fetchImpl, `${supabaseUrl}/functions/v1/stripe-checkout`, {
-      method: "POST",
-      headers: { apikey: anonKey, Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ type: "class_pack", classPackTypeId: packTypeId }),
-    }, "checkout");
-    expect(res.status === 200, `stripe-checkout: ${res.status} ${JSON.stringify(res.body)}`);
-    return sessionIdFromUrl(res.body?.url);
-  };
-  const alreadyUsed = async (id) =>
-    (await store.transactions({ sessionId: id })).length > 0;
-  let sessionId = await startCheckout();
-  if (await alreadyUsed(sessionId)) {
-    await sleep(60_000 - (now() % 60_000) + 2_000);
+  // 2. The Checkout session for one pack. Online: started exactly as the storefront
+  // does, then read back from Stripe. Offline: built locally from the catalog.
+  // Either way its terms must be the catalog's, not just self-consistent.
+  const catalog = (await rest(`class_pack_types?id=eq.${packTypeId}&select=price_cents,class_count,validity_days,studio_id,purchase_scope`)).body?.[0];
+  expect(catalog, `Pack type ${packTypeId} not found`);
+  let sessionId;
+  let session;
+  if (offline) {
+    const studio = (await rest(`studios?id=eq.${catalog.studio_id}&select=currency`)).body?.[0];
+    expect(studio, `Studio ${catalog.studio_id} not found`);
+    session = offlineSession({ catalog, packTypeId, profileId: userId, currency: studio.currency });
+    sessionId = session.id;
+  } else {
+    // stripe-checkout reuses a
+    // session for the same buyer and item within a minute, so if this one was
+    // already fulfilled by an earlier run, wait for the next minute and ask again.
+    const startCheckout = async () => {
+      const res = await call(fetchImpl, `${supabaseUrl}/functions/v1/stripe-checkout`, {
+        method: "POST",
+        headers: { apikey: anonKey, Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "class_pack", classPackTypeId: packTypeId }),
+      }, "checkout");
+      expect(res.status === 200, `stripe-checkout: ${res.status} ${JSON.stringify(res.body)}`);
+      return sessionIdFromUrl(res.body?.url);
+    };
+    const alreadyUsed = async (id) =>
+      (await store.transactions({ sessionId: id })).length > 0;
     sessionId = await startCheckout();
-    expect(!(await alreadyUsed(sessionId)), `Checkout keeps returning used session ${sessionId}`);
+    if (await alreadyUsed(sessionId)) {
+      await sleep(60_000 - (now() % 60_000) + 2_000);
+      sessionId = await startCheckout();
+      expect(!(await alreadyUsed(sessionId)), `Checkout keeps returning used session ${sessionId}`);
+    }
+    const stripeRes = await call(fetchImpl, `https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
+      headers: { Authorization: `Bearer ${stripeKey}` },
+    }, "retrieve session");
+    expect(stripeRes.status === 200, `Retrieve ${sessionId}: ${stripeRes.status} ${JSON.stringify(stripeRes.body)}`);
+    session = stripeRes.body;
   }
-  const stripeRes = await call(fetchImpl, `https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
-    headers: { Authorization: `Bearer ${stripeKey}` },
-  }, "retrieve session");
-  expect(stripeRes.status === 200, `Retrieve ${sessionId}: ${stripeRes.status} ${JSON.stringify(stripeRes.body)}`);
-  const session = stripeRes.body;
   expect(session.metadata?.type === "class_pack" && session.metadata?.class_pack_type_id === packTypeId,
     `Session metadata is not this pack: ${JSON.stringify(session.metadata)}`);
-  // The terms Checkout sold must be the catalog's, not just self-consistent.
-  const catalog = (await rest(`class_pack_types?id=eq.${packTypeId}&select=price_cents,class_count,validity_days,studio_id`)).body?.[0];
-  expect(catalog, `Pack type ${packTypeId} not found`);
   expect(session.amount_total === catalog.price_cents
       && Number(session.metadata?.class_count) === catalog.class_count
       && Number(session.metadata?.validity_days) === (catalog.validity_days ?? 90),
@@ -184,7 +235,9 @@ export async function run(env = process.env, {
     `Session is for studio ${session.metadata?.studio_id}, pack belongs to ${catalog.studio_id}`);
   expect(session.metadata?.profile_id === userId,
     `Session is for ${session.metadata?.profile_id}, not the signed-in member ${userId}`);
-  log(`2/4 checkout created ${sessionId} (${session.amount_total} ${session.currency})`);
+  log(offline
+    ? `2/4 offline: built test session ${sessionId} from the catalog (${session.amount_total} ${session.currency}); Checkout not called`
+    : `2/4 checkout created ${sessionId} (${session.amount_total} ${session.currency})`);
 
   // 3. Deliver the signed completion, twice.
   const pi = `pi_smoke_${randomUUID().replace(/-/g, "")}`;
@@ -241,6 +294,20 @@ export async function run(env = process.env, {
       `Redelivery changed existing rows: ${JSON.stringify({ before, after })}`);
     log(`3/4 webhook credited ${pack[0].classes_remaining} classes once (redelivery ignored)`);
 
+    if (offline) {
+      // The refund webhook looks the charge up at Stripe, so offline voids the purchase directly.
+      await store.exhaustPacks([txn.class_pack_id]);
+      await store.refundTransactions(sessionId, session.amount_total);
+      refundSent = true;
+      const refunded = await store.transactions({ id: txn.id });
+      const voided = await store.packs({ id: txn.class_pack_id });
+      expect(refunded[0]?.status === "refunded" && voided[0]?.status === "exhausted" && voided[0].classes_remaining === 0,
+        `Offline cleanup did not void the purchase: ${JSON.stringify({ refunded, voided })}`);
+      voidedVerified = true;
+      log("4/4 offline: refund webhook needs Stripe, skipped; purchase voided in the database");
+      return { sessionId, transactionId: txn.id, offline: true };
+    }
+
     // 4. Full refund voids the pack (and cleans up this run).
     await deliver(refundEvent());
     refundSent = true; // only once delivered; otherwise the finally block retries
@@ -254,7 +321,7 @@ export async function run(env = process.env, {
     return { sessionId, transactionId: txn.id };
   } finally {
     if (!voidedVerified) {
-      if (!refundSent) {
+      if (!refundSent && !offline) {
         try { await deliver(refundEvent()); log("cleanup: refunded the smoke purchase after a failure"); }
         catch (err) { log(`cleanup refund failed: ${err.message}`); }
       }
@@ -289,7 +356,7 @@ export async function run(env = process.env, {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   run().then(
-    (r) => console.log(`PASS stripe smoke ${r.sessionId}`),
+    (r) => console.log(`PASS stripe smoke${r.offline ? " (offline: no Stripe calls)" : ""} ${r.sessionId}`),
     (err) => { console.error(`FAIL stripe smoke: ${err.message}`); process.exit(1); },
   );
 }

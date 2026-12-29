@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compileSignatures, detectSoftware, matchUrl } from "./detect.mjs";
 import { inferStyles, isStudioCandidate, statusOf, normalizePhone, instagramHandle, describe, businessType } from "./normalize.mjs";
-import { recordFromElement, dedupe, carryHistory, toPublic, applySiteCheck, sameStudio } from "./build-studios.mjs";
+import { recordFromElement, dedupe, carryAll, carryHistory, recordFromSeed, toPublic, applySiteCheck, sameStudio } from "./build-studios.mjs";
 import { robotsAllows, vendorCandidates, checkSite } from "./site-check.mjs";
 import { freshEnough } from "./osm-pull.mjs";
+import { linkMap, prune } from "./where-yoga-links.mjs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const software = read("../../src/data/taxonomy/studio-software.json");
@@ -58,6 +59,11 @@ test("candidates, closures and contact normalization", () => {
   assert.equal(statusOf({ "disused:sport": "yoga", "was:name": "Old Yoga" }), "permanently_closed");
   assert.equal(statusOf({ sport: "yoga" }), "open");
   assert.equal(normalizePhone("(512) 555-0100", "US"), "+15125550100");
+  assert.equal(normalizePhone("+1 512-555-0100 ext. 12", "US"), "+15125550100");
+  assert.equal(normalizePhone("25125550100", "US"), null);
+  assert.equal(normalizePhone("+1 512-555-010", "US"), null);
+  assert.equal(normalizePhone("+44 20 7946 0100", "US"), "+442079460100");
+  assert.equal(normalizePhone("093 696 8467", "TH"), "093 696 8467");
   assert.equal(instagramHandle("https://instagram.com/sunyoga_atx/"), "sunyoga_atx");
   assert.match(describe({ name: "Sun Yoga", business_type: "yoga_studio", address: { area: "Zilker", locality: "Austin", region_code: "TX", country_code: "US" } }), /Sun Yoga is a yoga studio in Zilker, Austin, TX\./);
 });
@@ -98,6 +104,19 @@ test("a switch moves the old platform to previous with an end date", () => {
   assert.equal(now.software.previous[0].observed_to, "2026-11-10");
 });
 
+test("a hand-seeded studio keeps its first-seen date and software history across refreshes", () => {
+  const seed = { name: "Sun Yoga", website: "https://sunyoga.com", source: "https://example.com/list" };
+  const prev = recordFromSeed(seed, ctx);
+  prev.software.previous = [{ platform_id: "mindbody", observed_to: "2026-10-01" }];
+  const now = recordFromSeed(seed, { ...ctx, fetchedAt: "2026-12-04T00:00:00Z" });
+  const added = recordFromSeed({ ...seed, name: "New Yoga" }, { ...ctx, fetchedAt: "2026-12-04T00:00:00Z" });
+  carryAll([now, added], new Map([[prev.id, prev]]), "2026-12-04");
+  assert.equal(now.first_seen_at, "2026-11-10T09:00:00Z");
+  assert.equal(now.last_refreshed_at, "2026-12-04T00:00:00Z");
+  assert.equal(now.software.previous[0].platform_id, "mindbody");
+  assert.equal(added.first_seen_at, "2026-12-04T00:00:00Z");
+});
+
 test("public record hides internal fields and closed studios show history only", () => {
   const display = { show_phone: false, show_street_address: false };
   const open = toPublic(recordFromElement(el(1, { name: "Sun Yoga", phone: "512-555-0100", email: "x@sunyoga.com", "addr:street": "Main St", "reservation:website": "https://app.arketa.co/s" }), ctx), display);
@@ -113,8 +132,7 @@ test("public record hides internal fields and closed studios show history only",
   assert.equal(toPublic(recordFromElement(el(3, { name: "A", phone: "512-555-0100" }), ctx), { show_phone: true }).phone, "+15125550100");
 });
 
-test("Ubud seeds build, and map data merges into them", async () => {
-  const { recordFromSeed } = await import("./build-studios.mjs");
+test("Ubud seeds build, and map data merges into them", () => {
   const ubud = markets.find((m) => m.id === "ubud");
   const seeds = read("../../data/directory/seeds.json").studios;
   const uctx = { ...ctx, market: ubud };
@@ -216,4 +234,23 @@ test("a lagging map mirror is not used", () => {
   assert.equal(freshEnough("2026-06-01T08:52:28Z", { now }), false);
   assert.equal(freshEnough("2026-11-05T00:00:00Z", { now, previousBase: "2026-11-10T19:57:39Z" }), false);
   assert.equal(freshEnough(null, { now }), false);
+});
+
+test("whereyoga.com links: only studios we show, only listing paths, never an empty file", () => {
+  const studios = [{ id: "a", slug: "a-austin" }, { id: "b", slug: "b-austin" }, { id: "c", slug: "c-austin" }];
+  const shown = new Set(["a-austin", "c-austin"]);
+  const links = [{ id: "a", path: "/listing/a/" }, { id: "b", path: "/listing/b/" }, { id: "c", path: "https://evil.example/" }, { id: "gone", path: "/listing/x/" }];
+  assert.deepEqual(linkMap({ to: "tandava-studios", links }, studios, shown), { "a-austin": "/listing/a/" });
+  assert.throws(() => linkMap({ to: "tandava-studios", links: [] }, studios, shown));
+  assert.throws(() => linkMap({ error: "not found" }, studios, shown));
+  assert.deepEqual(prune({ "a-austin": "/listing/a/", "old-austin": "/listing/old/" }, shown), { "a-austin": "/listing/a/" });
+});
+
+test("whereyoga.com links in the repo point at studios we show", () => {
+  const map = read("../../src/data/directory/where-yoga.json");
+  const slugs = new Set(read("../../src/data/directory/studios.public.json").map((s) => s.slug));
+  for (const [slug, path] of Object.entries(map)) {
+    assert.ok(slugs.has(slug), slug);
+    assert.match(path, /^\/listing\/[a-z0-9-]+\/$/);
+  }
 });

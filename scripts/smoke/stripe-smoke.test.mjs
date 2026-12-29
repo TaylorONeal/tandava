@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
-import { assertTestKey, paidSession, run, sessionIdFromUrl, stripeSignature } from "./stripe-smoke.mjs";
+import { assertTestKey, offlineSession, paidSession, run, sessionIdFromUrl, stripeSignature } from "./stripe-smoke.mjs";
 
 const ENV = {
   SUPABASE_URL: "http://127.0.0.1:54321",
@@ -73,6 +73,7 @@ function fakeBackend({ dedupe = true, voidOnRefund = true, livemode = false, rea
       return json(200, { received: true });
     }
     if (p === "/rest/v1/class_pack_types") return json(200, [{ price_cents: catalogPrice, class_count: 5, validity_days: 90, studio_id: "s1" }]);
+    if (p === "/rest/v1/studios") return json(200, [{ currency: "USD" }]);
     // Migration 46 denies direct service-role financial reads and writes.
     if (p === "/rest/v1/transactions" || p === "/rest/v1/class_packs") return json(403, { message: "permission denied" });
     return json(404, { path: p });
@@ -371,4 +372,57 @@ test("authentication failures do not expose returned credentials", async () => {
     if (String(url).endsWith("/auth/v1/verify")) return new Response(JSON.stringify({ access_token: "private-token" }), { status: 200 });
     return b.fetchImpl(url, init);
   } }), (error) => error.message === "Sign in smoke member: 200");
+});
+
+test("offline mode never calls Stripe or Checkout and still proves fulfilment and redelivery", async () => {
+  const b = fakeBackend();
+  const seen = [];
+  const fetchImpl = async (url, init) => { seen.push(new URL(url)); return b.fetchImpl(url, init); };
+  const { STRIPE_TEST_KEY: _unused, ...withoutKey } = ENV;
+  const result = await run({ ...withoutKey, SMOKE_OFFLINE: "1" }, { ...quiet, fetchImpl, store: b.store });
+  assert.equal(result.offline, true);
+  assert.ok(!seen.some((u) => u.hostname.endsWith("stripe.com")), "no request may reach Stripe");
+  assert.ok(!seen.some((u) => u.pathname === "/functions/v1/stripe-checkout"), "Checkout is not called offline");
+  assert.equal(seen.filter((u) => u.pathname === "/functions/v1/stripe-webhook").length, 2, "completion delivered twice, no refund event");
+  assert.equal(b.txns.length, 1);
+  assert.deepEqual([b.txns[0].status, b.txns[0].refunded_amount_cents], ["refunded", 8000]);
+  assert.deepEqual([b.packs[0].status, b.packs[0].classes_remaining], ["exhausted", 0]);
+});
+
+test("offline mode fails when a redelivered event credits a second pack", async () => {
+  const b = fakeBackend({ dedupe: false });
+  await assert.rejects(run({ ...ENV, SMOKE_OFFLINE: "1" }, { ...quiet, fetchImpl: b.fetchImpl, store: b.store }), /double-credited/);
+  assert.ok(b.packs.every((p) => p.status === "exhausted" && p.classes_remaining === 0), "no usable smoke pack survives");
+});
+
+test("offline mode still refuses hosted targets", async () => {
+  await assert.rejects(run({ ...ENV, SMOKE_OFFLINE: "1", SUPABASE_URL: "https://abc.supabase.co" }, quiet), /hosted targets are refused/);
+});
+
+test("the offline session carries the same terms checkout would sell", () => {
+  const session = offlineSession({
+    catalog: { price_cents: 8000, class_count: 5, validity_days: null, studio_id: "s1", purchase_scope: "online" },
+    packTypeId: "pack-type-1", profileId: "u1", currency: "USD",
+  });
+  assert.match(session.id, /^cs_test_[A-Za-z0-9]+$/);
+  assert.equal(session.livemode, false);
+  assert.deepEqual([session.amount_total, session.currency], [8000, "usd"]);
+  assert.deepEqual(session.metadata, {
+    type: "class_pack", purchase_scope: "online", purchase_channel: "web", class_pack_type_id: "pack-type-1",
+    class_count: "5", validity_days: "90", profile_id: "u1", studio_id: "s1", platform_fee_cents: "0",
+  });
+});
+
+test("the offline session has exactly the metadata keys stripe-checkout sets for a class pack", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const src = await readFile(new URL("../../supabase/functions/stripe-checkout/handler.ts", import.meta.url), "utf8");
+  const branch = src.slice(src.indexOf('type: "class_pack",'));
+  const block = branch.slice(0, branch.indexOf("},"));
+  const keys = [...block.matchAll(/^\s*([a-z_]+):/gm)].map((m) => m[1]).sort();
+  const session = offlineSession({
+    catalog: { price_cents: 1, class_count: 1, validity_days: 1, studio_id: "s", purchase_scope: "online" },
+    packTypeId: "p", profileId: "u", currency: "usd",
+  });
+  // attributionFor adds optional visit keys only when the browser sends them.
+  assert.deepEqual(Object.keys(session.metadata).sort(), keys);
 });

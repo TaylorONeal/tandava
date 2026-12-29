@@ -9,7 +9,7 @@ Think WordPress: wordpress.org is the software, wordpress.com is one company run
 | What it is | The full application: web app, database migrations, edge functions, native app shells | One operator, Purafield Studio LLC, running that code for studios |
 | Code | AGPL-3.0, everything in this repo | Built from `main` of this repo. No private fork, no paid-only features |
 | Who runs it | You: Supabase, a static host, Stripe, email, backups, upgrades, support | Purafield Studio |
-| Price | Free. You pay your own hosting and Stripe fees | Beta: $29 a month per location, no cut of payments ([PRICING-BETA.md](plans/PRICING-BETA.md)) |
+| Price | Free. You pay your own hosting and Stripe fees | Beta: $29 a month per location, no cut of payments |
 | Studio network | Discover (`/discover`) lists the studios in your own database | Discover spans every studio on tandavastudio.com that turns it on |
 | Studio directory | `/studios` ships with the same public data file (`src/data/directory/`) | Same page and data, kept current by the operator |
 | Staff app | Build your own from `native/studio` under your own bundle ID and backend | Tandava Studio on the App Store and Google Play, pointed at the hosted backend |

@@ -9,6 +9,7 @@ DECLARE
   v_occ2 uuid := 'aaaaaaaa-3000-0000-0000-000000000002'; -- capacity 5
   v_past uuid := 'aaaaaaaa-3000-0000-0000-000000000004';
   v_mt uuid; v_mem uuid; v_txn uuid; v_bk_drop uuid;
+  refund_row record;
 BEGIN
   -- a1 holds the only seat with a pack class; a2 waits.
   INSERT INTO bookings (studio_id, class_occurrence_id, profile_id, status, class_pack_id)
@@ -97,6 +98,23 @@ BEGIN
     AND jsonb_array_length(res -> 'refund_request_ids') = 1
     AND (SELECT cancellation_reason FROM class_occurrences WHERE id = v_occ2) = 'cancelled by studio',
     'CC-07', 'membership usage returned, drop-in refund queued for the unrefunded 80.00');
+
+  -- cancel-class/sendOutstandingRefunds reads the queued row as the edge role.
+  PERFORM set_config('request.jwt.claim.sub', '', true);
+  PERFORM set_config('request.jwt.claim.role', 'service_role', true);
+  EXECUTE 'SET LOCAL ROLE service_role';
+  SELECT r.id, r.amount_cents, r.stripe_refund_id, r.attempts, r.refund_attempt,
+         t.stripe_payment_intent_id
+    INTO STRICT refund_row
+    FROM public.refund_requests r LEFT JOIN public.transactions t ON t.id = r.transaction_id
+   WHERE r.occurrence_id = v_occ2 AND r.status IN ('pending', 'failed');
+  PERFORM pg_temp.ok(current_user = 'service_role'
+    AND refund_row.id = (res->'refund_request_ids'->>0)::uuid
+    AND refund_row.amount_cents = 8000 AND refund_row.stripe_refund_id IS NULL
+    AND refund_row.attempts = 0 AND refund_row.refund_attempt = 0
+    AND refund_row.stripe_payment_intent_id = 'pi_cc_test',
+    'CC-07-refund', 'service lookup resolves the queued cancellation to its payment intent');
+  EXECUTE 'RESET ROLE';
 
   -- CC-08: refund requests are visible to the studio's staff only, and never writable from the client.
   PERFORM pg_temp.as_user(pg_temp.id('staff_a'));

@@ -146,16 +146,35 @@ financial-table access to `service_role`; the harness must not restore those
 permissions. Its fixed SQL inspection/cleanup operations live only in
 `scripts/smoke/local-store.mjs`, outside migrations and the public RPC API.
 
-Before an actual sandbox run, provision a disposable local Supabase fixture with
-the candidate's migrations and edge functions, a test studio/catalog, and Stripe
-sandbox credentials. Install `psql`. Set `SUPABASE_URL` to its loopback HTTP URL,
-`SMOKE_DATABASE_URL` to its loopback PostgreSQL owner URL, and the matching local
-`SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SMOKE_CLASS_PACK_TYPE_ID`,
-`STRIPE_TEST_KEY` and `STRIPE_WEBHOOK_SECRET`. `SMOKE_EMAIL` remains optional.
-Do not point either connection at hosted or shared data.
+`scripts/smoke/local-stack.sh` provisions that fixture. It runs the Supabase CLI
+in a fresh, never-linked temp workdir (`.smoke/stack`, git-ignored), applies every
+migration in `supabase/migrations` to an empty local database, adds one test
+studio and class pack (`scripts/smoke/local-fixture.sql`), sets the marker below,
+serves the edge functions with `STRIPE_CONNECT_MODE=direct`, and writes the
+smoke's environment to `.smoke/local.env`. It needs Docker, the Supabase CLI,
+`psql`, `node`, `openssl` and `curl`, and it never reads a hosted credential.
 
-Mark only that disposable database explicitly (local Supabase normally calls
-its database `postgres`; use the actual disposable name):
+```bash
+bash scripts/smoke/local-stack.sh up        # set STRIPE_TEST_KEY first for the full run
+set -a; . .smoke/local.env; set +a
+SMOKE_OFFLINE=1 node scripts/smoke/stripe-smoke.mjs   # no Stripe key needed
+node scripts/smoke/stripe-smoke.mjs                   # full run: needs STRIPE_TEST_KEY
+bash scripts/smoke/local-stack.sh down
+```
+
+The webhook signing secret is generated per run, because the smoke signs its own
+events. The only Stripe value is `STRIPE_TEST_KEY`: an `sk_test_` key, or a
+restricted `rk_test_` key with **Checkout Sessions: Write** and **Charges: Read**
+(the refund handler looks the charge up). Live keys are refused.
+
+**Offline mode** (`SMOKE_OFFLINE=1`) makes no Stripe call. It proves sign-in, the
+catalog read, signature checking, fulfilment and idempotent redelivery against
+the real functions and migrations, builds the Checkout session locally with the
+same metadata `stripe-checkout` sets (a unit test keeps the two in step), and
+voids its purchase directly in the database. It does not prove that Stripe
+accepts our Checkout request or the refund path.
+
+The fixture marks only its own disposable database:
 
 ```sql
 COMMENT ON DATABASE postgres IS 'tandava-stripe-smoke-disposable';
@@ -166,15 +185,15 @@ before authentication or Stripe requests. Its database preflight requires the
 marker and verifies that the scoped financial-table runtime grants remain in
 place. Checkout and webhook requests still use the application interfaces;
 inspection and fallback cleanup use fixed, parameterized local SQL. Failed
-final cleanup fails the run. Destroy the disposable fixture after use.
+final cleanup fails the run.
 
-The scheduled GitHub workflow retains its schedule and protected environment,
-but **does not provision this local fixture yet**. It fails at a read-only
-prerequisite check until the isolated runner is provided. Its inputs are
-environment variables `SMOKE_SUPABASE_URL`, `SMOKE_CLASS_PACK_TYPE_ID` and secrets
-`SMOKE_DATABASE_URL`, `SMOKE_SUPABASE_ANON_KEY`, `SMOKE_SUPABASE_SECRET_KEY`,
-`SMOKE_STRIPE_TEST_KEY`, `SMOKE_STRIPE_WEBHOOK_SECRET`. Adding these references
-does not configure credentials or restore hosted provider evidence.
+`.github/workflows/stripe-smoke.yml` runs both modes on that local stack inside
+the runner. The **offline** job runs on pull requests that touch payments and on
+demand, with no secrets. The **stripe** job runs daily and on demand from main
+only, in the `stripe-smoke` environment, and reads one secret,
+`SMOKE_STRIPE_TEST_KEY`. The old `SMOKE_SUPABASE_*`, `SMOKE_DATABASE_URL`,
+`SMOKE_STRIPE_WEBHOOK_SECRET` and `SMOKE_CLASS_PACK_TYPE_ID` inputs are no longer
+read and can be deleted from that environment.
 
 Focused offline validation:
 

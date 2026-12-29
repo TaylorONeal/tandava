@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 DIR = "docs/app-store/review"
 LABELS = {
     "1": "QR code 1: Avery Member One (Tandava pass)",
-    "2": "QR code 2: Jordan Member Two (Tandava pass)",
+    "2": "QR code 2: Jules Member Two (Tandava pass)",
     "3": "QR code 3: Quinn Member Three (Tandava pass)",
     "4": "QR code 4: not a Tandava pass",
 }

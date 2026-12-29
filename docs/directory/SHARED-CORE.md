@@ -1,26 +1,13 @@
 # Shared Directory Core: one directory engine, two entity types
 
 Status: spec, not built. Written 2026-10-23, corrected 2026-12-24. Owner: the maintainer.
-Canonical copy: this file in `TaylorONeal/tandava`. An identical copy lives in
-the TeacherTree project at the same path. Any edit lands in both repos in the
-same work session, or the copies have diverged and that is a bug.
-
-Consumers:
-
-| Product | Entity | Product PRD | Public surface (planned, gated) |
-|---|---|---|---|
-| Tandava | Studio | [PRD-028](https://github.com/TaylorONeal/tandava/blob/main/docs/prd/PRD-028-studio-directory.md) | `tandavastudio.com/studios`, `/studios/:slug` |
-| TeacherTree | Teacher | directory-v2 in TeacherTree, plus its v3 addendum | `teachertree.com/teachers`, detail merges into `/t/:handle` on claim |
+This document defines the studio directory in [PRD-028](../prd/PRD-028-studio-directory.md) and its planned links to teacher profiles.
 
 ---
 
 ## 1. Why this file exists
 
-Tandava wants a public directory of yoga studios. TeacherTree is already
-building a directory of yoga teachers (directory-v2 PRD, phases D1 to D4, and a
-private sourced-draft foundation designed in TeacherTree PR #79, which was
-closed without merging, so no such tables exist yet). These are the same
-machine with a different entity plugged in:
+Studio listings and teacher profiles need the same review steps.
 
 - discover entities from public sources
 - extract a small set of typed, sourced facts
@@ -29,12 +16,7 @@ machine with a different entity plugged in:
 - let the entity claim the page, correct it, or have it removed
 - re-check on a cadence and keep a history of what changed
 
-Build that machine once, as a shared specification. Each product implements it
-against its own database. There is no shared database and no shared service at
-v1; what is shared is the schema shape, the taxonomy, the pipeline stages, the
-review workflow, and the page contract, so the second implementation is a port,
-not a redesign, and the two datasets can be joined later without a migration
-crisis.
+Tandava stores studio data independently. The relationship keys in section 4.6 allow a future teacher directory integration.
 
 ## 2. Architecture
 
@@ -59,7 +41,7 @@ flowchart LR
     end
     subgraph SYNC["Later: cross-product"]
         FIRST --> ASSOC[Teacher to studio<br/>associations with provenance]
-        ASSOC --> XSYNC[One-way fact sync<br/>TeacherTree to Tandava, per D4]
+        ASSOC --> XSYNC[One-way fact sync<br/>TeacherTree to Tandava]
     end
     FETCH -. re-crawl cadence .-> DET
     DET -. change events .-> QUEUE
@@ -72,7 +54,6 @@ Sourced directory records are **never** the first-party records.
 | | Sourced (directory) | First-party (product) |
 |---|---|---|
 | Tandava | `directory_studios` | `studios` (migration 00001, has Stripe, members, bookings) |
-| TeacherTree | sourced teacher drafts (PR #79 design, not built) | `profiles`, `/t/:handle` pages |
 | Written by | pipeline + admin review | the studio / teacher themselves |
 | Trust level | "we observed this on their public site on this date" | "they told us this" |
 | On claim | linked to the first-party record; first-party values win on the public page | unchanged |
@@ -140,9 +121,7 @@ mirror, or republish their media at v1.
 
 ### 4.5 `booking_platforms` and `booking_platform_history`
 
-The taxonomy table is **identical seed data in both products** (see
-[BOOKING-PLATFORMS.md](https://github.com/TaylorONeal/tandava/blob/main/docs/directory/BOOKING-PLATFORMS.md) in Tandava; the seed list is normative for both products). History is a table, not a column, because "current plus
-one previous" breaks the first time a studio has moved twice.
+The taxonomy uses the list in [Booking Platforms](BOOKING-PLATFORMS.md). Store history in a separate table so a studio can change platforms more than once.
 
 | `booking_platform_history` column | Notes |
 |---|---|
@@ -166,8 +145,7 @@ Instagram handle, slug), never on name alone.
 
 ### 4.7 Review, corrections, audit, suppression
 
-Both products follow the model designed in TeacherTree PR #79. That PR was
-closed without merging, so neither product has it yet:
+The review workflow requires the following safeguards.
 
 - admin review queue with revision conflicts (an edit cannot silently
   overwrite a correction in flight)
@@ -211,7 +189,7 @@ rule.
 
 ## 7. Page contract (shared)
 
-Every public entity page, both products:
+Every public directory page follows these rules.
 
 - one entity per page, light: name, status, place, summary, links out,
   booking platform line, last checked date
@@ -223,46 +201,32 @@ Every public entity page, both products:
 - indexable only when the entity is `published` and the market's jurisdiction
   gate has passed (section 8)
 
-## 8. Gates that apply to both products
+## 8. Publication gates
 
 Nothing in either directory goes public until all of these hold for that
 market:
 
 1. Source-terms review: each source class we fetch from is one we are allowed
    to use this way.
-2. Privacy/jurisdiction review for the market (TeacherTree already flags
-   Indonesia PDP and Thailand PDPA for Bali and Koh Phangan; those markets
-   wait for counsel review, US markets go first).
-3. Correction and removal path live, with the SLA from TeacherTree
-   directory-v2 (v1's claim workflow, reviewer roles, removal SLA, and audit
-   model still apply there).
+2. Review privacy requirements for each market. Bali and Koh Phangan wait for counsel review of Indonesia PDP and Thailand PDPA respectively. US markets go first.
+3. A working correction and removal process with defined reviewer roles, response times and an audit trail.
 4. Owner approval for the specific market launch. Building the pipeline is not
    approval to publish, and a US pilot approval is not approval for any other
    market.
 
 ## 9. What differs by entity
 
-| | Studio (Tandava) | Teacher (TeacherTree) |
+| | Studio (Tandava) | Teacher |
 |---|---|---|
-| Signature sourced fact | **Booking platform, current + history** | Lineage, study threads, podcasts/media (directory-v2 "public signal") |
+| Signature sourced fact | **Booking platform, current + history** | Lineage, study threads, podcasts/media |
 | Also sourced | styles, locations count | studios they teach at (relationships, section 4.6) |
-| Claim converts to | Tandava lead, then hosted studio onboarding | TeacherTree profile claim, `/t/:handle` |
+| Claim converts to | Tandava lead, then hosted studio onboarding | Teacher profile claim |
 | Primary risk | Platform history stated wrong | Personal data about an individual stated wrong |
-| Extra rule | Platform line is always dated and neutral | Interpretive copy (e.g. a teacher "signature" line) only after the teacher claims and approves it (directory-v2) |
+| Extra rule | Platform line is always dated and neutral | Interpretive copy (e.g. a teacher "signature" line) only after the teacher claims and approves it |
 
-## 10. Build order across both products
+## 10. Studio directory build order
 
-TeacherTree has the directory-v2 PRD and D-phase plan. Its private foundation
-(PR #79) was closed without merging and is a design reference only. Tandava
-follows the same pattern for studios (PRD-028) rather than inventing a
-parallel one. The shared pieces land in this
-order:
-
-1. This spec + the platform taxonomy (done as documents, 2026-10-23).
-2. TeacherTree private teacher foundation, rebuilt from the closed PR #79
-   design when its own gates allow (its call, not this spec's).
-3. Tandava private studio foundation (SD1 in PRD-028 tasks): sourced drafts,
-   review queue, platform history, no public pages.
-4. First public launch in one US market per product, separately approved.
-5. Relationships and cross-product sync (TeacherTree D4 already plans one-way
-   studio fact sync to Tandava; this spec's section 4.6 is the join contract).
+1. Define the platform taxonomy and schema.
+2. Build private studio drafts, the review queue and platform history (SD1).
+3. Obtain approval for the first US market before publication.
+4. Use the relationship keys in section 4.6 for the planned one-way sync from TeacherTree to Tandava.

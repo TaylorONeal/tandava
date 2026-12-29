@@ -1,6 +1,6 @@
 # Tandava: What's Next
 
-> Historical. Current launch status lives in [plans/PROGRESS.md](plans/PROGRESS.md).
+> Historical. Current launch status is kept privately by the maintainer.
 
 A prioritized task list for continuing development. Updated as phases complete.
 

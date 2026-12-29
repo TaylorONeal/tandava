@@ -57,6 +57,11 @@ for enabled in (False,True):
 check('member-entitlement-embedding',req('authenticated','GET','/class_packs',{'select':'*,class_pack_type:class_pack_types(*)','profile_id':'eq.'+member},actor=member),predicate=lambda d:len(d)>0)
 check('service-cancellation-read',req('service_role','GET','/class_cancel_notices',{'select':'email,message','studio_id':'eq.'+studio}),predicate=lambda d:d[0]['email']=='synthetic-http@example.test')
 check('service-notice-update',req('service_role','PATCH','/class_cancel_notices',{'occurrence_id':'eq.'+occ,'select':'status'},body={'status':'sent'},prefer='return=representation'),predicate=lambda d:d[0]['status']=='sent')
-denied('service-no-transactions',req('service_role','GET','/transactions',{'select':'*'}))
+refund_fields='id,amount_cents,stripe_refund_id,attempts,refund_attempt,transaction:transactions(stripe_payment_intent_id)'
+check('service-cancel-refund-lookup',req('service_role','GET','/refund_requests',
+      {'select':refund_fields,'occurrence_id':'eq.'+occ,'status':'in.(pending,failed)'}),
+      predicate=lambda rows:sorted(row['transaction']['stripe_payment_intent_id'] for row in rows)==['pi_http_failed','pi_http_pending']
+      and all(row['amount_cents']==2400 for row in rows))
+denied('service-no-full-transactions',req('service_role','GET','/transactions',{'select':'*'}))
 denied('member-no-direct-booking-write',req('authenticated','PATCH','/bookings',{'studio_id':'eq.'+studio},body={'status':'cancelled'},actor=member))
 print(json.dumps({'postgrest':'16.5','transport':'HTTP over private Unix sockets','authentication':'No credentials or JWTs; fixed database roles with fixture-only claims hook','results':results},indent=2))

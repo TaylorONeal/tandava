@@ -17,6 +17,10 @@ describe("which pages get which analytics", () => {
   it("Vercel counts public pages and never signed-in areas", () => {
     expect(isPublicPath("/discover", false)).toBe(true);
     expect(isPublicPath("/s/oxatl", false)).toBe(true);
+    expect(isPublicPath("/studios", true)).toBe(true);
+    expect(isPublicPath("/studios/sun-yoga-austin", true)).toBe(true);
+    expect(isPublicPath("/studiosx", true)).toBe(false);
+    expect(isMarketingPath("/studios", true)).toBe(false);
     expect(isPublicPath("/manage/members/123", true)).toBe(false);
     expect(isPublicPath("/my-schedule", true)).toBe(false);
   });
@@ -38,9 +42,11 @@ describe("privacy signals and consent", () => {
     expect(global.ad_storage).toBe("denied");
     expect(global.ad_user_data).toBe("denied");
   });
-  it("shows the notice only for European time zones", () => {
-    expect(inEuropeTimeZone("Europe/Berlin")).toBe(true);
-    expect(inEuropeTimeZone("America/Chicago")).toBe(false);
+  it("knows the time zones of the EEA, UK and Switzerland, also outside Europe/", () => {
+    for (const tz of ["Europe/Berlin", "Europe/London", "Europe/Zurich", "Atlantic/Reykjavik", "Atlantic/Canary", "Asia/Nicosia"]) {
+      expect(inEuropeTimeZone(tz)).toBe(true);
+    }
+    for (const tz of ["America/Chicago", "America/Cancun", "Asia/Makassar", "Atlantic/Bermuda"]) expect(inEuropeTimeZone(tz)).toBe(false);
   });
 });
 
@@ -123,6 +129,20 @@ describe("initWebAnalytics in a page", () => {
 
   it("never loads GA4 when the browser sends Global Privacy Control", () => {
     const { scripts } = fakePage("/for-studios", { globalPrivacyControl: true });
+    initWebAnalytics({ config, rootIsMarketing: true });
+    expect(scripts).toHaveLength(0);
+  });
+
+  it("never loads GA4 in a European time zone, and asks nobody", () => {
+    const { scripts } = fakePage("/for-studios");
+    vi.stubGlobal("Intl", { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: "Europe/Berlin" }) }) });
+    initWebAnalytics({ config, rootIsMarketing: true });
+    expect(scripts).toHaveLength(0);
+  });
+
+  it("keeps GA4 off after a No thanks from the old notice", () => {
+    const { w, scripts } = fakePage("/for-studios");
+    w.localStorage = { getItem: (k: string) => (k === "tandava.analytics_consent" ? "denied" : null), setItem: () => {}, removeItem: () => {} };
     initWebAnalytics({ config, rootIsMarketing: true });
     expect(scripts).toHaveLength(0);
   });
