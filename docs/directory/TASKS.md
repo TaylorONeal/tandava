@@ -136,8 +136,8 @@ Related: [PRD-028](../prd/PRD-028-studio-directory.md),
 
 | Date | Decision | By |
 |---|---|---|
-| 2026-10-23 | Directory concept approved as spec only. Nothing collected, nothing published. Route working name `/studios`, index also reachable as `/directory` | The maintainer (concept), Muse (docs) |
-| 2026-10-23 | Shared core with TeacherTree teacher directory: one spec, two implementations, no shared database at v1 | The maintainer (direction), Muse (design) |
+| 2026-10-23 | Directory concept approved as spec only. Nothing collected, nothing published. Route working name `/studios`, index also reachable as `/directory` | The maintainer |
+| 2026-10-23 | Shared core with TeacherTree teacher directory: one spec, two implementations, no shared database at v1 | The maintainer |
 | 2026-11-10 | Build v1 now as a static directory on `/studios`: listings generated from OpenStreetMap (ODbL) plus named seeds, bundled into the site, no database change. Archived studios stay listed, hidden from search unless asked for | The maintainer (direction), Claude (build) |
 | 2026-11-10 | Attributes: status (active vs archived), Instagram, website, phone, description, styles (multi-select from the shared taxonomy, hidden sub-styles like Power Vinyasa roll up), current and previous studio software from a full list (118 entries incl. gym, salon, scheduling). Filters: country, state, city, style, software | The maintainer |
 | 2026-11-10 | Phone and street address are shown (studio business details, never anyone's home). Supersedes PRD-028 "What the page never shows" for those two fields | The maintainer |
