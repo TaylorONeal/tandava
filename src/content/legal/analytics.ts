@@ -35,7 +35,7 @@ export function websiteAnalyticsParagraphs(c: Switches): string[] {
   }
   if (c.ga4Id) {
     lines.push(
-      "- Google Analytics runs only on our marketing pages, not on booking pages, accounts or the studio dashboard. It shows us which pages and links help studios find us, including clicks on App Store links. It sets first-party cookies. Google signals and ad features are off and we do not run ads. If your browser sends Do Not Track or Global Privacy Control, it does not load. In the EEA, the UK and Switzerland it stores nothing until you allow it, and you can say no.",
+      "- Google Analytics runs only on our marketing pages, not on booking pages, accounts or the studio dashboard. It shows us which pages and links help studios find us, including clicks on App Store links. It sets first-party cookies. Google signals and ad features are off and we do not run ads. If your browser sends Do Not Track or Global Privacy Control, it does not load. We do not use it in the EEA, the UK or Switzerland: it does not load when your device is set to a European time zone, and it is told to store nothing for other visitors there.",
     );
   }
   if (c.posthog) {
