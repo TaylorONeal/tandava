@@ -1,0 +1,53 @@
+name: Privacy Check
+
+# Public repo: fails a pull request or push that adds personal contact details,
+# home folder or iCloud paths, links to private docs, chats or agent sessions,
+# account or payment ids, notes about which account is used where, private
+# working-note files (plans, backlogs, progress logs, handoffs, session notes),
+# or any word from the owner's private term list (the PRIVATE_TERMS secret).
+# It checks added lines, file paths, commit messages, and the PR title and body.
+# It never prints what matched, because logs here are public.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: privacy-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  privacy:
+    name: No private details
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test the checker
+        run: python3 -m unittest discover -s tests/tooling -p 'test_private_info.py'
+      - name: Check what this change adds
+        env:
+          PRIVATE_TERMS: ${{ secrets.PRIVATE_TERMS }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          base="$PR_BASE"
+          if [ -z "$base" ]; then
+            base="$PUSH_BEFORE"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+              base=$(git merge-base "origin/$DEFAULT_BRANCH" HEAD)
+            fi
+          fi
+          python3 scripts/check-private-info.py --base "$base" --head HEAD

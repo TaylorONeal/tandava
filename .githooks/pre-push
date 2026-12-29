@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Blocks a push that adds private details or private working notes.
+# Turn it on once per clone: git config core.hooksPath .githooks
+set -euo pipefail
+zero=0000000000000000000000000000000000000000
+default=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null || echo origin/main)
+status=0
+seen=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    base=$(git merge-base "$default" "$local_sha" 2>/dev/null || echo "$default")
+  else
+    base=$remote_sha
+  fi
+  seen=1
+  python3 scripts/check-private-info.py --base "$base" --head "$local_sha" || status=1
+done
+# Called from another hook with no ref list: check this branch against the default branch.
+if [ $seen = 0 ]; then
+  python3 scripts/check-private-info.py --base "$(git merge-base "$default" HEAD)" --head HEAD || status=1
+fi
+exit $status

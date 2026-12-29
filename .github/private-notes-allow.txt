@@ -1,0 +1,4 @@
+# Files that look like working notes but are public on purpose. One path or glob per line.
+docs/NEXT_STEPS.md
+docs/STATUS.md
+docs/ai-agents/LESSONS_LEARNED.md
