@@ -1,32 +1,8 @@
 # Operator Setup — Running the Hosted Tandava
 
-## Existing hosted service: account and entry points
+## Existing hosted service
 
-Verified in regular Chrome on October 20, 2026. Use this section for the existing
-hosted service; the setup instructions below are for a new deployment.
-
-| Item | Verified value / entry point |
-| --- | --- |
-| Supabase owner login | the Purafield operator account |
-| Organization | Purafield Studio, ID `<org-id>` |
-| Project | `tandava-prod`, reference `<project-ref>`, production branch `main` |
-| Project home | https://supabase.com/dashboard/project/<project-ref> |
-| App users and reviewer identities | https://supabase.com/dashboard/project/<project-ref>/auth/users |
-| Database inspection | https://supabase.com/dashboard/project/<project-ref>/editor |
-| SQL editor | https://supabase.com/dashboard/project/<project-ref>/sql |
-| Hosted app | https://tandavastudio.com |
-
-The maintainer's personal Supabase login is a different account.
-It can show an empty organization also named Purafield Studio (ID
-`rgsnotophnfukpcrvpaj`); that is not Tandava's backend. Match the project and
-organization IDs, not the display name. Do not create a replacement project.
-
-Before asking for another login, inspect the current Chrome account menu and
-open the direct project link. Wait for loading to finish and verify the header
-shows `tandava-prod` in the organization above. Reuse a working owner session.
-Mac CLI authentication is separate and was previously on the personal account;
-a CLI 403 does not prove the owner browser session is unavailable. Supabase
-dashboard login is also separate from an app member/teacher/owner login.
+The accounts, organization and project behind the existing hosted service are kept privately by the maintainer, not in this repo. Ask the maintainer before any step that needs them. Match a project by its organization and project IDs, never by its display name, and never create a replacement project.
 
 Keep passwords, API tokens and service keys out of this document. Production
 migrations, account creation, permission changes and account deletion still
