@@ -6,7 +6,6 @@
  *   /discover      students who want a class
  *   /              studio owners who want the hosted product
  *   /open-source   developers and self-hosters
- * See docs/plans/AUDIENCES_AND_COPY.md.
  *
  * Look: the studio front door style from the Tandava Studio store art, light
  * only (index.css `.mkt`). Discover passes `classic` and keeps the app theme

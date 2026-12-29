@@ -1,6 +1,6 @@
 # Tandava Studio and Member release acceptance
 
-Updated October 21, 2026. Local integration branch `codex/app-store-excellence` combines main with draft PR #102 and held draft PR #106. Current execution receipts are in [PROGRESS](../plans/PROGRESS.md). Historical candidate evidence below keeps its original source/build.
+Updated October 21, 2026. Local integration branch `codex/app-store-excellence` combines main with draft PR #102 and held draft PR #106. Current execution receipts are kept privately by the maintainer. Historical candidate evidence below keeps its original source/build.
 This is an acceptance plan and evidence ledger, not a claim of release readiness.
 Every pass names its layer. Local mocks and synthetic database fixtures do not
 establish hosted configuration, payment delivery or native reviewer acceptance.

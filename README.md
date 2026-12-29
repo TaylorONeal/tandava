@@ -6,7 +6,7 @@ Scheduling. Memberships. Payments. Check-in. Analytics. Built for yoga, pilates,
 
 Two ways to use Tandava:
 
-- **Hosted:** sign up at **[tandavastudio.com](https://tandavastudio.com)**, complete the setup wizard, and go live. No servers, no DNS, no deployment. Beta pricing is $29 a month per location with no cut of your payments (Stripe's card fees only); contact hello@purafieldstudio.com to start. See [docs/plans/PRICING-BETA.md](docs/plans/PRICING-BETA.md).
+- **Hosted:** sign up at **[tandavastudio.com](https://tandavastudio.com)**, complete the setup wizard, and go live. No servers, no DNS, no deployment. Beta pricing is $29 a month per location with no cut of your payments (Stripe's card fees only); contact hello@purafieldstudio.com to start. See [Hosted and open source](docs/HOSTED_AND_OPEN_SOURCE.md).
 - **Self-host:** clone this repo and deploy it on your own infrastructure. Own every byte, pay only your hosting costs, change anything. AGPL-3.0.
 
 > **[Live Demo](https://tandavastudio.com/demo):** explore the full platform with sample data. No signup required.
