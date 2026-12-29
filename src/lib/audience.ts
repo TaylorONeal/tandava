@@ -1,7 +1,6 @@
 /**
  * One place for the three audiences' entry points.
  * Hosted studio owners sign up with intent=studio and land in the setup wizard.
- * See docs/plans/AUDIENCES_AND_COPY.md.
  */
 export type SignupIntent = "student" | "studio";
 

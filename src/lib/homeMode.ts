@@ -10,7 +10,7 @@
  *
  * VITE_HOME_MODE=discover makes the student Discover experience the front door.
  * Default is "platform" so nothing changes until an operator opts in (flip it
- * once enough studios are live; see docs/plans/2026-10-04-launch-v1.md).
+ * once enough studios are live).
  */
 
 export type HomeMode = "platform" | "discover";

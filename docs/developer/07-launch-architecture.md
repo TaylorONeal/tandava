@@ -1,6 +1,6 @@
 # Launch architecture (v1)
 
-Diagrams for the booking, payment and security model built for launch. Rationale lives in the [PRD](../plans/PRD-launch-v1.md); task order in the [backlog](../plans/BACKLOG.md). Complements [02-architecture](02-architecture.md) and [03-key-flows](03-key-flows.md).
+Diagrams for the booking, payment and security model built for launch. Complements [02-architecture](02-architecture.md) and [03-key-flows](03-key-flows.md).
 
 ## 1. System context
 

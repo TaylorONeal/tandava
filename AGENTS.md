@@ -13,7 +13,7 @@ Work isn't finished until its leftovers are gone and the status docs match. In t
 - **PR merged:** GitHub deletes the branch. Remove your worktree and local branch once nothing in them is uncommitted or unpushed.
 - **PR closed without merging:** delete its branch. GitHub keeps the commits on the PR, and its page has a Restore branch button, so "keep for reference" is not a reason. If something on it still matters, open a new PR for that part. To keep a branch anyway, write who needs it and until when in the closing comment.
 - **Branch that never gets a PR** (build output, captures, generated bundles): keep the artifact outside the repo, record its commit and checksum, and delete the branch when the run ends.
-- **State changed** (merge, production database, deploy, store release, a gate opened or closed): update the matching entry in `docs/plans/PROGRESS.md`, and the task in `docs/plans/BACKLOG.md`, in the same PR. If it changed outside a PR, open a small docs PR that day. Correct lines that are now false instead of only adding new ones. Check the live source first.
+- **State changed** (merge, production database, deploy, store release, a gate opened or closed): update the maintainer's private progress and backlog notes the same day. Those notes live outside this public repo. Correct lines that are now false instead of only adding new ones. Check the live source first.
 - **Another agent's work:** don't delete a branch or worktree with uncommitted changes, unpushed commits or an open PR. Report it.
 
 Before you stop, run `gh pr list` and `git ls-remote --heads origin`. Every branch you created should have an open PR or be gone.
@@ -61,7 +61,6 @@ tandava/
 │   ├── architecture/   # Domain model, RBAC, compliance
 │   ├── developer/      # Visual docs with Mermaid diagrams
 │   ├── guides/         # User-facing guides
-│   ├── plans/          # Launch PRD, backlog, progress
 │   └── prd/            # Product requirements
 └── public/             # Static assets
 ```
@@ -152,8 +151,8 @@ Opens at http://localhost:8080 with demo data.
 
 ## Launch work in flight
 
-Start at `docs/plans/PRD-launch-v1.md` (why), `docs/plans/BACKLOG.md` (ordered tasks, pick the first NEXT
-whose Needs are DONE) and `docs/plans/PROGRESS.md` (state). Diagrams: `docs/developer/07-launch-architecture.md`.
+The launch plan, ordered backlog and progress log are kept privately by the maintainer, outside this public repo.
+Ask the maintainer for the next task. Diagrams: `docs/developer/07-launch-architecture.md`.
 Verify with `npm run typecheck && npm test && npm run build && npm run test:db` (CI runs the same).
 `test:db` builds a throwaway local Postgres; never point it at production.
 

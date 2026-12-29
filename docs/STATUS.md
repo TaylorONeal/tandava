@@ -4,8 +4,8 @@ This page points to the status docs. It holds no status of its own, so it can't 
 
 | Question | Where |
 |---|---|
-| What is live, merged, open or blocked right now? | [PROGRESS](plans/PROGRESS.md), latest "current state" entry |
-| What is next, and what does it wait on? | [BACKLOG](plans/BACKLOG.md) |
+| What is live, merged, open or blocked right now? | The maintainer's private progress notes (not in this repo) |
+| What is next, and what does it wait on? | The maintainer's private backlog (not in this repo) |
 | Which screens use real data, and which are demo only? | [Hosted and open source](HOSTED_AND_OPEN_SOURCE.md#what-is-live-versus-demo) |
 | Which features exist? | [Feature index](FEATURE_INDEX.md) |
 | Store apps and listings | [Store apps](app-store/STORE-APPS.md) |
