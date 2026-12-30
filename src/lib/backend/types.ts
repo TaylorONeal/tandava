@@ -13,7 +13,7 @@ import type { Profile, Booking, ClassOccurrence, Membership, ClassPack, PublicSc
 import type { StudioSettingsPatch, StudioSettingsRow } from "@/lib/hosted/studioSettings";
 import type { StudioCatalog, StaffName, CatalogTable } from "@/lib/hosted/catalog";
 import type { FeedbackType } from "@/types/database";
-import type { AttributionModel, AttributionSourceRow, AutomationSettingsRow, MemberAttribution } from "@/types/attribution";
+import type { AttributionModel, AttributionSourceRow, AutomationSettingsRow, FirstVisitReturns, MemberAttribution } from "@/types/attribution";
 
 // ---------------------------------------------------------------------------
 // Auth Provider
@@ -341,6 +341,8 @@ export interface DataProvider {
 
   /** How one person found the studio (staff only; null when they are not a member of the caller's studio). */
   getMemberAttribution(studioId: string, profileId: string): Promise<DataResult<MemberAttribution>>;
+
+  getFirstVisitReturns(studioId: string): Promise<DataResult<FirstVisitReturns>>;
 
   /** The studio's automation switches; null data means no row yet (defaults apply). */
   getAutomationSettings(studioId: string): Promise<DataResult<AutomationSettingsRow>>;

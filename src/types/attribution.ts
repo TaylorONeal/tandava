@@ -4,6 +4,15 @@
  * code has one obvious place to look.
  */
 
+/** The studio's mature first visits and returns. Null counts mean unavailable coverage. */
+export interface FirstVisitReturns {
+  cohort_start: string;
+  cohort_end: string;
+  first_visits: number | null;
+  returned: number | null;
+  pending: number | null;
+}
+
 export type AttributionModel = "first" | "last";
 
 /** One row of get_attribution_sources(): a channel + source + campaign bucket. */

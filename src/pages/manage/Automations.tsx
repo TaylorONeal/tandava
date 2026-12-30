@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { canOpenLiveStudioRoute } from "@/lib/hosted/studioRoutes";
+import { FirstVisitReview } from "@/components/manage/FirstVisitReview";
 import { ManageLayout } from "@/components/manage/ManageLayout";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -55,6 +58,7 @@ const AUTOMATIONS = [
 
 export default function Automations() {
   const live = isBackendConfigured();
+  const { profile, permissions, isDemoMode } = useAuth();
   const { toast } = useToast();
   const { data: studio } = useMyAdminStudio();
   const { data: saved, isLoading, isError } = useAutomationSettings(studio?.studio_id);
@@ -107,6 +111,12 @@ export default function Automations() {
           </p>
           {!live && <Badge variant="secondary" className="mt-2">Preview: nothing is saved or sent</Badge>}
         </div>
+
+        {live && !isDemoMode && (profile?.role === "owner" || profile?.role === "admin") &&
+          (studio?.staff_role === "owner" || studio?.staff_role === "admin") &&
+          canOpenLiveStudioRoute("/manage/automations", permissions) && (
+            <FirstVisitReview studioId={studio.studio_id} profileId={profile.id} />
+          )}
 
         <Card>
           <CardContent className="pt-5 text-sm text-muted-foreground space-y-1">

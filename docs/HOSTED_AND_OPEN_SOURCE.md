@@ -36,6 +36,12 @@ Everything else (CRM, financial reports, events, retail, campaigns and the rest)
 
 When a demo screen gets a real data contract, add its route to `liveStudioRoutes`, update this list and FEATURE_INDEX in the same PR.
 
+### First-visit returns
+
+On Automations, owners and admins can see how many profiles checked in for another class on days 1 through 14 after their first recorded class. The report uses the studio’s local class dates and the latest 30 first-visit dates with a complete follow-up window. It counts each profile once, even after several visits. Recent first visits appear separately.
+
+The report requires the `get_first_visit_returns` migration. It reads stored check-ins and excludes cancelled classes. Missing history or missed scans can change which visit appears first. Bookings alone do not count. The report measures neither intro-offer eligibility nor purchases, and makes no attribution to email.
+
 ## Writing rules for docs and copy
 
 - Hosted pages claim only what is live (list above) and quote the price from `BETA_PRICE` in `src/content/marketing/pages.ts`.

@@ -43,7 +43,7 @@ import type {
   CancelFollowup,
 } from "./types";
 import type { Profile, Booking, ClassOccurrence, Membership, ClassPack, PublicScheduleRow, PublicOccurrenceRow, MyStudioRow, MyBookingRow, MyEntitlementRow, MyProfilePatch, MyAdminStudioRow, StudioStorefront, DiscoverClassRow, DiscoverClassesArgs, BookClassAutoResult } from "@/types/database";
-import type { AttributionSourceRow, AutomationSettingsRow, MemberAttribution } from "@/types/attribution";
+import type { AttributionSourceRow, AutomationSettingsRow, FirstVisitReturns, MemberAttribution } from "@/types/attribution";
 
 /** Request header carrying the analytics session into booking RPCs (read by the bookings trigger, migration 00035). */
 const SESSION_HEADER = "x-tandava-session";
@@ -427,6 +427,14 @@ const supabaseData: DataProvider = {
     } as never);
     const rows = (data as MemberAttribution[] | null) ?? [];
     return { data: rows[0] ?? null, error: error ? { message: error.message } : null };
+  },
+
+  async getFirstVisitReturns(studioId): Promise<DataResult<FirstVisitReturns>> {
+    const { data, error } = await getClient().rpc("get_first_visit_returns" as never, {
+      p_studio_id: studioId,
+    } as never);
+    const rows = data as FirstVisitReturns[] | null;
+    return { data: rows?.length === 1 ? rows[0] : null, error: error ? { message: error.message } : null };
   },
 
   async getAutomationSettings(studioId): Promise<DataResult<AutomationSettingsRow>> {
