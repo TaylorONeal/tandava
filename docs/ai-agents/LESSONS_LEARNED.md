@@ -705,6 +705,8 @@ How a merge that touches migrations should go. Followed on PR #64; it worked.
 | New table | RLS + policy + test in same migration |
 | Definer fn | search_path pinned, revoke anon |
 | Money event | Idempotent by event id, 5xx on failure |
+| Webhook state | Store what the provider reports now, refuse older reads |
+| Owner-only screen | Resolve the studio by ownership, not by any staff role |
 | Prod migrations | Query schema, rehearse in prod order, hand over one transactional SQL file plus the dashboard link |
 | Offline | Service worker, queue actions |
 | Errors | Specific messages, recovery actions |

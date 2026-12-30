@@ -19,6 +19,9 @@ schema changes).
 - Checkout validates return URLs and requires `stripe_charges_enabled`; webhook verifies asynchronously and returns 5xx on failure.
 
 ### Fixed
+- A buyer has one open checkout per item, reused until it ends (migration 00059).
+- Membership and payment account updates follow Stripe's current state, whatever order events arrive in; free trials keep their own dates and zero totals.
+- Settings and payments open the studio you own when you also work at another.
 - Rebooking after cancel, waitlist promotion that gave free classes, double refund on double cancel, last-credit race.
 
 ## Deploy & transaction hardening

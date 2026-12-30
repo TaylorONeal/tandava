@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useMyStudio } from "@/hooks/useBooking";
+import { useOwnerStudio } from "@/hooks/useOwnerStudio";
 import { data as backendData, isBackendConfigured } from "@/lib/backend";
 import { toForm, toPatch, type StudioSettingsRow, showSettingsTab } from "@/lib/hosted/studioSettings";
 import { ManageLayout } from "@/components/manage/ManageLayout";
@@ -85,8 +86,12 @@ export default function SettingsManage() {
   // Live studio: load and save the real `studios` row. Demo keeps sample values.
   const { isDemoMode } = useAuth();
   const live = !isDemoMode && isBackendConfigured();
-  const { data: myStudio, isLoading: studioLoading } = useMyStudio();
-  const studioId = myStudio?.studio_id ?? null;
+  const { data: myStudio, isLoading: myStudioLoading } = useMyStudio();
+  // An owner's settings and payments are for the studio they own, even if they joined
+  // another studio's staff first. An admin who owns none edits the studio they work at.
+  const owned = useOwnerStudio(live);
+  const studioLoading = myStudioLoading || owned.isLoading;
+  const studioId = studioLoading ? null : owned.data?.id ?? myStudio?.studio_id ?? null;
   const [expressEnabled, setExpressEnabled] = useState(false);
   const [saving, setSaving] = useState(false);
   // True once the real row has replaced the sample values. Saving before that
@@ -549,7 +554,14 @@ export default function SettingsManage() {
           {!nativeApp && (
           <TabsContent value="billing" className="space-y-6">
             {live ? (
-              studioId ? <PayoutsCard key={studioId} studioId={studioId} /> : <p>Load your studio to check payments.</p>
+              owned.data?.id ? <PayoutsCard key={owned.data.id} studioId={owned.data.id} />
+                : owned.isLoading ? <p>Loading your studio…</p>
+                : owned.isError ? (
+                  <div className="space-y-3">
+                    <p role="alert">Couldn’t verify studio ownership.</p>
+                    <Button onClick={() => void owned.refetch()}>Try again</Button>
+                  </div>
+                ) : <p>Only the studio owner can set up payments.</p>
             ) : (
               <>
             <Card>

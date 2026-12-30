@@ -199,9 +199,9 @@ export async function run(env = process.env, {
     session = offlineSession({ catalog, packTypeId, profileId: userId, currency: studio.currency });
     sessionId = session.id;
   } else {
-    // stripe-checkout reuses a
-    // session for the same buyer and item within a minute, so if this one was
-    // already fulfilled by an earlier run, wait for the next minute and ask again.
+    // stripe-checkout reuses a buyer's open session for the same item. A deployment
+    // from before migration 00059 can return a used one until the minute changes, so
+    // if this one was already fulfilled by an earlier run, wait and ask again.
     const startCheckout = async () => {
       const res = await call(fetchImpl, `${supabaseUrl}/functions/v1/stripe-checkout`, {
         method: "POST",

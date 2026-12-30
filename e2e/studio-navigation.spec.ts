@@ -328,3 +328,30 @@ test("an earlier admin assignment cannot redirect owner setup or Team", async ({
   await expect.poll(() => targets).toContain(ownerId);
   expect(targets.every(id => id === ownerId)).toBe(true);
 });
+
+test("payments are set up for the studio a teacher owns, not the one they joined first", async ({ page }) => {
+  await studioSession(page);
+  const joined = "22222222-2222-2222-2222-222222222222";
+  const owned = "11111111-1111-1111-1111-111111111111";
+  const asked: string[] = [];
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
+  await page.route("**/rest/v1/rpc/get_my_studio", route => route.request().method() === "OPTIONS"
+    ? route.fulfill({ status: 204, headers: cors })
+    : route.fulfill({ headers: cors, json: [{ studio_id: joined, name: "First Studio", slug: "first-studio", staff_role: "teacher" }] }));
+  await page.route("**/functions/v1/stripe-connect", route => {
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+    asked.push(route.request().postDataJSON().studioId);
+    return route.fulfill({ headers: cors, json: { ok: true, connected: true, chargesEnabled: true } });
+  });
+  const settingsFor: string[] = [];
+  await page.route("**/rest/v1/studios?*", route => {
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+    settingsFor.push(new URL(route.request().url()).searchParams.get("id") ?? "");
+    return route.fulfill({ headers: cors, json: { id: owned, name: "My Studio", slug: "my-studio", timezone: "America/Chicago", currency: "USD" } });
+  });
+  await page.goto("/manage/settings");
+  await page.getByRole("tab", { name: /Payments|Billing/ }).click();
+  await expect(page.getByText("Card payments on")).toBeVisible();
+  expect([...new Set(asked)]).toEqual([owned]);
+  expect([...new Set(settingsFor)]).toEqual([`eq.${owned}`]);
+});

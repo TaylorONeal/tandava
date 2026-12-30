@@ -7,14 +7,17 @@ describe('native physical-service checkout', () => {
   beforeEach(() => {
     vi.resetModules(); vi.clearAllMocks(); mocks.scope = 'unknown'; mocks.user = true; mocks.bookingFailure = false;
     vi.stubGlobal('Deno', { env: { get: (key: string) => ({ APP_URL: 'https://tandavastudio.com', STRIPE_CONNECT_MODE: 'direct' })[key] ?? 'test' } });
-    mocks.rpc.mockResolvedValue({ error: null }); mocks.create.mockResolvedValue({ url: 'https://checkout.stripe.com/test' });
+    mocks.rpc.mockResolvedValue({ error: null }); mocks.create.mockResolvedValue({ id: 'cs_test', url: 'https://checkout.stripe.com/test' });
     mocks.createClient.mockImplementation(() => ({
       auth: { getUser: async () => ({ data: { user: mocks.user ? { id: 'buyer' } : null } }) }, rpc: mocks.rpc,
       from: (table: string) => {
         const row = table === 'class_occurrences' ? { id: 'class', studio_id: 'studio', offering_id: 'offering', is_cancelled: false }
           : { studio_id: 'studio', name: 'In-person class', price_cents: 2000, drop_in_price_cents: 2000, class_count: 5, validity_days: 90, billing_cycle: 'monthly', is_active: true, purchase_scope: mocks.scope, currency: 'USD' };
-        const query = { select: () => query, eq: () => query, not: () => query, limit: async () => table === 'bookings' && mocks.bookingFailure
-          ? { data: null, error: { message: 'database unavailable' } } : { data: [], error: null }, single: async () => ({ data: row }) };
+        let attempt = {};
+        const query = { select: () => query, eq: () => query, not: () => query, in: () => query, is: () => query,
+          insert: (values: object) => { attempt = { id: 'attempt', stripe_session_id: null, ...values }; return query; },
+          update: () => query, delete: () => query, maybeSingle: async () => ({ data: { id: 'attempt' }, error: null }), limit: async () => table === 'bookings' && mocks.bookingFailure
+          ? { data: null, error: { message: 'database unavailable' } } : { data: [], error: null }, single: async () => ({ data: table === 'checkout_attempts' ? attempt : row, error: null }) };
         return query;
       },
     }));
@@ -43,11 +46,11 @@ describe('native physical-service checkout', () => {
   it.each(['drop_in', 'class_pack', 'membership'])('rejects digital/mixed %s', async (type) => {
     mocks.scope = 'digital_or_mixed'; expect((await checkout(type)).status).toBe(409); expect(mocks.create).not.toHaveBeenCalled();
   });
-  it.each(['drop_in', 'class_pack', 'membership'])('sells physical %s with frozen scope and separate idempotency', async (type) => {
+  it.each(['drop_in', 'class_pack', 'membership'])('sells physical %s with frozen scope and a key per attempt', async (type) => {
     mocks.scope = 'in_person'; expect((await checkout(type)).status).toBe(200);
     expect(mocks.create).toHaveBeenCalledOnce();
     expect(mocks.create.mock.calls[0][0].metadata).toMatchObject({ purchase_scope: 'in_person', purchase_channel: 'native' });
-    expect(mocks.create.mock.calls[0][1].idempotencyKey).toMatch(/^native:/);
+    expect(mocks.create.mock.calls[0][1].idempotencyKey).toBe('checkout:attempt');
   });
   it('rejects workshop and unknown types rather than falling through to web purchases', async () => {
     for (const type of ['workshop', 'digital', '']) expect((await checkout(type)).status).toBe(400);
@@ -92,6 +95,6 @@ describe('native physical-service checkout', () => {
   it('keeps web checkout available and snapshots its actual scope', async () => {
     expect((await checkout('class_pack', {}, false)).status).toBe(200);
     expect(mocks.create.mock.calls[0][0].metadata).toMatchObject({ purchase_scope: 'unknown', purchase_channel: 'web' });
-    expect(mocks.create.mock.calls[0][1].idempotencyKey).toMatch(/^buyer:class_pack:/);
+    expect(mocks.create.mock.calls[0][1].idempotencyKey).toBe('checkout:attempt');
   });
 });
