@@ -32,6 +32,8 @@ The repo has more screens than the hosted product runs on real data. The hosted 
 - Member CSV import, share links, schedule embed, automations, booking source analytics
 - Staff app: sign-in, teaching schedule and roster, one-tap check-in, scan to check in
 
+On the dashboard, owners and admins can review up to five upcoming classes with reported waitlists or bookings that meet or exceed a known capacity. The 14-day view can be partial. Missing bookings can look like zero, so the dashboard does not estimate low attendance.
+
 Everything else (CRM, financial reports, events, retail, campaigns and the rest) is **demo only**. It runs on sample data in demo mode (`VITE_DEMO_MODE=true` or `/demo`) and is not wired to the database. Treat it as a design for contributors to build out, not as a shipped feature. [FEATURE_INDEX.md](FEATURE_INDEX.md) labels each feature.
 
 When a demo screen gets a real data contract, add its route to `liveStudioRoutes`, update this list and FEATURE_INDEX in the same PR.
