@@ -4,7 +4,7 @@
  * code has one obvious place to look.
  */
 
-/** The studio's mature first visits and returns. Null counts mean unavailable coverage. */
+/** The studio's first recorded check-ins with elapsed follow-up windows and returns. Null counts mean unavailable coverage. */
 export interface FirstVisitReturns {
   cohort_start: string;
   cohort_end: string;

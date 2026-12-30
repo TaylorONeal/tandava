@@ -56,10 +56,11 @@ for (const [role, width] of [["owner", 390], ["admin", 1440]] as const) {
     await page.goto("/manage");
     await page.getByRole("link", { name: /Member follow-up/ }).click();
     await expect(page).toHaveURL(/\/manage\/automations$/);
-    const card = page.getByRole("region", { name: "First-visit returns" });
+    const card = page.getByRole("region", { name: "Returns after a first recorded check-in" });
     await expect(card).toContainText("3 of 8");
     await expect(card).toContainText("Feb 15, 2026 – Mar 16, 2026");
-    await expect(card).toContainText("14-day window: 5");
+    await expect(card).toContainText("5 still within the 14-day window");
+    await expect(card).toContainText("can belong to a returning member");
     expect(state.requests).toEqual([{ p_studio_id: STUDIO.studio.id }]);
     expect(state.unexpected).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -70,7 +71,7 @@ for (const [role, width] of [["owner", 390], ["admin", 1440]] as const) {
 
 test("missing attendance, no mature visits and zero recorded returns stay distinct", async ({ page }) => {
   const state = await mockStudio(page, "owner");
-  const card = page.getByRole("region", { name: "First-visit returns" });
+  const card = page.getByRole("region", { name: "Returns after a first recorded check-in" });
   for (const [first_visits, returned, text] of [
     [null, null, "Incomplete check-in records"], [0, null, "No first check-ins"], [8, 0, "0 of 8"],
   ] as const) {
@@ -85,7 +86,7 @@ test("retry reads only the aggregate", async ({ page }) => {
   const state = await mockStudio(page, "owner");
   state.fail = true;
   await page.goto("/manage/automations");
-  const card = page.getByRole("region", { name: "First-visit returns" });
+  const card = page.getByRole("region", { name: "Returns after a first recorded check-in" });
   await expect(card.getByRole("alert")).toBeVisible();
   state.fail = false;
   await card.getByRole("button", { name: "Try again" }).click();
@@ -100,7 +101,7 @@ test("a profile with no admin role at this studio cannot query attendance", asyn
   await page.goto("/manage/automations");
   await loaded;
   await expect(page.getByRole("heading", { name: /First-visit welcome/ })).toBeVisible();
-  await expect(page.getByRole("region", { name: "First-visit returns" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Returns after a first recorded check-in" })).toHaveCount(0);
   expect(state.requests).toEqual([]);
   expect(state.unexpected).toEqual([]);
 });

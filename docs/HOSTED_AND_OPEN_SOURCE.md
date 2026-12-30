@@ -36,11 +36,13 @@ Everything else (CRM, financial reports, events, retail, campaigns and the rest)
 
 When a demo screen gets a real data contract, add its route to `liveStudioRoutes`, update this list and FEATURE_INDEX in the same PR.
 
-### First-visit returns
+### Returns after a first recorded check-in
 
-On Automations, owners and admins can see how many profiles checked in for another class on days 1 through 14 after their first recorded class. The report uses the studio’s local class dates and the latest 30 first-visit dates with a complete follow-up window. It counts each profile once, even after several visits. Recent first visits appear separately.
+On Automations, owners and admins can see how many profiles checked in again on days 1 through 14 after their first recorded check-in. The report uses class dates in studio time and counts each profile once. It covers the latest 30 start dates for which day 14 has ended. More recent first recorded check-ins appear separately.
 
-The report requires the `get_first_visit_returns` migration. It reads stored check-ins and excludes cancelled classes. Missing history or missed scans can change which visit appears first. Bookings alone do not count. The report measures neither intro-offer eligibility nor purchases, and makes no attribution to email.
+A first recorded check-in can belong to a returning member. Missed scans and incomplete history can change the result. Bookings alone and cancelled classes do not count. This report does not establish intro-offer eligibility, purchases or the effect of email.
+
+One uncertain historical record can hide all counts for the studio, even outside the displayed dates. This happens when a checked-in booking for a class that has started has a missing or future check-in timestamp or an unknown class cancellation status. The report requires migration `00058_first_visit_returns.sql` before the interface can display results.
 
 ## Writing rules for docs and copy
 

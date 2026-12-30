@@ -21,7 +21,7 @@ BEGIN
 
   -- Use the class date, even when the door scan was before local midnight.
   -- Day 14 must have ended. Look back through all available history before
-  -- restricting first visits to the most recent 30 fully observed start dates.
+  -- selecting first recorded check-ins with 14 elapsed days of follow-up.
   RETURN QUERY
   WITH visits AS (
     SELECT b.profile_id, (o.starts_at AT TIME ZONE zone_name)::date AS day,

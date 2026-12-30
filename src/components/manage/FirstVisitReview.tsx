@@ -10,13 +10,13 @@ const calendar = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZon
 function Results({ report }: { report: FirstVisitReturns }) {
   const { first_visits: total, returned, pending, cohort_start, cohort_end } = report;
   if (total == null || pending == null || (total > 0 && returned == null)) {
-    return <p>Incomplete check-in records. Return counts are unavailable.</p>;
+    return <p>Incomplete check-in records. Even one uncertain past check-in can hide all counts.</p>;
   }
 
   return (
     <>
       <p className="text-sm text-muted-foreground">
-        First recorded class · {calendar.format(new Date(cohort_start))} – {calendar.format(new Date(cohort_end))}
+        Class dates · {calendar.format(new Date(cohort_start))} – {calendar.format(new Date(cohort_end))}
       </p>
       {total > 0 ? (
         <p>
@@ -26,7 +26,7 @@ function Results({ report }: { report: FirstVisitReturns }) {
       ) : (
         <p>No first check-ins recorded for these dates. A return rate isn’t available.</p>
       )}
-      <p className="text-sm">First visits still within the 14-day window: {pending}</p>
+      <p className="text-sm">{pending} still within the 14-day window</p>
     </>
   );
 }
@@ -45,7 +45,7 @@ export function FirstVisitReview({ studioId, profileId }: { studioId: string; pr
   return (
     <Card role="region" aria-labelledby="return-heading">
       <CardHeader className="pb-2">
-        <h2 id="return-heading" className="text-xl font-semibold">First-visit returns</h2>
+        <h2 id="return-heading" className="text-xl font-semibold">Returns after a first recorded check-in</h2>
       </CardHeader>
       <CardContent className="space-y-3">
         {query.isLoading ? <p role="status">Loading check-ins…</p> : query.isError || !query.data ? (
@@ -55,8 +55,8 @@ export function FirstVisitReview({ studioId, profileId }: { studioId: string; pr
           </div>
         ) : <Results report={query.data} />}
         <p className="border-t pt-3 text-sm text-muted-foreground">
-          Each profile counts once, using class dates in studio time. Only recorded check-ins count.
-          Missing scans can change the result. This report doesn’t measure purchases or email impact.
+          Each profile counts once by studio-local class date. A first recorded check-in can belong to a returning member.
+          Missed scans or missing history can change the result. This report doesn’t measure purchases or email impact.
         </p>
       </CardContent>
     </Card>
