@@ -1,9 +1,10 @@
 {
   "generated_on": "2026-11-11",
-  "total_public": 520,
-  "active": 513,
+  "total_public": 432,
+  "active": 425,
   "archived": 7,
-  "with_software": 139,
+  "with_software": 137,
+  "chain_locations_not_listed": 89,
   "markets": [
     {
       "market": "austin",

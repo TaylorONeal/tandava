@@ -2,8 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compileSignatures, detectSoftware, matchUrl } from "./detect.mjs";
-import { inferStyles, isStudioCandidate, statusOf, normalizePhone, instagramHandle, describe, businessType } from "./normalize.mjs";
-import { recordFromElement, dedupe, carryAll, carryHistory, recordFromSeed, toPublic, applySiteCheck, sameStudio } from "./build-studios.mjs";
+import { inferStyles, isStudioCandidate, statusOf, normalizePhone, instagramHandle, describe, businessType, baseDomain, hostOf } from "./normalize.mjs";
+import { recordFromElement, dedupe, carryAll, carryHistory, recordFromSeed, toPublic, applySiteCheck, sameStudio, chainOf, chainListing, isPublic } from "./build-studios.mjs";
 import { robotsAllows, vendorCandidates, checkSite } from "./site-check.mjs";
 import { freshEnough } from "./osm-pull.mjs";
 import { linkMap, prune } from "./where-yoga-links.mjs";
@@ -253,4 +253,48 @@ test("whereyoga.com links in the repo point at studios we show", () => {
     assert.ok(slugs.has(slug), slug);
     assert.match(path, /^\/listing\/[a-z0-9-]+\/$/);
   }
+});
+
+test("brands at the location threshold are kept but not listed; sponsored and exempt brands are shown", () => {
+  const chains = {
+    min_locations: 6,
+    brands: [
+      { id: "big-pilates", name: "Big Pilates", match: { domains: ["bigpilates.com"], names: ["Big Pilates"] }, locations: 900, listing: "hidden" },
+      { id: "flow-local", name: "Flow Local", markets: ["austin"], locations: 12, listing: "hidden" },
+      { id: "swan", name: "Swan Yoga", locations: 10, listing: "exempt" },
+      { id: "paid-yoga", name: "Paid Yoga", locations: 40, listing: "sponsored" },
+      { id: "small", name: "Small Yoga", locations: 5, listing: "hidden" },
+    ],
+  };
+  const rec = (name, extra = {}) => ({ name, brand: null, market: "austin", links: { website_domain: null }, review_state: "published", status: "open", business_type: "yoga_studio", ...extra });
+  // Domain, brand tag and name prefix all match; a name-only match respects markets.
+  assert.equal(chainOf(rec("Totally Different", { links: { website_domain: "bigpilates.com" } }), chains)?.id, "big-pilates");
+  assert.equal(chainOf(rec("Studio X", { brand: "Big Pilates" }), chains)?.id, "big-pilates");
+  assert.equal(chainOf(rec("Big Pilates Downtown"), chains)?.id, "big-pilates");
+  assert.equal(chainOf(rec("Flow Local", { market: "seattle" }), chains), null);
+  assert.equal(chainOf(rec("Neighborhood Yoga"), chains), null);
+  // Listing state and the public filter.
+  const hidden = { ...rec("Big Pilates"), ...chainListing(rec("Big Pilates"), chains) };
+  assert.deepEqual([hidden.chain, hidden.listing], ["big-pilates", "hidden"]);
+  assert.equal(isPublic(hidden), false);
+  const exempt = { ...rec("Swan Yoga"), ...chainListing(rec("Swan Yoga"), chains) };
+  assert.equal(isPublic(exempt), true);
+  const sponsored = { ...rec("Paid Yoga"), ...chainListing(rec("Paid Yoga"), chains) };
+  assert.equal(isPublic(sponsored), true);
+  // Below the threshold the entry has no effect.
+  assert.deepEqual(chainListing(rec("Small Yoga"), chains), { chain: null, listing: null });
+  // Only a sponsored listing carries the label into the public record.
+  const el1 = recordFromElement(el(91, { name: "Paid Yoga" }), ctx);
+  assert.equal(toPublic({ ...el1, listing: "sponsored" }, {}).sponsored, true);
+  assert.equal(toPublic({ ...el1, listing: "exempt" }, {}).sponsored, undefined);
+});
+
+test("no studio of a hidden chain is in the public file", () => {
+  const chains = read("../../data/directory/chains.json");
+  const pub = read("../../src/data/directory/studios.public.json");
+  const shown = pub.filter((s) => {
+    const { listing } = chainListing({ ...s, market: null, links: { website_domain: baseDomain(hostOf(s.links.website)) } }, chains);
+    return listing === "hidden";
+  });
+  assert.deepEqual(shown.map((s) => s.slug), []);
 });

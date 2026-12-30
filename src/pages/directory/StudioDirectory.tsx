@@ -179,6 +179,7 @@ function StudioRow({ s }: { s: DirectoryStudio }) {
             </span>
             {!s.is_active && <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold">{STATUS_LABEL[s.status]}</span>}
             {s.status === "temporarily_closed" && <span className="rounded-full bg-lime px-2 py-0.5 text-xs font-semibold">Temporarily closed</span>}
+            {s.sponsored && <span className="rounded-full border border-ink/30 px-2 py-0.5 text-xs font-semibold">Sponsored</span>}
           </span>
           {(tags.length > 0 || sw) && (
             <span className="mt-1.5 block text-xs text-ink/60">

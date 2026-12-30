@@ -1,0 +1,262 @@
+{
+ "note": "Brands with more open locations anywhere than min_locations allows. Their studios stay in data/directory/studios.json and are left out of the public file. listing: \"hidden\" (default), \"exempt\" (shown as a normal listing) or \"sponsored\" (shown with a Sponsored label). Record the location count, the page it came from and the date checked; recheck when a count is close to the line. Name matches can be limited to markets so a same-named studio elsewhere is not caught.",
+ "min_locations": 6,
+ "brands": [
+  {
+   "id": "club-pilates",
+   "name": "Club Pilates",
+   "match": {
+    "domains": [
+     "clubpilates.com"
+    ],
+    "names": [
+     "Club Pilates"
+    ]
+   },
+   "locations": 1500,
+   "source": "https://athletechnews.com/club-pilates-tops-1500-studios-leaning-into-international-growth/",
+   "source_as_of": "2026-08-06",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "corepower-yoga",
+   "name": "CorePower Yoga",
+   "match": {
+    "domains": [
+     "corepoweryoga.com"
+    ],
+    "names": [
+     "CorePower Yoga"
+    ]
+   },
+   "locations": 220,
+   "source": "https://en.wikipedia.org/wiki/CorePower_Yoga",
+   "source_as_of": "2024",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "solidcore",
+   "name": "Solidcore",
+   "match": {
+    "domains": [
+     "solidcore.co"
+    ],
+    "names": [
+     "Solidcore"
+    ]
+   },
+   "locations": 165,
+   "source": "https://www.businesswire.com/news/home/20260413255271/en",
+   "source_as_of": "2026-04-13",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "yogasix",
+   "name": "YogaSix",
+   "match": {
+    "domains": [
+     "yogasix.com"
+    ],
+    "names": [
+     "YogaSix",
+     "Yoga Six"
+    ]
+   },
+   "locations": 200,
+   "source": "https://athletechnews.com/yogasix-opens-200th-studio-amid-global-franchise-growth/",
+   "source_as_of": "2024-02",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "modo-yoga",
+   "name": "Modo Yoga",
+   "match": {
+    "domains": [
+     "modoyoga.com"
+    ],
+    "names": [
+     "Modo Yoga"
+    ]
+   },
+   "locations": 40,
+   "source": "https://modoyoga.com/about-us/",
+   "source_as_of": "2026",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "y7-studio",
+   "name": "Y7 Studio",
+   "match": {
+    "domains": [
+     "y7-studio.com"
+    ],
+    "names": [
+     "Y7 Studio",
+     "Y7"
+    ]
+   },
+   "locations": 9,
+   "source": "https://insider.fitt.co/fitlab-y7-studio-acquisition/",
+   "source_as_of": "2025-02-04",
+   "checked_on": "2026-12-30",
+   "listing": "hidden",
+   "markets": [
+    "new-york"
+   ]
+  },
+  {
+   "id": "jetset-pilates",
+   "name": "Jetset Pilates",
+   "match": {
+    "domains": [
+     "jetsetpilates.com"
+    ],
+    "names": [
+     "Jetset Pilates",
+     "Jetset Modern Pilates"
+    ]
+   },
+   "locations": 100,
+   "source": "https://www.franchising.com/news/20261125_jetset_pilates_celebrates_defining_milestone_with_100_studios_open.html",
+   "source_as_of": "2026-11-25",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "studio-pilates",
+   "name": "Studio Pilates",
+   "match": {
+    "domains": [
+     "studiopilates.com"
+    ],
+    "names": []
+   },
+   "locations": 100,
+   "source": "https://athletechnews.com/studio-pilates-grows-us-footprint-hits-100-global-locations/",
+   "source_as_of": "2024-04",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "absolute",
+   "name": "Absolute",
+   "match": {
+    "domains": [
+     "absoluteboutiquefitness.com"
+    ],
+    "names": [
+     "Absolute Studio",
+     "Absolute You"
+    ]
+   },
+   "locations": 16,
+   "source": "https://ridehighmagazine.com/absolute-evolution/",
+   "source_as_of": "2026-05-13",
+   "checked_on": "2026-12-30",
+   "listing": "hidden",
+   "markets": [
+    "bangkok"
+   ]
+  },
+  {
+   "id": "bodyrok",
+   "name": "BodyRok",
+   "match": {
+    "domains": [
+     "bodyrok.com"
+    ],
+    "names": [
+     "BodyRok"
+    ]
+   },
+   "locations": 100,
+   "source": "https://athletechnews.com/bodyrok-hits-100-pilates-studios-top-global-boutique-fitness-brand/",
+   "source_as_of": "2026-07-31",
+   "checked_on": "2026-12-30",
+   "listing": "hidden"
+  },
+  {
+   "id": "new-york-pilates",
+   "name": "New York Pilates",
+   "match": {
+    "domains": [
+     "newyorkpilates.com"
+    ],
+    "names": [
+     "New York Pilates"
+    ]
+   },
+   "locations": 9,
+   "source": "https://newyorkpilates.com",
+   "source_as_of": "2026-12-30",
+   "checked_on": "2026-12-30",
+   "listing": "hidden",
+   "markets": [
+    "new-york"
+   ],
+   "note": "9 open, 4 more listed as coming soon."
+  },
+  {
+   "id": "heatwise",
+   "name": "Heatwise",
+   "match": {
+    "domains": [
+     "heatwise-studio.com"
+    ],
+    "names": [
+     "Heatwise"
+    ]
+   },
+   "locations": 6,
+   "source": "https://heatwise-studio.com",
+   "source_as_of": "2026-12-30",
+   "checked_on": "2026-12-30",
+   "listing": "hidden",
+   "note": "At the line: 6 locations on its own site."
+  },
+  {
+   "id": "flow-yoga-tx",
+   "name": "Flow Yoga",
+   "match": {
+    "domains": [
+     "flowyogatx.com",
+     "3rdeyemeditationlounge.com"
+    ],
+    "names": [
+     "Flow Yoga"
+    ]
+   },
+   "locations": 6,
+   "source": "https://flowyogatx.com",
+   "source_as_of": "2026-12-30",
+   "checked_on": "2026-12-30",
+   "listing": "hidden",
+   "markets": [
+    "austin"
+   ],
+   "note": "At the line: 6 on its own site, one of them the Third Eye location."
+  },
+  {
+   "id": "black-swan-yoga",
+   "name": "Black Swan Yoga",
+   "match": {
+    "domains": [
+     "blackswanyoga.com"
+    ],
+    "names": [
+     "Black Swan Yoga"
+    ]
+   },
+   "locations": 21,
+   "source": "https://blackswanyoga.com",
+   "source_as_of": "2026-12-30",
+   "checked_on": "2026-12-30",
+   "listing": "exempt"
+  }
+ ]
+}

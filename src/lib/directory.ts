@@ -56,6 +56,8 @@ export interface DirectoryStudio {
   map_ref: string | null;
   last_refreshed_at: string;
   last_verified_at: string | null;
+  /** Present and true on a listing shown with a Sponsored label. */
+  sponsored?: boolean;
 }
 
 export interface StyleDef {
