@@ -55,6 +55,7 @@ Quick reference for all features, their status, and locations in the codebase.
 | Off-site privates (client address, travel) and private events (corporate, parties, room rental, quotes, invoices) | Planned | - | `events` (reused) | PRD-025 |
 | Help content, landing FAQ, info icons (one source) | Built | `/` FAQ, `HelpTip` | `src/content/help.ts` | docs/HELP-AND-FAQ.md |
 | Attribution + consent + ad-measurement tables (visitor ids, click ids, conversions with event ids, consent per purpose, ad connections, delivery outbox) | Schema (00024); capture, conversions, consent and reports built in 00035, not deployed | - | `profile_visitors`, `conversion_events`, `consent_records`, `ad_integrations`, `conversion_deliveries` | PRD-024, PRD-027 |
+| Returns after a first recorded check-in | Built | `/manage/automations` (owners and admins) | `get_first_visit_returns` | PRD-027 |
 | Lifecycle automation (3 emails built: guest to member, first visit, lapsed; `/manage/automations`), measured ads (Meta CAPI, Google Data Manager), switching from other systems | Automations built, not deployed; ads and migration planned | `/manage/automations` | 00008 campaigns, 00005 import | PRD-027 |
 
 ### Members & Students
