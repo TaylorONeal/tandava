@@ -208,6 +208,7 @@ Quick reference for all features, their status, and locations in the codebase.
 
 | Feature | Status | UI Location | Schema | PRD |
 |---------|--------|-------------|--------|-----|
+| Capacity review | Built | `/manage` (owners and admins) | `class_occurrences`, `bookings` | - |
 | Analytics hub | UI Only | `/manage/analytics` | - | - |
 | Member analytics | UI Only | `/manage/analytics/members` | - | - |
 | Sales analytics | UI Only | `/manage/analytics/sales` | - | - |

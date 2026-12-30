@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Tag, Share2, Settings, Code2, Workflow, ScanLine } from 'lucide-react';
 import { canScanPasses } from '@/lib/native/scanner';
 import { useAuth } from '@/contexts/AuthContext';
+import { CapacityReview } from '@/components/manage/CapacityReview';
 import { ManageLayout } from '@/components/manage/ManageLayout';
 import { Button } from '@/components/ui/button';
 import { useMyAdminStudio } from '@/hooks/useAttribution';
@@ -16,7 +17,7 @@ const actions = [
 ];
 
 export default function LiveDashboard() {
-  const { permissions } = useAuth();
+  const { permissions, profile } = useAuth();
   const { data: studio, isLoading, isError, refetch } = useMyAdminStudio();
   return (
     <ManageLayout>
@@ -52,6 +53,11 @@ export default function LiveDashboard() {
             </div>
             <Button asChild><Link to="/manage/schedule">Open schedule <ArrowRight className="ms-2 h-4 w-4" aria-hidden="true" /></Link></Button>
           </section>
+          {(profile?.role === 'owner' || profile?.role === 'admin') &&
+            (studio.staff_role === 'owner' || studio.staff_role === 'admin') &&
+            canOpenLiveStudioRoute('/manage/schedule', permissions) && (
+              <CapacityReview studioId={studio.studio_id} profileId={profile.id} />
+            )}
           <section aria-label="Studio tools" className="grid gap-3 sm:grid-cols-2">
             {actions.filter(action => canOpenLiveStudioRoute(action.href, permissions)).map(({ href, title, detail, icon: Icon }) => (
               <Link key={href} to={href} className="group flex gap-4 rounded-xl border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
