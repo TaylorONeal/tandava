@@ -206,6 +206,24 @@ export function placeLine(s: DirectoryStudio): string {
   return [a.area, a.locality, region, a.country_code === "US" ? null : a.country_name].filter(Boolean).join(", ");
 }
 
+/**
+ * Studios in the list that share a name and city with another listing (chain
+ * locations such as Club Pilates or CorePower), keyed by slug. Their cards add
+ * the street so two "Club Pilates, New York, NY" rows can be told apart.
+ */
+export function sharedNameSlugs(studios: DirectoryStudio[]): Set<string> {
+  const key = (s: DirectoryStudio) => `${norm(s.name)}|${norm(s.address.locality)}|${norm(s.address.area)}`;
+  const counts = new Map<string, number>();
+  for (const s of studios) counts.set(key(s), (counts.get(key(s)) ?? 0) + 1);
+  return new Set(studios.filter((s) => (counts.get(key(s)) ?? 0) > 1).map((s) => s.slug));
+}
+
+/** The place line for a list card: the street is added only when the name is shared and streets are shown. */
+export function cardPlaceLine(s: DirectoryStudio, shared: Set<string>, showStreet: boolean): string {
+  const place = placeLine(s);
+  return showStreet && shared.has(s.slug) && s.address.street ? `${place} · ${s.address.street}` : place;
+}
+
 export function formatRefreshed(iso: string): string {
   return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }

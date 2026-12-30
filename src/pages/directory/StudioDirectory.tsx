@@ -20,10 +20,11 @@ import display from "@/data/directory/display.json";
 import {
   type DirectoryFilters,
   type DirectoryStudio,
+  cardPlaceLine,
   facets,
   filterStudios,
   formatRefreshed,
-  placeLine,
+  sharedNameSlugs,
   softwareLine,
   STATUS_LABEL,
   styleFacet,
@@ -33,6 +34,7 @@ import {
 import { DirectoryNotice } from "./DirectoryNotice";
 
 const STUDIOS = studiosData as DirectoryStudio[];
+const SHARED_NAMES = sharedNameSlugs(STUDIOS);
 const PAGE = 60;
 const KEYS = ["q", "country", "region", "city", "style", "software", "show"] as const;
 const INDEXABLE = import.meta.env.VITE_DIRECTORY_INDEXABLE === "true";
@@ -173,7 +175,7 @@ function StudioRow({ s }: { s: DirectoryStudio }) {
           <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink/70">
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5" aria-hidden />
-              {placeLine(s)}
+              {cardPlaceLine(s, SHARED_NAMES, display.show_street_address)}
             </span>
             {!s.is_active && <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-semibold">{STATUS_LABEL[s.status]}</span>}
             {s.status === "temporarily_closed" && <span className="rounded-full bg-lime px-2 py-0.5 text-xs font-semibold">Temporarily closed</span>}
