@@ -22,8 +22,8 @@
  *     key is the platform key; charge directly with no transfer.
  *
  * Return URLs are restricted to APP_URL and its subdomains (see _shared/urls.ts).
- * Every session is created with an idempotency key so a double click or a
- * retry reuses the same Checkout Session instead of opening a second one.
+ * A buyer has one open Checkout Session per item: a double click, a retry or a
+ * second device reuses it until it ends (see attempts.ts, table checkout_attempts).
  *
  * Deploy: supabase functions deploy stripe-checkout
  * Secrets:
@@ -35,6 +35,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import Stripe from "https://esm.sh/stripe@14?target=deno";
 import { safeReturnUrl } from "../_shared/urls.ts";
+import { openCheckout, type CheckoutItem } from "./attempts.ts";
 
 const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
   apiVersion: "2024-06-20",
@@ -131,10 +132,15 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
     `${appUrl}/schedule?checkout=cancelled`,
     appUrl,
   );
-  // Same buyer + same item within a minute = same Checkout Session.
-  const idem = (target: string) => ({
-    idempotencyKey: `${nativePurchase ? `native:${payload.nativeApp === "studio" ? "studio" : "member"}:` : ""}${profileId}:${type}:${target}:${Math.floor(Date.now() / 60000)}`,
-  });
+  const respond = async (want: Omit<CheckoutItem, "profileId">): Promise<Response> => {
+    const result = await openCheckout(db, stripe, { ...want, profileId });
+    if ("url" in result) return json({ url: result.url });
+    return json({
+      error: result.conflict === "bought"
+        ? "You already have this. Check your account."
+        : "Your payment is being confirmed. Check your account before paying again.",
+    }, 409);
+  };
 
   try {
     // Resolve studio + Stripe Connect routing once we know the studio id.
@@ -206,19 +212,18 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
       if (occ.is_cancelled) return json({ error: "Class is cancelled" }, 409);
 
       // Prevent a duplicate booking. Past cancelled rows are allowed (a student may re-book).
-      const { data: existing, error: bookingError } = await db
-        .from("bookings")
-        .select("id")
-        .eq("class_occurrence_id", occurrenceId)
-        .eq("profile_id", profileId)
-        .not("status", "in", "(cancelled,late_cancel)")
-        .limit(1);
-      if (bookingError || !Array.isArray(existing)) {
-        return json({ error: "Could not verify your booking. Please try again." }, 503);
-      }
-      if (existing.length > 0) {
-        return json({ error: "You are already booked for this class" }, 409);
-      }
+      const alreadyBooked = async () => {
+        const { data: existing, error: bookingError } = await db
+          .from("bookings")
+          .select("id")
+          .eq("class_occurrence_id", occurrenceId)
+          .eq("profile_id", profileId)
+          .not("status", "in", "(cancelled,late_cancel)")
+          .limit(1);
+        if (bookingError || !Array.isArray(existing)) throw new Error("Could not verify bookings");
+        return existing.length > 0;
+      };
+      if (await alreadyBooked()) return json({ error: "You are already booked for this class" }, 409);
 
       const { data: offering } = await db
         .from("offerings")
@@ -243,7 +248,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
         return json({ error: "Could not reserve a seat. Please try again." }, 503);
       }
 
-      const session = await stripe.checkout.sessions.create({
+      return await respond({ studioId: occ.studio_id as string, item: `drop_in:${occurrenceId}`, params: {
         // Stripe requires >= 30 minutes; the 35 minute hold outlives the session by design.
         expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
         mode: "payment",
@@ -279,9 +284,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
               },
             }
           : {}),
-      }, idem(occurrenceId));
-
-      return json({ url: session.url });
+      }, alreadyBought: alreadyBooked });
     }
 
     if (type === "membership") {
@@ -298,10 +301,25 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
       // Owners turn plans off in Classes and pricing; a stale page must not sell one.
       if (mt.is_active === false) return json({ error: "This membership is no longer on sale" }, 409);
 
+      // One subscription per plan: a second one would bill the same member twice.
+      const alreadyMember = async () => {
+        const { data: held, error: heldError } = await db
+          .from("memberships")
+          .select("id")
+          .eq("profile_id", profileId)
+          .eq("membership_type_id", membershipTypeId)
+          .not("stripe_subscription_id", "is", null)
+          .in("status", ["active", "past_due", "paused"])
+          .limit(1);
+        if (heldError || !Array.isArray(held)) throw new Error("Could not verify memberships");
+        return held.length > 0;
+      };
+      if (await alreadyMember()) return json({ error: "You already have this membership. Manage it from your account." }, 409);
+
       const { currency, connected } = await connectFor(mt.studio_id as string);
       const recurring = recurringFor(mt.billing_cycle as string);
 
-      const session = await stripe.checkout.sessions.create({
+      return await respond({ studioId: mt.studio_id as string, item: `membership:${membershipTypeId}`, params: {
         mode: "subscription",
         line_items: [
           {
@@ -348,9 +366,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
           studio_id: mt.studio_id as string,
           ...(await attributionFor(mt.studio_id as string)),
         },
-      }, idem(membershipTypeId));
-
-      return json({ url: session.url });
+      }, alreadyBought: alreadyMember });
     }
 
     if (type === "class_pack") {
@@ -369,7 +385,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
       const { currency, connected } = await connectFor(pt.studio_id as string);
       const amount = pt.price_cents as number;
 
-      const session = await stripe.checkout.sessions.create({
+      return await respond({ studioId: pt.studio_id as string, item: `class_pack:${classPackTypeId}`, params: {
         mode: "payment",
         line_items: [
           {
@@ -408,9 +424,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
               },
             }
           : {}),
-      }, idem(classPackTypeId));
-
-      return json({ url: session.url });
+      } });
     }
 
     if (type === "workshop") {
@@ -445,15 +459,17 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
       }
 
       // Already registered?
-      const { data: existingReg } = await db
-        .from("event_registrations")
-        .select("id, status")
-        .eq("event_id", eventId)
-        .eq("profile_id", profileId)
-        .maybeSingle();
-      if (existingReg && existingReg.status !== "cancelled") {
-        return json({ error: "You are already registered for this event" }, 409);
-      }
+      const alreadyRegistered = async () => {
+        const { data: existingReg, error: regError } = await db
+          .from("event_registrations")
+          .select("id, status")
+          .eq("event_id", eventId)
+          .eq("profile_id", profileId)
+          .maybeSingle();
+        if (regError) throw new Error("Could not verify registrations");
+        return Boolean(existingReg && existingReg.status !== "cancelled");
+      };
+      if (await alreadyRegistered()) return json({ error: "You are already registered for this event" }, 409);
 
       // Optional tier.
       let tier: { price_cents: number; member_price_cents: number | null } | null = null;
@@ -498,7 +514,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
 
       const { currency, connected } = await connectFor(ev.studio_id as string);
 
-      const session = await stripe.checkout.sessions.create({
+      return await respond({ studioId: ev.studio_id as string, item: `workshop:${eventId}`, params: {
         mode: "payment",
         line_items: [
           {
@@ -534,9 +550,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
               },
             }
           : {}),
-      }, idem(`${eventId}:${tierId ?? ""}:${paymentOption}`));
-
-      return json({ url: session.url });
+      }, alreadyBought: alreadyRegistered });
     }
 
     return json({ error: `Unknown checkout type: ${type}` }, 400);

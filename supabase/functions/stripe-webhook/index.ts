@@ -11,9 +11,13 @@
  *   refund.updated, refund.failed, charge.refund.updated
  *     (failed/canceled class-cancel refund)              -> reopen_failed_refund
  *   invoice.paid (cycle renewals)                        -> renew_membership_cycle
- *   account.updated (Connect)                            -> set_studio_charges_enabled
- *   customer.subscription.updated / .deleted, invoice.payment_failed
- *                                                        -> membership status sync
+ *   account.updated (Connect)                            -> sync_stripe_account
+ *   customer.subscription.updated / .deleted, invoice.payment_failed,
+ *   and after a membership checkout or renewal           -> sync_stripe_subscription
+ *
+ * The two syncs store what Stripe reports now, not what the event carried, with the
+ * time it was read. The database refuses a state older than the one it holds
+ * (migration 00059), so delivery order does not matter.
  *
  * Contract with Stripe:
  *   - bad signature            -> 400 (Stripe will not retry a forged call)
@@ -127,6 +131,54 @@ async function otherAppEvent(event: Stripe.Event): Promise<boolean> {
   }
 }
 
+const toIso = (seconds: number | null | undefined) => (seconds ? new Date(seconds * 1000).toISOString() : null);
+
+/**
+ * Store a subscription's status and dates as Stripe has them now. The event's own
+ * copy, dated by the event, is used only for a subscription Stripe does not know
+ * (a signed test event). Other errors throw, so Stripe retries.
+ */
+async function syncSubscription(id: string, event: Stripe.Event) {
+  let observedAt = new Date().toISOString(); // before the read: the state is at least this fresh
+  let sub: Stripe.Subscription;
+  try {
+    sub = await stripe.subscriptions.retrieve(id);
+  } catch (err) {
+    if ((err as { code?: string }).code !== "resource_missing") throw err;
+    const snapshot = event.data.object as Stripe.Subscription;
+    if (snapshot.object !== "subscription") return { status: "unknown subscription" };
+    sub = snapshot;
+    observedAt = toIso(event.created)!;
+  }
+  return rpc("sync_stripe_subscription", {
+    p_subscription_id: id,
+    p_status: sub.status,
+    p_period_start: toIso(sub.current_period_start),
+    p_period_end: toIso(sub.current_period_end),
+    p_cancelled_at: toIso(sub.canceled_at),
+    p_observed_at: observedAt,
+  });
+}
+
+/** Store a connected account's payment status, with the same rules as syncSubscription. */
+async function syncAccount(snapshot: Stripe.Account, event: Stripe.Event) {
+  let observedAt = new Date().toISOString();
+  let account = snapshot;
+  try {
+    account = await stripe.accounts.retrieve(snapshot.id);
+  } catch (err) {
+    // account_invalid: the account does not exist, or is no longer connected to us.
+    if (!["resource_missing", "account_invalid"].includes((err as { code?: string }).code ?? "")) throw err;
+    observedAt = toIso(event.created)!;
+  }
+  return rpc("sync_stripe_account", {
+    p_account_id: snapshot.id,
+    p_charges_enabled: account.charges_enabled,
+    p_details_submitted: account.details_submitted,
+    p_observed_at: observedAt,
+  });
+}
+
 async function rpc(name: string, args: Record<string, unknown>) {
   const { data, error } = await supabase.rpc(name, args);
   if (error) throw new Error(`${name}: ${error.message}`);
@@ -185,6 +237,11 @@ async function handle(event: Stripe.Event) {
         p_event_type: event.type,
         p_session: session,
       });
+      // The subscription's own status and period, so a trial ends when Stripe says it
+      // does. Also on duplicates: a retry after a failure here must still finish it.
+      if (session.metadata?.type === "membership" && session.subscription) {
+        await syncSubscription(session.subscription as string, event);
+      }
       // Runs on duplicates too (a no-op once recorded). The signed event time is
       // when the checkout completed; a late delivery must not move the conversion.
       await rpc("record_checkout_conversion", {
@@ -280,63 +337,24 @@ async function handle(event: Stripe.Event) {
         // Keys the conversion to the renewal's transaction so refunds net out.
         p_payment_intent: (invoice.payment_intent as string) ?? null,
       });
+      await syncSubscription(invoice.subscription as string, event);
       return renewed;
     }
 
     case "account.updated": {
       const account = event.data.object as Stripe.Account;
       if (event.account && account.id !== event.account) return { status: "ignored", reason: "account mismatch" };
-      return rpc("set_studio_charges_enabled", {
-        p_account_id: account.id,
-        p_charges_enabled: account.charges_enabled,
-        p_details_submitted: account.details_submitted,
-      });
+      return syncAccount(account, event);
     }
 
-    case "customer.subscription.updated": {
-      const sub = event.data.object as Stripe.Subscription;
-      // Stripe subscription status -> membership_status enum.
-      const statusMap: Record<string, string> = {
-        active: "active",
-        trialing: "active",
-        past_due: "past_due",
-        unpaid: "past_due",
-        incomplete: "past_due",
-        incomplete_expired: "expired",
-        canceled: "cancelled",
-        paused: "paused",
-      };
-      const { error } = await supabase
-        .from("memberships")
-        .update({
-          status: statusMap[sub.status] || "active",
-          current_period_start: new Date(sub.current_period_start * 1000).toISOString(),
-          current_period_end: new Date(sub.current_period_end * 1000).toISOString(),
-        })
-        .eq("stripe_subscription_id", sub.id);
-      if (error) throw new Error(`subscription.updated: ${error.message}`);
-      return { status: "synced" };
-    }
-
-    case "customer.subscription.deleted": {
-      const sub = event.data.object as Stripe.Subscription;
-      const { error } = await supabase
-        .from("memberships")
-        .update({ status: "cancelled", cancelled_at: new Date().toISOString() })
-        .eq("stripe_subscription_id", sub.id);
-      if (error) throw new Error(`subscription.deleted: ${error.message}`);
-      return { status: "cancelled" };
-    }
+    case "customer.subscription.updated":
+    case "customer.subscription.deleted":
+      return syncSubscription((event.data.object as Stripe.Subscription).id, event);
 
     case "invoice.payment_failed": {
       const invoice = event.data.object as Stripe.Invoice;
       if (!invoice.subscription) return { status: "no subscription" };
-      const { error } = await supabase
-        .from("memberships")
-        .update({ status: "past_due" })
-        .eq("stripe_subscription_id", invoice.subscription as string);
-      if (error) throw new Error(`payment_failed: ${error.message}`);
-      return { status: "past_due" };
+      return syncSubscription(invoice.subscription as string, event);
     }
 
     default:

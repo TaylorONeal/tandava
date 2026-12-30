@@ -118,15 +118,31 @@ checkout.session.completed
   ├── type=membership  → upsert membership record
   └── type=class_pack  → insert membership with classes_remaining
 
-customer.subscription.updated
-  └── sync status (active/past_due/cancelled/trialing/paused)
+customer.subscription.updated / .deleted, invoice.payment_failed
+  └── read the subscription from Stripe, store its status and period
 
-customer.subscription.deleted
-  └── mark membership as "cancelled"
+invoice.paid (renewal)
+  └── record the payment, start the new cycle, then the same subscription read
 
-invoice.payment_failed
-  └── mark membership as "past_due"
+account.updated
+  └── read the account from Stripe, store whether it can take payments
 ```
+
+Events can arrive late or out of order. The webhook stores what Stripe reports
+now, with the time it was read, and the database refuses a state older than the
+one it holds. A status Tandava does not know leaves the membership unchanged and
+logs a warning. If `STRIPE_SECRET_KEY` is a restricted key, it also needs read
+access to Subscriptions and connected accounts.
+
+## One open checkout per buyer and item
+
+`checkout_attempts` holds one row per buyer and item while a Checkout Session is
+open. Asking again returns the same link until the session is paid, expires, or
+the price changes. Server functions are the only readers and writers.
+
+Deploy order: apply migration 00059, deploy `stripe-webhook`, deploy
+`stripe-checkout` and `native-checkout` together, then the web app. The earlier
+functions keep working on the new schema; the new functions need the migration.
 
 ## Testing
 

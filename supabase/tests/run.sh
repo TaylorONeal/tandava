@@ -20,7 +20,7 @@ cleanup() { q -c "$CLEAN" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 failed=0
-for f in 005_api_privileges 006_legacy_acl 007_private_projections 010_isolation 015_baseline 016_studio_settings 017_schedule_generation 018_page_live 019_my_bookings 020_discover 021_function_hardening 022_catalog_edits 023_class_cancel 024_teacher_attendance 025_account_deletion 026_deletion_review 027_deletion_execution 028_purchase_scope 029_scan_check_in 030_booking 031_team_audit 032_stripe_guard 035_booking_integrity 037_book_auto 038_seat_holds 039_guest_waitlist_payment 060_payments; do
+for f in 005_api_privileges 006_legacy_acl 007_private_projections 010_isolation 015_baseline 016_studio_settings 017_schedule_generation 018_page_live 019_my_bookings 020_discover 021_function_hardening 022_catalog_edits 023_class_cancel 024_teacher_attendance 025_account_deletion 026_deletion_review 027_deletion_execution 028_purchase_scope 029_scan_check_in 030_booking 031_team_audit 032_stripe_guard 035_booking_integrity 037_book_auto 038_seat_holds 039_guest_waitlist_payment 060_payments 061_billing_order; do
   echo "== $f"
   cleanup
   q -f fixtures.sql >/dev/null || { echo "fixtures failed"; exit 2; }
@@ -56,6 +56,18 @@ wait $pid
 left=$(q -t -A -c "SELECT classes_remaining FROM class_packs WHERE id = 'aaaaaaaa-5000-0000-0000-0000000000a1'")
 held=$(q -t -A -c "SELECT count(*) FROM bookings WHERE profile_id = 'a1000000-0000-0000-0000-0000000000a1' AND status = 'confirmed'")
 if [ "$left" = "0" ] && [ "$held" = "1" ]; then echo "PASS BOOK-15  one credit buys exactly one class (pack 0, 1 confirmed)"; else echo "FAIL BOOK-15  pack=$left confirmed=$held"; failed=1; fi
+
+echo "== 062_checkout_race (two simultaneous checkouts, one buyer, one item)"
+cleanup
+q -f fixtures.sql >/dev/null || { echo "fixtures failed"; exit 2; }
+open_checkout="BEGIN; SET LOCAL ROLE service_role; INSERT INTO checkout_attempts (profile_id, studio_id, item_key, terms, params) VALUES ('a1000000-0000-0000-0000-0000000000a1', 'aaaaaaaa-0000-0000-0000-000000000001', 'class_pack:race', 'terms', '{}')"
+( q -c "$open_checkout; SELECT pg_sleep(1); COMMIT;" >/dev/null 2>&1; echo "first rc=$?" ) &
+pid=$!
+sleep 0.3
+second=$(q -c "$open_checkout; COMMIT;" 2>&1)
+wait $pid
+rows=$(q -t -A -c "SELECT count(*) FROM checkout_attempts WHERE item_key = 'class_pack:race'")
+if [ "$rows" = "1" ] && [[ "$second" == *"duplicate key"* ]]; then echo "PASS PAY-20  simultaneous checkouts share one attempt"; else echo "FAIL PAY-20  attempts=$rows second=$second"; failed=1; fi
 
 echo "== 080_deletion_cutoff_race (exclusive worker versus stale JWT write)"
 cleanup
