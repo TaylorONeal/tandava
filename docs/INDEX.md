@@ -19,6 +19,8 @@ Welcome to the Tandava documentation. This guide covers everything you need to s
 
 ## Quick Links
 
+- [Website Builder · PRD-029](prd/PRD-029-website-builder.md) — Proposed publishing choices, implementation stages and release gates. See [website hosting and licensing](HOSTED_AND_OPEN_SOURCE.md#website-builder-and-hosting).
+
 - [Release acceptance](testing/RELEASE-RISK-PLAN.md) — Candidate-specific checks for Member and Studio, including physical purchases, native returns and live Studio/import recovery
 - [Reviewer walkthrough](app-store/REVIEWER-WALKTHROUGH.md) — Real-account journeys and review setup
 - [Data API permissions](security/data-api-permissions.md) — Restricted access rollout, staff email boundaries and verification
@@ -122,7 +124,7 @@ Step-by-step documentation for every key studio operation. Start with onboarding
 | [Promos & Discounts](workflows/promos-and-discounts.md) | Promo codes, intro offers, gift cards, and referral rewards |
 | [Referral Programs](workflows/referral-programs.md) | Setting up word-of-mouth growth with tracked referrals |
 | [Workshops & Events](workflows/workshops-and-events.md) | Creating workshops, trainings, retreats, and series |
-| [Landing Pages & SEO](workflows/landing-pages-and-seo.md) | Building SEO-optimized pages with conversion tracking |
+| [Landing Pages & SEO](workflows/landing-pages-and-seo.md) | Demo walkthrough with sample pages and metrics |
 
 ---
 
@@ -142,7 +144,7 @@ After that, explore the growth-focused guides as your studio settles in:
 7. **[Promos & Discounts](workflows/promos-and-discounts.md)** — Drive initial signups
 8. **[Referral Programs](workflows/referral-programs.md)** — Activate word-of-mouth
 9. **[Workshops & Events](workflows/workshops-and-events.md)** — Expand your offerings
-10. **[Landing Pages & SEO](workflows/landing-pages-and-seo.md)** — Grow your online presence
+10. **[Landing Pages & SEO](workflows/landing-pages-and-seo.md)** — Explore the demo editor
 
 ---
 
@@ -160,7 +162,7 @@ Quick reference for where to find things in the Studio Management dashboard:
 | Offerings | `/manage/offerings` | Class types, descriptions, capacity |
 | Promo Codes | `/manage/promo-codes` | Discount codes, usage tracking |
 | Financials | `/manage/financials` | Membership types, class packs, transactions |
-| Landing Pages | `/manage/landing-pages` | SEO pages, conversion tracking |
+| Landing Pages | `/manage/landing-pages` | Demo editor with sample pages. See [Website Builder requirements](prd/PRD-029-website-builder.md). |
 | Reports | `/manage/reports` | Attendance, revenue, teacher performance |
 | Import Data | `/manage/import` | CSV import with column mapping |
 | Settings | `/manage/settings` | Studio info, policies, branding, integrations |

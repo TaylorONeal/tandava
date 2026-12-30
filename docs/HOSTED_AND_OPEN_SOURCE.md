@@ -24,6 +24,28 @@ It never adds code that self-hosters can't run. If the hosted product needs a fe
 
 The name "Tandava Studio" and the store listings belong to the hosted service. A self-hosted copy of the staff app should ship under its own name and bundle ID (see the Android dev ID rule in [AGENTS.md](../AGENTS.md)). The App Store and Google Play badges in `public/badges` are Apple and Google artwork under their own terms, not the AGPL.
 
+## Website Builder and hosting
+
+The [Website Builder requirements](prd/PRD-029-website-builder.md) describe a proposal. Booking links and schedule embeds already have application routes. The landing-page editor is a demo. Managed custom domains, publishing, static export and assisted drafting are proposed capabilities.
+
+The same AGPL-3.0 feature code must be available to hosted and self-hosted operators. A studio can choose its deployment. Managed hosting may charge for infrastructure, support, domain operations and optional AI usage. Self-hosters must be able to configure equivalent services or run without optional providers.
+
+| Publish with the application | Keep private in operations |
+| --- | --- |
+| Editor, typed block schemas, themes, renderer, revision and publishing logic, exporter, widgets, public API contracts, migrations and required build, install and run scripts | Production credentials and configuration values, provider accounts, private keys, customer records, backups and unpublished studio material |
+| Generic provider adapters, domain verification and provisioning logic that form part of the covered work, configuration examples and tests | Contracts, billing records, market research, support procedures and genuinely independent service operations |
+
+A repository or service boundary does not remove required code from Corresponding Source. Keep the software usable without access to the hosted operator’s systems. Publish configuration instructions and placeholders while protecting actual operational values. Refer uncertain combined-work or third-party licensing questions to counsel before release.
+
+### Source access and exported sites
+
+The [repository license](../LICENSE) governs. These requirements apply to the proposed delivery paths.
+
+- **Network use (§13).** When running a modified version that supports remote network interaction, prominently offer every remote user free access to the Corresponding Source for the exact version they use. Provide a visible source link to a downloadable, versioned archive, including on public pages and interactive embeds. Verify the link as a signed-out visitor. A moving branch can point to different code.
+- **Source completeness (§1).** Include the preferred form for modification, required interface definitions, covered dependencies and scripts needed to generate, install, run and modify the work, subject to the license’s exclusions. Test a clean rebuild with documented substitute configuration.
+- **Studio content (§2).** Output is covered only to the extent its contents constitute a covered work. Studios must own or have permission to use and redistribute their text, images and other assets. Keep those rights distinct from the code license. Source delivery must not expose personal information, private customer media or secrets. Use replaceable sample assets for rebuilds.
+- **Distribution (§§4–6).** Inventory the covered JavaScript, templates and other code included in each export. Preserve copyright, license and modification notices and third-party terms. For covered non-source forms distributed by download, provide equivalent access to matching machine-readable Corresponding Source at no extra charge, with clear directions alongside the download. Include a source path and license materials in the ZIP. Maintain access for as long as required and supply Installation Information where §6 requires it. Verify that a recipient can locate, modify and rebuild the distributed version.
+
 ## What is live versus demo
 
 The repo has more screens than the hosted product runs on real data. The hosted owner workspace only opens routes with a real data contract. The list is `liveStudioRoutes` in [`src/lib/hosted/studioRoutes.ts`](../src/lib/hosted/studioRoutes.ts):
