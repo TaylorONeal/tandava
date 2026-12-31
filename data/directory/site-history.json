@@ -1,0 +1,523 @@
+{
+ "note": "Vendors seen in dated public captures of each studio's own pages. Written by scripts/directory/site-history.mjs.",
+ "sites": {
+  "105f.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "5boropoweryoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "8limbsyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "abhayayoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "absoluteboutiquefitness.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "activ8studio.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "aditistudio.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "agamayoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "alchemyyogacenter.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "alinepilatesnyc.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "anahatayogaatx.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "andyogastudios.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "annexpilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "arise.yoga": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "ashtangayogaaustin.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "astayoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "austinyogalounge.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "babycobrayoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "barefeetwellness.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bayridgepilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "beyondpilates.net": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bhaktisf.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bhaktistudio.org": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bigshouldersyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bijayoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bilikyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "blackswanyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "blogspot.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bloompilatesstudio.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "blosmstudio.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bluelotuschicago.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bodhitreeyogaresort.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "body-tonic.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bodybarpilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bodycenterstudios.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bodynbrain.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bodyrok.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bodytonicsf.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "boutiquepilatesnyc.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "bpilatesaustin.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "breathandbalancebodyworks.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "breathandbodyyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "breathehotyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "brooklynbornpilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "brooklynflow.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "brooklynphysicaltherapy.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "brooklynyogaproject.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "clubpilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "cobraclubbk.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "communeyoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "copalhotmat.studio": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "coreculturepilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "corehavn.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "corezonepilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "costaricayogaspa.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "craftpilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "dayayogastudio.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "dharma-yoga.net": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "dou-yoga.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "driftyogajuicebar.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "eastriverpilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "ehspilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "elevatepilates.us": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "emeraldcitypilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "ensopilatesnyc.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "equinox.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "evolvestronger.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "faclimbing.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "fiercegrace.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "fifty50pilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "finetunepilates.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "fireshaper.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "fivelementsbali.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  },
+  "flightroomseattle.com": {
+   "version": 1,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  }
+ }
+}
