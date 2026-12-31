@@ -134,30 +134,7 @@
    "phone": "+50626820256",
    "email": null,
    "description": "Bodhi Tree Yoga Resort is a retreat center in Nosara, Costa Rica.",
-   "styles": [
-    "acro",
-    "aerial",
-    "alignment-based",
-    "ashtanga",
-    "breathwork",
-    "hatha",
-    "hot",
-    "kundalini",
-    "mat-pilates",
-    "meditation",
-    "power",
-    "reformer-pilates",
-    "restorative",
-    "sculpt",
-    "slow-flow",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -216,9 +193,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -512,19 +486,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "squarespace",
-      "role": "website",
-      "detected_via": "booking_link_domain",
-      "evidence": "http://static1.squarespace.com/static/607a007b832d0c21a9e63fd1/t/67a257742269261c374f5ba3/1738692469054/JUNGLES+EDGE+sin+fondo.png",
-      "observed_from": "2026-11-10",
-      "observed_to": "2026-12-31",
-      "confidence": 0.5,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -1019,19 +981,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "just show up",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -2986,19 +2936,7 @@
    "phone": "+496913384337",
    "email": null,
    "description": "Quartier Yoga is a yoga studio in Frankfurt, Germany.",
-   "styles": [
-    "alignment-based",
-    "barre",
-    "breathwork",
-    "chair-adaptive",
-    "hatha",
-    "jivamukti",
-    "meditation",
-    "pilates",
-    "postnatal",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -3063,9 +3001,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -3319,18 +3254,7 @@
    "phone": "+496948005376",
    "email": null,
    "description": "Shiva-Yoga is a yoga studio in Frankfurt, Germany.",
-   "styles": [
-    "breathwork",
-    "flow-yoga",
-    "hatha",
-    "iyengar",
-    "kundalini",
-    "meditation",
-    "restorative",
-    "somatic",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -3389,9 +3313,6 @@
      1
     ],
     "address.street": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -3852,19 +3773,7 @@
    "phone": "+495234870",
    "email": null,
    "description": "Yoga Vidya Frankfurt is a yoga studio in Frankfurt, Germany.",
-   "styles": [
-    "aerial",
-    "breathwork",
-    "flow-yoga",
-    "kundalini",
-    "meditation",
-    "power-c2",
-    "sivananda",
-    "stretch-release",
-    "sup",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -3935,9 +3844,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -4081,20 +3987,20 @@
    "styles": [],
    "levels": [],
    "software": {
-    "current": [],
-    "previous": [
+    "current": [
      {
       "platform_id": "eversports",
       "role": "system_of_record",
       "detected_via": "booking_link_domain",
       "evidence": "https://www.eversports.de/s/yogaboxfrankfurt-studio-eschersheim",
       "observed_from": "2026-11-10",
-      "observed_to": "2026-12-31",
+      "observed_to": null,
       "confidence": 0.95,
       "verified": false,
       "source": 1
      }
-    ]
+    ],
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -4185,17 +4091,7 @@
    "phone": null,
    "email": null,
    "description": "Yogaladen Offenbach is a yoga studio in Frankfurt, Germany.",
-   "styles": [
-    "gentle-yoga",
-    "hatha",
-    "kundalini",
-    "meditation",
-    "pilates",
-    "postnatal",
-    "stretch-release",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -4260,9 +4156,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -5858,18 +5751,7 @@
    "phone": null,
    "email": null,
    "description": "Ubud Yoga House is a yoga studio in Ubud, Indonesia.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "hatha",
-    "kids-family",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-gentle",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -5931,9 +5813,6 @@
      2
     ],
     "links.facebook": [
-     2
-    ],
-    "styles": [
      2
     ]
    },
@@ -9949,18 +9828,7 @@
    "phone": "+66810452174",
    "email": null,
    "description": "Pyramid Yoga Center is a yoga studio in Koh Phangan, Thailand.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "ecstatic-dance",
-    "functional-mobility",
-    "meditation",
-    "power",
-    "seniors",
-    "slow-gentle",
-    "sound-bath",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -10031,9 +9899,6 @@
      1
     ],
     "address.street": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -10423,20 +10288,7 @@
    "phone": "+6620020772037420310",
    "email": null,
    "description": "The Yoga Retreat is a yoga studio in Koh Phangan, Thailand.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "ecstatic-dance",
-    "hatha",
-    "meditation",
-    "mysore",
-    "pilates",
-    "somatic",
-    "sound-bath",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -10492,9 +10344,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -11037,19 +10886,7 @@
    "phone": null,
    "email": null,
    "description": "Asta Yoga is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "led-primary",
-    "meditation",
-    "mysore",
-    "rocket",
-    "slow-gentle",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -11125,9 +10962,6 @@
      0
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -11706,17 +11540,7 @@
    "phone": null,
    "email": null,
    "description": "Blik Yoga Shala is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "breathwork",
-    "hatha",
-    "kids-family",
-    "power",
-    "slow-gentle",
-    "trauma-informed",
-    "vinyasa"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -11775,9 +11599,6 @@
      0
     ],
     "links.instagram": [
-     2
-    ],
-    "styles": [
      2
     ],
     "override": [
@@ -13398,19 +13219,7 @@
    "phone": "+14155529644",
    "email": null,
    "description": "Folk is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "candlelit",
-    "hot",
-    "kids-family",
-    "pilates",
-    "postnatal",
-    "power-flow",
-    "prenatal",
-    "restorative",
-    "sculpt",
-    "trauma-informed",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -13492,9 +13301,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -14027,24 +13833,7 @@
    "phone": "+14152373923",
    "email": "hello@lotuslandyogasf.com",
    "description": "Lotusland is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "hatha",
-    "hot",
-    "jivamukti",
-    "kids-family",
-    "meditation",
-    "restorative",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "trauma-informed",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -14121,9 +13910,6 @@
     ],
     "links.instagram": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:30:41.625Z",
@@ -14174,23 +13960,7 @@
    "phone": "+14154454075",
    "email": null,
    "description": "Love Story Yoga is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "breathwork",
-    "candlelit",
-    "flow-yoga",
-    "infrared-hot",
-    "kids-family",
-    "kundalini",
-    "mat-pilates",
-    "meditation",
-    "power",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "somatic",
-    "sound-bath",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -14272,9 +14042,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -15267,18 +15034,7 @@
    "phone": "+14154390848",
    "email": null,
    "description": "Purusha YogaStudio is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "chair-adaptive",
-    "hatha",
-    "hot",
-    "meditation",
-    "pilates",
-    "prenatal",
-    "restorative",
-    "somatic",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -15360,9 +15116,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -15538,22 +15291,7 @@
    "phone": null,
    "email": null,
    "description": "Soluna Yoga and Wellness is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-yoga",
-    "hot",
-    "kids-family",
-    "meditation",
-    "postnatal",
-    "power",
-    "prenatal",
-    "restorative",
-    "slow-gentle",
-    "sound-bath",
-    "vinyasa",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -15629,9 +15367,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -16129,17 +15864,7 @@
    "phone": null,
    "email": null,
    "description": "Tiny Haven Yoga is a yoga studio in San Francisco, CA.",
-   "styles": [
-    "alignment-based",
-    "candlelit",
-    "gentle-yoga",
-    "meditation",
-    "power",
-    "restorative",
-    "seniors",
-    "sound-bath",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -16215,9 +15940,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -16514,20 +16236,7 @@
    "phone": "+13129229642",
    "email": null,
    "description": "105F Yoga is a yoga studio in Chicago, IL.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "hot-26-2",
-    "meditation",
-    "pilates",
-    "sculpt",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -16607,9 +16316,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:31:36.108Z",
@@ -16660,20 +16366,7 @@
    "phone": "+17733489642",
    "email": null,
    "description": "105F Yoga is a yoga studio in Chicago, IL.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "hot-26-2",
-    "meditation",
-    "pilates",
-    "sculpt",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -16753,9 +16446,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T20:41:47.574Z",
@@ -16806,20 +16496,7 @@
    "phone": "+17733008658",
    "email": null,
    "description": "105F Yoga is a yoga studio in Chicago, IL.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "hot-26-2",
-    "meditation",
-    "pilates",
-    "sculpt",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -16899,9 +16576,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T20:41:47.574Z",
@@ -16952,20 +16626,7 @@
    "phone": "+17733959150",
    "email": null,
    "description": "105F Yoga is a yoga studio in Chicago, IL.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "hot-26-2",
-    "meditation",
-    "pilates",
-    "sculpt",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -17044,9 +16705,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -17187,22 +16845,7 @@
    "phone": null,
    "email": null,
    "description": "Bare Feet Yoga Studio is a yoga studio in Chicago, IL.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "breathwork",
-    "hatha",
-    "meditation",
-    "power-vinyasa",
-    "restorative",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -17277,9 +16920,6 @@
     "geo": [
      0
     ],
-    "styles": [
-     1
-    ],
     "override": [
      2
     ]
@@ -17332,25 +16972,7 @@
    "phone": "+17085817304",
    "email": "info@bigshouldersyoga.com",
    "description": "Big Shoulders Yoga is a yoga studio in Chicago, IL.",
-   "styles": [
-    "acro",
-    "alignment-based",
-    "ashtanga",
-    "baptiste-power-vinyasa",
-    "breathwork",
-    "forrest",
-    "gentle-yoga",
-    "hatha",
-    "hot",
-    "kundalini",
-    "meditation",
-    "restorative",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "trauma-informed",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -17430,9 +17052,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:31:36.108Z",
@@ -17483,24 +17102,7 @@
    "phone": "+17735991892",
    "email": null,
    "description": "Blue Lotus is a yoga studio in Chicago, IL.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-yoga",
-    "flow-yoga",
-    "hatha",
-    "kids-family",
-    "meditation",
-    "power",
-    "prenatal",
-    "restorative",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "trauma-informed",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -17574,9 +17176,6 @@
     ],
     "links.website_domain": [
      0
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:31:36.108Z",
@@ -17645,19 +17244,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "just show up",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -17781,19 +17368,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "just show up",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -19736,17 +19311,7 @@
    "phone": "+13128344889",
    "email": null,
    "description": "InPowered Therapy + Yoga is a wellness center in Chicago, IL.",
-   "styles": [
-    "kids-family",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-gentle",
-    "somatic",
-    "trauma-informed",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -19825,9 +19390,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -20551,17 +20113,7 @@
    "phone": null,
    "email": null,
    "description": "Puppy Sphere is a yoga studio in Chicago, IL.",
-   "styles": [
-    "blacklight",
-    "chair-adaptive",
-    "flow-yoga",
-    "gentle-yoga",
-    "kids-family",
-    "mat-pilates",
-    "meditation",
-    "sculpt",
-    "stretch-release"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -20617,9 +20169,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -21038,23 +20587,7 @@
    "phone": null,
    "email": null,
    "description": "Studio Yogi is a yoga studio in Chicago, IL.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "breathwork",
-    "hot",
-    "kids-family",
-    "meditation",
-    "restorative",
-    "rocket",
-    "sculpt",
-    "seniors",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -21133,9 +20666,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -22021,17 +21551,7 @@
    "phone": "+17733429642",
    "email": null,
    "description": "yogaview Chicago is a yoga studio in Chicago, IL.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "breathwork",
-    "chair-adaptive",
-    "hot",
-    "meditation",
-    "power",
-    "restorative",
-    "vinyasa"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -22107,9 +21627,6 @@
     "address.street": [
      1
     ],
-    "styles": [
-     1
-    ],
     "override": [
      2
     ]
@@ -22162,22 +21679,7 @@
    "phone": "+17732277748",
    "email": null,
    "description": "Zen Yoga Garage is a yoga studio in Chicago, IL.",
-   "styles": [
-    "barre",
-    "breathwork",
-    "hot",
-    "kids-family",
-    "mat-pilates",
-    "meditation",
-    "prenatal",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "sound-bath",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -22242,9 +21744,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -23424,26 +22923,7 @@
    "phone": "+12016834002",
    "email": null,
    "description": "Urban Souls is a yoga studio in Hoboken, NJ.",
-   "styles": [
-    "ashtanga",
-    "breathwork",
-    "candlelit",
-    "chair-adaptive",
-    "gentle-yoga",
-    "hot",
-    "jivamukti",
-    "mat-pilates",
-    "meditation",
-    "postnatal",
-    "power-c2",
-    "prenatal",
-    "restorative",
-    "sculpt",
-    "somatic",
-    "sound-bath",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -23508,9 +22988,6 @@
      0
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -24003,24 +23480,7 @@
    "phone": "+19737077463",
    "email": null,
    "description": "Juniper Yoga + Fitness is a yoga studio in Montclair, NJ.",
-   "styles": [
-    "alignment-based",
-    "bikram",
-    "breathwork",
-    "chair-adaptive",
-    "hiit",
-    "hot-26-2",
-    "meditation",
-    "pilates",
-    "power",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -24088,9 +23548,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -24487,21 +23944,7 @@
    "phone": "+12018429898",
    "email": null,
    "description": "Fire Shaper is a yoga studio in Rutherford, NJ.",
-   "styles": [
-    "alignment-based",
-    "bikram",
-    "breathwork",
-    "chair-adaptive",
-    "hot-26-2",
-    "infrared-hot",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-gentle",
-    "stretch-release",
-    "vinyasa",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -24569,9 +24012,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -24726,17 +24166,7 @@
    "phone": "+16463975695",
    "email": null,
    "description": "Sacred Space Astoria is a yoga studio in Astoria, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "kids-family",
-    "meditation",
-    "power",
-    "prenatal",
-    "restorative",
-    "slow-gentle"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -24819,9 +24249,6 @@
     ],
     "phone": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -24895,19 +24322,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "squarespace",
-      "role": "website",
-      "detected_via": "booking_link_domain",
-      "evidence": "https://assets.squarespace.com/universal/default-favicon.ico",
-      "observed_from": "2026-11-11",
-      "observed_to": "2026-12-31",
-      "confidence": 0.5,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -25524,23 +24939,7 @@
    "phone": null,
    "email": null,
    "description": "Prema Yoga is a yoga studio in Brooklyn, NY.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "flow-yoga",
-    "gentle-yoga",
-    "kids-family",
-    "meditation",
-    "pilates",
-    "postnatal",
-    "power",
-    "prenatal",
-    "restorative",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -25627,9 +25026,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -25906,25 +25302,7 @@
    "phone": null,
    "email": null,
    "description": "Solid Gold Yogi is a yoga studio in Brooklyn, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "hot",
-    "mat-pilates",
-    "meditation",
-    "postnatal",
-    "power",
-    "prenatal",
-    "reformer-pilates",
-    "restorative",
-    "slow-gentle",
-    "somatic",
-    "stretch-release",
-    "trauma-informed",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -26015,9 +25393,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -26068,19 +25443,7 @@
    "phone": "+13474702438",
    "email": "hello@sparsabrooklyn.com",
    "description": "SPARŚA is a yoga studio in Brooklyn, NY.",
-   "styles": [
-    "gentle-yoga",
-    "meditation",
-    "pilates",
-    "power",
-    "restorative",
-    "seniors",
-    "slow-flow",
-    "somatic",
-    "sound-bath",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -26173,9 +25536,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -26466,18 +25826,7 @@
    "phone": null,
    "email": null,
    "description": "Yoga Tai-Chi Brain Respiration Training is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-yoga",
-    "meditation",
-    "power",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -26532,9 +25881,6 @@
     "links.facebook": [
      1
     ],
-    "styles": [
-     1
-    ],
     "override": [
      2
     ]
@@ -26587,18 +25933,7 @@
    "phone": null,
    "email": "info@yogatribebrooklyn.com",
    "description": "Yoga Tribe Brooklyn is a yoga studio in Brooklyn, NY.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "hatha",
-    "hiit",
-    "hot-26-2",
-    "pilates",
-    "power",
-    "stretch-release",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -26677,9 +26012,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -27428,25 +26760,7 @@
    "phone": "+17183548668",
    "email": null,
    "description": "Abhaya Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "aerial",
-    "alignment-based",
-    "anusara",
-    "ashtanga",
-    "breathwork",
-    "chair-adaptive",
-    "functional-mobility",
-    "hatha",
-    "hot",
-    "kids-family",
-    "meditation",
-    "postnatal",
-    "prenatal",
-    "restorative",
-    "sound-bath",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -27514,9 +26828,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -27832,28 +27143,7 @@
    "phone": "+13477899518",
    "email": null,
    "description": "Arise Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "flow-yoga",
-    "hatha",
-    "hot",
-    "jivamukti",
-    "kids-family",
-    "meditation",
-    "pilates",
-    "power-flow",
-    "prenatal",
-    "restorative",
-    "seniors",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "trauma-informed",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -27941,9 +27231,6 @@
     ],
     "links.instagram": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -27994,17 +27281,7 @@
    "phone": null,
    "email": "manager@bbcobra.com",
    "description": "Baby Cobra Yoga (Bushwick) is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "anusara",
-    "breathwork",
-    "meditation",
-    "restorative",
-    "rocket",
-    "trauma-informed",
-    "vinyasa",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -28031,19 +27308,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "walk-ins only",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -28090,9 +27355,6 @@
     ],
     "links.website_domain": [
      0
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -28227,9 +27489,9 @@
    "alt_names": [],
    "brand": null,
    "business_type": "pilates_studio",
-   "status": "open",
+   "status": "unknown",
    "is_active": true,
-   "status_note": null,
+   "status_note": "Its website https://www.beyondpilates.net/ no longer shows the studio (domain now shows gambling pages, checked 2026-12-31).",
    "opened_year": null,
    "closed_year": null,
    "market": "new-york",
@@ -28252,7 +27514,7 @@
    "links": {
     "website": "https://www.beyondpilates.net",
     "website_domain": "beyondpilates.net",
-    "instagram": "srikandi88",
+    "instagram": null,
     "facebook": "https://www.facebook.com/BEYONDPILATESNYC",
     "youtube": null,
     "tiktok": null,
@@ -28288,12 +27550,6 @@
      "ref": "https://www.openstreetmap.org/node/5791482006",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:39:17.876Z"
-    },
-    {
-     "type": "website",
-     "ref": "https://www.beyondpilates.net/",
-     "license": null,
-     "fetched_at": "2026-12-31T00:00:00Z"
     }
    ],
    "field_sources": {
@@ -28320,9 +27576,6 @@
     ],
     "styles": [
      0
-    ],
-    "links.instagram": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -31908,25 +31161,7 @@
    "phone": "+19175612717",
    "email": null,
    "description": "Daya is a wellness center in New York, NY.",
-   "styles": [
-    "acro",
-    "alignment-based",
-    "breathwork",
-    "gentle-yoga",
-    "hatha",
-    "mat-pilates",
-    "meditation",
-    "restorative",
-    "rocket",
-    "sculpt",
-    "somatic",
-    "sound-bath",
-    "strength-flow",
-    "trauma-informed",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -32009,9 +31244,6 @@
     ],
     "phone": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -32062,23 +31294,7 @@
    "phone": "+17186381569",
    "email": null,
    "description": "Dou Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "kids-family",
-    "meditation",
-    "pilates",
-    "postnatal",
-    "power",
-    "prenatal",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "somatic",
-    "trauma-informed",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -32157,9 +31373,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -32751,19 +31964,7 @@
    "phone": "+12128710425",
    "email": null,
    "description": "Equinox is a fitness studio with yoga in New York, NY.",
-   "styles": [
-    "breathwork",
-    "hiit",
-    "infrared-hot",
-    "mat-pilates",
-    "postnatal",
-    "power-vinyasa",
-    "prenatal",
-    "sculpt",
-    "stretch-release",
-    "vinyasa",
-    "yoga-barre"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -32820,9 +32021,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T20:43:01.037Z",
@@ -32873,19 +32071,7 @@
    "phone": "+12123555100",
    "email": null,
    "description": "Equinox is a fitness studio with yoga in New York, NY.",
-   "styles": [
-    "breathwork",
-    "hiit",
-    "infrared-hot",
-    "mat-pilates",
-    "postnatal",
-    "power-vinyasa",
-    "prenatal",
-    "sculpt",
-    "stretch-release",
-    "vinyasa",
-    "yoga-barre"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -32941,9 +32127,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -33089,27 +32272,7 @@
    "phone": "+12123538859",
    "email": null,
    "description": "Fierce Grace is a yoga studio in New York, NY.",
-   "styles": [
-    "aerial",
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "chair-adaptive",
-    "hiit",
-    "hot",
-    "kundalini",
-    "meditation",
-    "power",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -33188,9 +32351,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -33983,21 +33143,7 @@
    "phone": "+12127809642",
    "email": null,
    "description": "Fyra Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "aerial",
-    "functional-mobility",
-    "hatha",
-    "hiit",
-    "hot",
-    "mat-pilates",
-    "meditation-breathwork",
-    "power",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -34065,9 +33211,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -35592,18 +34735,7 @@
    "phone": "+17182752100",
    "email": null,
    "description": "HotYoga4You is a yoga studio in New York, NY.",
-   "styles": [
-    "bikram",
-    "meditation",
-    "pilates",
-    "power",
-    "slow-gentle",
-    "sound-bath",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -35682,9 +34814,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -35876,20 +35005,20 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
-    "previous": [
+    "current": [
      {
       "platform_id": "mindbody",
       "role": "system_of_record",
       "detected_via": "script_fingerprint",
       "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
       "observed_from": "2026-11-11",
-      "observed_to": "2026-12-31",
+      "observed_to": null,
       "confidence": 0.95,
       "verified": false,
       "source": 1
      }
-    ]
+    ],
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -36271,25 +35400,7 @@
    "phone": "+16465591578",
    "email": null,
    "description": "Ishta Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "aerial",
-    "alignment-based",
-    "breathwork",
-    "chair-yoga",
-    "hot",
-    "meditation",
-    "power",
-    "restorative",
-    "seniors",
-    "slow-gentle",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "trauma-informed",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -36379,9 +35490,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -38858,22 +37966,7 @@
    "phone": null,
    "email": null,
    "description": "Noir Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "infrared-hot",
-    "mat-pilates",
-    "meditation",
-    "power",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -38960,9 +38053,6 @@
      0
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -41023,23 +40113,7 @@
    "phone": "+17186222373",
    "email": null,
    "description": "Prema Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "flow-yoga",
-    "gentle-yoga",
-    "kids-family",
-    "meditation",
-    "pilates",
-    "postnatal",
-    "power",
-    "prenatal",
-    "restorative",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -41127,9 +40201,6 @@
     ],
     "links.instagram": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -41180,23 +40251,7 @@
    "phone": null,
    "email": null,
    "description": "Prema Yoga Community House is a yoga studio in New York, NY.",
-   "styles": [
-    "breathwork",
-    "chair-adaptive",
-    "flow-yoga",
-    "gentle-yoga",
-    "kids-family",
-    "meditation",
-    "pilates",
-    "postnatal",
-    "power",
-    "prenatal",
-    "restorative",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -41283,9 +40338,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -42153,23 +41205,7 @@
    "phone": "+17188552973",
    "email": null,
    "description": "Sarai is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "bikram",
-    "breathwork",
-    "candlelit",
-    "chair-adaptive",
-    "meditation",
-    "power",
-    "prenatal",
-    "restorative",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -42234,9 +41270,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -42377,18 +41410,7 @@
    "phone": "+17186381111",
    "email": null,
    "description": "Shambhala Yoga & Dance Center is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "hatha",
-    "meditation",
-    "restorative",
-    "slow-gentle",
-    "sound-bath",
-    "vinyasa",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -42506,9 +41528,6 @@
     ],
     "links.website_domain": [
      0
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -43263,24 +42282,7 @@
    "phone": "+12126049766",
    "email": null,
    "description": "Studio Anya is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "flow-yoga",
-    "hatha",
-    "hot",
-    "kids-family",
-    "meditation",
-    "power",
-    "prenatal",
-    "restorative",
-    "seniors",
-    "slow-flow",
-    "stretch-release",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -43305,12 +42307,6 @@
      "ref": "https://www.openstreetmap.org/node/4429416441",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:39:17.876Z"
-    },
-    {
-     "type": "website",
-     "ref": "https://www.studioanya.com/",
-     "license": null,
-     "fetched_at": "2026-12-31T00:00:00Z"
     }
    ],
    "field_sources": {
@@ -43331,9 +42327,6 @@
     ],
     "links.website_domain": [
      0
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -44626,20 +43619,7 @@
    "phone": "+12129799988",
    "email": null,
    "description": "The Shala Yoga House is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "meditation",
-    "mysore",
-    "postnatal",
-    "prenatal",
-    "restorative",
-    "slow-gentle",
-    "sound-bath",
-    "trauma-informed",
-    "vinyasa",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -44718,9 +43698,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -45276,17 +44253,7 @@
    "phone": "+19174709599",
    "email": null,
    "description": "Vera Yoga is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "hiit",
-    "hot",
-    "pilates",
-    "sculpt",
-    "stretch-release",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -45351,9 +44318,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -45767,20 +44731,7 @@
    "phone": "+12127874908",
    "email": null,
    "description": "World Yoga Center is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "anusara",
-    "breathwork",
-    "hatha",
-    "kids-family",
-    "meditation",
-    "power",
-    "prenatal",
-    "restorative",
-    "seniors",
-    "slow-gentle",
-    "stretch-release"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -45848,9 +44799,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -46316,20 +45264,7 @@
    "phone": null,
    "email": null,
    "description": "Yo Bk is a yoga studio in New York, NY.",
-   "styles": [
-    "aerial",
-    "bikram",
-    "breathwork",
-    "hiit",
-    "infrared-hot",
-    "mat-pilates",
-    "meditation",
-    "power-vinyasa",
-    "restorative",
-    "sculpt",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -46408,9 +45343,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -46597,20 +45529,7 @@
    "phone": "+13474770052",
    "email": null,
    "description": "Yoga Box is a yoga studio in New York, NY.",
-   "styles": [
-    "bikram",
-    "chair-adaptive",
-    "flow-yoga",
-    "hiit",
-    "meditation",
-    "power-flow",
-    "power-vinyasa",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "stretch-release",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -46679,9 +45598,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -46732,17 +45648,7 @@
    "phone": "+17186351958",
    "email": null,
    "description": "Yoga Sole is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "mat-pilates",
-    "meditation",
-    "power",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -46821,9 +45727,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -47091,19 +45994,7 @@
    "phone": "+12126754555",
    "email": null,
    "description": "Yogamaya is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "meditation",
-    "restorative",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -47169,9 +46060,6 @@
     ],
     "links.instagram": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -47222,24 +46110,7 @@
    "phone": "+17189652380",
    "email": null,
    "description": "Yogis & Yoginis is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "gentle-yoga",
-    "hatha",
-    "led-primary",
-    "meditation",
-    "prenatal",
-    "restorative",
-    "slow-flow",
-    "somatic",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -47302,9 +46173,6 @@
     ],
     "links.website_domain": [
      0
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -47728,20 +46596,7 @@
    "phone": "+17189810010",
    "email": null,
    "description": "Be Yoga & Dance is a yoga studio in New York, NY.",
-   "styles": [
-    "alignment-based",
-    "anusara",
-    "baptiste-power-vinyasa",
-    "breathwork",
-    "functional-mobility",
-    "jivamukti",
-    "kripalu",
-    "meditation",
-    "slow-gentle",
-    "sound-bath",
-    "trauma-informed",
-    "vinyasa"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -47809,9 +46664,6 @@
      1
     ],
     "address.street": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -48101,23 +46953,7 @@
    "phone": null,
    "email": null,
    "description": "Suryaside Yoga is a yoga studio in Woodside, NY.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "functional-mobility",
-    "kids-family",
-    "meditation",
-    "pilates",
-    "power",
-    "prenatal",
-    "restorative",
-    "seniors",
-    "slow-gentle",
-    "sound-bath",
-    "trauma-informed",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -48193,9 +47029,6 @@
      0
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -48583,27 +47416,7 @@
    "phone": "+15129373398",
    "email": null,
    "description": "Anahata Yoga Sanctuary is a yoga studio in Austin, TX.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "breathwork",
-    "candlelit",
-    "chair-adaptive",
-    "hatha",
-    "infrared-hot",
-    "kundalini",
-    "meditation",
-    "prenatal",
-    "restorative",
-    "rocket",
-    "slow-flow",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -48677,9 +47490,6 @@
      1
     ],
     "address.street": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -50306,19 +49116,7 @@
       "source": 2
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "just show up",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 2
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -50448,19 +49246,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "just show up",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -50584,19 +49370,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "just show up",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -50702,24 +49476,7 @@
    "phone": "+15122700938",
    "email": null,
    "description": "Haus of B is a yoga studio in Austin, TX.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "hiit",
-    "infrared-hot",
-    "mat-pilates",
-    "meditation",
-    "postnatal",
-    "power",
-    "prenatal",
-    "reformer-pilates",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "stretch-release",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -50787,9 +49544,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -51949,23 +50703,7 @@
    "phone": "+18882450726",
    "email": null,
    "description": "PURE Yoga Texas North Austin is a yoga studio in Burnet Road, Austin, TX.",
-   "styles": [
-    "bikram",
-    "hatha",
-    "hiit",
-    "hot-26-2",
-    "hot-power",
-    "mat-pilates",
-    "meditation",
-    "mysore",
-    "power-vinyasa",
-    "reformer-pilates",
-    "rocket",
-    "sculpt",
-    "stretch-release",
-    "vinyasa",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -52066,9 +50804,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -52391,19 +51126,7 @@
       "source": 2
      }
     ],
-    "previous": [
-     {
-      "platform_id": "none",
-      "role": "system_of_record",
-      "detected_via": "studio_stated",
-      "evidence": "Walk-ins Welcome",
-      "observed_from": "2026-12-31",
-      "observed_to": "2026-12-31",
-      "confidence": 0.9,
-      "verified": false,
-      "source": 2
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -53483,23 +52206,7 @@
    "phone": "+15123487273",
    "email": null,
    "description": "Yoga East Austin is a yoga studio in East Austin, Austin, TX.",
-   "styles": [
-    "ashtanga",
-    "bikram",
-    "breathwork",
-    "hatha",
-    "hot-26-2",
-    "kids-family",
-    "mat-pilates",
-    "meditation",
-    "restorative",
-    "rocket",
-    "seniors",
-    "slow-flow",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -53580,9 +52287,6 @@
     "phone": [
      1
     ],
-    "styles": [
-     1
-    ],
     "override": [
      2
     ]
@@ -53635,21 +52339,7 @@
    "phone": "+15129179289",
    "email": null,
    "description": "Yoga Hom is a yoga studio in Austin, TX.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "hot",
-    "kundalini",
-    "mat-pilates",
-    "meditation",
-    "power-vinyasa",
-    "restorative",
-    "sculpt",
-    "slow-flow",
-    "somatic",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -53750,9 +52440,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -54382,28 +53069,7 @@
    "phone": "+15128707092",
    "email": "ying25@icloud.com",
    "description": "Ying Yoga is a yoga studio in Cedar Park, TX.",
-   "styles": [
-    "aerial",
-    "barre",
-    "breathwork",
-    "candlelit",
-    "hatha",
-    "kids-family",
-    "kundalini",
-    "led-primary",
-    "meditation",
-    "power-flow",
-    "prenatal",
-    "reformer-pilates",
-    "restorative",
-    "slow-gentle",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa-yin",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -54468,9 +53134,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -55261,18 +53924,7 @@
    "phone": null,
    "email": null,
    "description": "8 Limbs Yoga is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "hatha",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-gentle",
-    "stretch-release",
-    "trauma-informed",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -55352,9 +54004,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:29:42.348Z",
@@ -55405,18 +54054,7 @@
    "phone": null,
    "email": null,
    "description": "8 Limbs Yoga is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "hatha",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-gentle",
-    "stretch-release",
-    "trauma-informed",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -55494,9 +54132,6 @@
     "links.facebook": [
      1
     ],
-    "styles": [
-     1
-    ],
     "override": [
      2
     ]
@@ -55549,35 +54184,7 @@
    "phone": "+12064286004",
    "email": "info@aditistudio.com",
    "description": "Aditi is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "ashtanga",
-    "baptiste-power-vinyasa",
-    "breathwork",
-    "flow-yoga",
-    "gentle-yoga",
-    "hiit",
-    "hot",
-    "kids-family",
-    "kundalini",
-    "mat-pilates",
-    "meditation",
-    "postnatal",
-    "power-vinyasa",
-    "prenatal",
-    "restorative",
-    "rocket",
-    "sculpt",
-    "slow-flow",
-    "somatic",
-    "stretch-release",
-    "trauma-informed",
-    "viniyoga",
-    "yin",
-    "yoga-barre",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -55653,9 +54260,6 @@
      0
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -56062,31 +54666,31 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
-    "previous": [
-     {
-      "platform_id": "momence",
-      "role": "system_of_record",
-      "detected_via": "booking_link_domain",
-      "evidence": "https://momence.com/CONTINUUM%2C-A-School-of-Shadow-Yoga/Seattle-Shadow-Yoga%3A-Mitahara/135517939",
-      "observed_from": "2026-11-10",
-      "observed_to": "2026-12-31",
-      "confidence": 0.95,
-      "verified": false,
-      "source": 1
-     },
+    "current": [
      {
       "platform_id": "eventbrite",
       "role": "payments",
       "detected_via": "booking_link_domain",
       "evidence": "https://www.eventbrite.com/e/cuddles-connection-tickets-2002607212080",
       "observed_from": "2026-11-10",
-      "observed_to": "2026-12-31",
+      "observed_to": null,
       "confidence": 0.7,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "momence",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://momence.com/CONTINUUM%2C-A-School-of-Shadow-Yoga/Seattle-Shadow-Yoga%3A-Mitahara/135517939",
+      "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
-    ]
+    ],
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -56186,18 +54790,7 @@
    "phone": "+12062239642",
    "email": null,
    "description": "Body & Brain is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-yoga",
-    "meditation",
-    "power",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [],
@@ -56253,9 +54846,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -57302,19 +55892,7 @@
    "phone": null,
    "email": null,
    "description": "Commune Yoga is a yoga studio in Seattle, WA.",
-   "styles": [
-    "breathwork",
-    "hatha",
-    "power",
-    "restorative",
-    "slow-flow",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -57390,9 +55968,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -57818,25 +56393,7 @@
    "phone": null,
    "email": null,
    "description": "Datza is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "hatha",
-    "hot",
-    "jivamukti",
-    "meditation",
-    "power",
-    "prenatal",
-    "restorative",
-    "sculpt",
-    "slow-gentle",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -57905,9 +56462,6 @@
     ],
     "links.facebook": [
      1
-    ],
-    "styles": [
-     1
     ]
    },
    "first_seen_at": "2026-11-10T19:29:42.348Z",
@@ -57958,25 +56512,7 @@
    "phone": "+12066183928",
    "email": null,
    "description": "Drift Yoga + Juice Bar is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "hatha",
-    "hiit",
-    "hot",
-    "meditation",
-    "power-vinyasa",
-    "restorative",
-    "sculpt",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -58052,9 +56588,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -58455,19 +56988,7 @@
       "source": 1
      }
     ],
-    "previous": [
-     {
-      "platform_id": "squarespace",
-      "role": "website",
-      "detected_via": "booking_link_domain",
-      "evidence": "http://static1.squarespace.com/static/584889edd1758e80598ee50d/t/652ca4d9757eff001fcd09b8/1697424601974/Untitled+design+%2836%29.png",
-      "observed_from": "2026-11-10",
-      "observed_to": "2026-12-31",
-      "confidence": 0.5,
-      "verified": false,
-      "source": 1
-     }
-    ]
+    "previous": []
    },
    "offers": {
     "teacher_training": null,
@@ -59269,20 +57790,7 @@
    "phone": "+14259547710",
    "email": null,
    "description": "Kora is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "hatha",
-    "meditation",
-    "restorative",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -59358,9 +57866,6 @@
      0
     ],
     "links.instagram": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -59779,26 +58284,7 @@
    "phone": null,
    "email": null,
    "description": "Limber Yoga is a yoga studio in Seattle, WA.",
-   "styles": [
-    "acro",
-    "alignment-based",
-    "breathwork",
-    "infrared-hot",
-    "kids-family",
-    "kundalini",
-    "meditation",
-    "postnatal",
-    "power-flow",
-    "prenatal",
-    "restorative",
-    "slow-flow",
-    "somatic",
-    "sound-bath",
-    "stretch-release",
-    "viniyoga",
-    "vinyasa",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -59863,9 +58349,6 @@
      0
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -60021,9 +58504,9 @@
    "alt_names": [],
    "brand": null,
    "business_type": "yoga_studio",
-   "status": "open",
+   "status": "unknown",
    "is_active": true,
-   "status_note": null,
+   "status_note": "Its website https://www.lotusyoga.biz/ no longer shows the studio (domain now shows gambling pages, checked 2026-12-31).",
    "opened_year": null,
    "closed_year": null,
    "market": "seattle",
@@ -60875,21 +59358,7 @@
    "phone": "+12066952771",
    "email": null,
    "description": "Praxis Yoga & Café is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "flow-yoga",
-    "hiit",
-    "infrared-hot",
-    "mat-pilates",
-    "meditation",
-    "power-flow",
-    "restorative",
-    "sculpt",
-    "seniors",
-    "slow-flow",
-    "sound-bath",
-    "yin"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -60957,9 +59426,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -61433,22 +59899,7 @@
    "phone": "+12065470188",
    "email": null,
    "description": "Sea Level is a yoga studio in Seattle, WA.",
-   "styles": [
-    "bikram",
-    "breathwork",
-    "candlelit",
-    "hot-26-2",
-    "meditation",
-    "pilates",
-    "power",
-    "prenatal",
-    "restorative",
-    "slow-gentle",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -61519,9 +59970,6 @@
      1
     ],
     "phone": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -62373,17 +60821,7 @@
    "phone": null,
    "email": null,
    "description": "The Center for Yoga is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "hatha",
-    "hot",
-    "power-c2",
-    "restorative",
-    "slow-gentle",
-    "vinyasa"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -62448,9 +60886,6 @@
      0
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ],
     "override": [
@@ -62909,23 +61344,7 @@
    "phone": null,
    "email": null,
    "description": "The Yoga Studio in Magnolia is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "candlelit",
-    "chair-yoga",
-    "gentle-yoga",
-    "hatha",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -63003,9 +61422,6 @@
     "links.facebook": [
      1
     ],
-    "styles": [
-     1
-    ],
     "override": [
      2
     ]
@@ -63058,21 +61474,7 @@
    "phone": null,
    "email": null,
    "description": "The Yoga Tree is a yoga studio in Seattle, WA.",
-   "styles": [
-    "breathwork",
-    "chair-yoga",
-    "hatha",
-    "hot",
-    "meditation",
-    "prenatal",
-    "restorative",
-    "slow-gentle",
-    "somatic",
-    "stretch-release",
-    "trauma-informed",
-    "yoga-for-mobility",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -63140,9 +61542,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },
@@ -64132,23 +62531,7 @@
    "phone": null,
    "email": null,
    "description": "Yoga on Beacon is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-yoga",
-    "gentle-yoga",
-    "hiit",
-    "meditation",
-    "power",
-    "restorative",
-    "sculpt",
-    "slow-flow",
-    "sound-bath",
-    "stretch-release",
-    "vinyasa",
-    "yin",
-    "yoga-for-mobility"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -64228,9 +62611,6 @@
     ],
     "geo": [
      0
-    ],
-    "styles": [
-     2
     ],
     "override": [
      3
@@ -64534,19 +62914,7 @@
    "phone": null,
    "email": null,
    "description": "Zata Soul Healing is a yoga studio in Seattle, WA.",
-   "styles": [
-    "alignment-based",
-    "breathwork",
-    "chair-adaptive",
-    "kundalini",
-    "meditation",
-    "power",
-    "restorative",
-    "slow-gentle",
-    "sound-bath",
-    "yin",
-    "yoga-nidra"
-   ],
+   "styles": [],
    "levels": [],
    "software": {
     "current": [
@@ -64647,9 +63015,6 @@
      1
     ],
     "links.facebook": [
-     1
-    ],
-    "styles": [
      1
     ]
    },

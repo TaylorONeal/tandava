@@ -317,7 +317,8 @@ async function main() {
       const res = { ...(await checkSite(job.website, sigs, { today, styles })), version: CHECK_VERSION };
       const prior = cache.sites[job.domain];
       // A timeout or error says nothing about the software, so keep the last good result.
-      if (res.status !== "ok" && prior?.status === "ok") {
+      // A parked or for-sale domain is a finding, not an error, so it replaces it.
+      if (res.status !== "ok" && res.status !== "parked" && prior?.status === "ok") {
         cache.sites[job.domain] = { ...prior, last_attempt_on: today, last_attempt_status: res.status };
       } else {
         cache.sites[job.domain] = res;

@@ -1469,49 +1469,16 @@
     "beyondpilates.net": {
       "checked_on": "2026-12-31",
       "homepage": "https://www.beyondpilates.net/",
-      "status": "ok",
+      "status": "parked",
+      "parked": "domain now shows gambling pages",
       "http_status": 200,
-      "pages": [
-        "https://crsanime.com/",
-        "https://crsanime.com/"
-      ],
+      "pages": [],
       "platforms": [],
-      "unmatched_hosts": [
-        "app-a.ply-ldr-rfo6v4aqd6cqw84z.com",
-        "demogamesfree-asia.pragmaticplay.net",
-        "fun.pypc.net",
-        "jiligames.com",
-        "jp-api2.namesvr.dev",
-        "smapi.xystem138.com",
-        "vpnkoialt.win"
-      ],
-      "facts": {
-        "instagram": "srikandi88",
-        "facebook": null,
-        "phone": null,
-        "street": null,
-        "postal_code": null
-      },
+      "unmatched_hosts": [],
+      "facts": null,
       "offline_booking": null,
-      "styles": [
-        "hot"
-      ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "alumnifreespeechalliance.org",
-          "crsanime.com",
-          "elle-vue.com",
-          "jp-api2.namesvr.dev",
-          "vpnkoialt.win"
-        ]
-      },
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "parked"
+      "styles": [],
+      "version": 3
     },
     "bhaktisf.com": {
       "checked_on": "2026-12-31",
@@ -8206,47 +8173,16 @@
     "lotusyoga.biz": {
       "checked_on": "2026-12-31",
       "homepage": "https://www.lotusyoga.biz/",
-      "status": "ok",
+      "status": "parked",
+      "parked": "domain now shows gambling pages",
       "http_status": 200,
-      "pages": [
-        "https://top-casinoschweiz.com/",
-        "https://top-casinoschweiz.com/casino-online/",
-        "https://top-casinoschweiz.com/bonuses/",
-        "https://top-casinoschweiz.com/echtgeld-casinos/",
-        "https://top-casinoschweiz.com/payments/apple-pay/"
-      ],
+      "pages": [],
       "platforms": [],
-      "unmatched_hosts": [
-        "casino777.ch",
-        "ecogra.org",
-        "esbk.admin.ch",
-        "itechlabs.com",
-        "mga.org.mt",
-        "sos-spielsucht.ch",
-        "yoast.com"
-      ],
-      "facts": {
-        "instagram": null,
-        "facebook": null,
-        "phone": null,
-        "street": null,
-        "postal_code": null
-      },
+      "unmatched_hosts": [],
+      "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "esbk.admin.ch",
-          "top-casinoschweiz.com"
-        ]
-      },
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "parked"
+      "version": 3
     },
     "lovestoryyoga.com": {
       "checked_on": "2026-12-31",

@@ -104,6 +104,24 @@ test("a switch moves the old platform to previous with an end date", () => {
   assert.equal(now.software.previous[0].observed_to, "2026-11-10");
 });
 
+test("a site that names more than eight styles fills no styles", () => {
+  const rec = { status: "open", sources: [], styles: [], software: { current: [], previous: [] }, links: {} };
+  const many = ["vinyasa", "yin", "hatha", "ashtanga", "restorative", "power", "kundalini", "iyengar", "hot"];
+  applySiteCheck(rec, { status: "ok", homepage: "https://s.example/", checked_on: "2026-12-31", platforms: [], styles: many });
+  assert.deepEqual(rec.styles, []);
+  applySiteCheck(rec, { status: "ok", homepage: "https://s.example/", checked_on: "2026-12-31", platforms: [], styles: many.slice(0, 3) });
+  assert.deepEqual(rec.styles, many.slice(0, 3));
+});
+
+test("a vendor not seen this time stays current; a site builder never becomes past software", () => {
+  const prev = recordFromElement(el(1, { name: "Sun Yoga", "reservation:website": "https://clients.mindbodyonline.com/x" }), { ...ctx, observedOn: "2026-06-01" });
+  prev.software.current.push({ platform_id: "squarespace", role: "website", detected_via: "script_fingerprint" });
+  const now = recordFromElement(el(1, { name: "Sun Yoga" }), ctx);
+  carryHistory(now, prev, "2026-11-10");
+  assert.deepEqual(now.software.current.map((s) => s.platform_id), ["mindbody"], "a widget that did not load is not a switch");
+  assert.deepEqual(now.software.previous, []);
+});
+
 test("a hand-seeded studio keeps its first-seen date and software history across refreshes", () => {
   const seed = { name: "Sun Yoga", website: "https://sunyoga.com", source: "https://example.com/list" };
   const prev = recordFromSeed(seed, ctx);

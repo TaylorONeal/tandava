@@ -29,6 +29,9 @@ const root = join(here, "..", "..");
 const p = (...a) => join(root, ...a);
 const readJson = async (f, fallback) => (existsSync(f) ? JSON.parse(await readFile(f, "utf8")) : fallback);
 
+/** Most styles taken from a studio's own pages; a longer list is page noise. */
+export const MAX_SITE_STYLES = 8;
+
 /** Public confidence floor for an unverified software observation. */
 export const PUBLIC_SOFTWARE_CONFIDENCE = 0.9;
 
@@ -294,7 +297,9 @@ export function applySiteCheck(rec, check, { shared = false, styleById = null } 
     rec.address.postal_code ??= f.postal_code ?? null;
     note("address.street");
   }
-  if (!rec.styles.length && check.styles?.length) {
+  // Style words across many pages of one site (a resort, a blog) name more than
+  // the studio teaches; past MAX_SITE_STYLES the list is not evidence of classes.
+  if (!rec.styles.length && check.styles?.length && check.styles.length <= MAX_SITE_STYLES) {
     rec.styles = styleById ? check.styles.filter((id) => styleById.has(id)) : [...check.styles];
     if (rec.styles.length) note("styles");
   }
@@ -341,12 +346,20 @@ export function carryHistory(rec, prev, today) {
   rec.last_verified_at = prev.last_verified_at ?? null;
   const nowIds = new Set(rec.software.current.map((s) => s.platform_id));
   const previous = [...(prev.software?.previous ?? [])];
+  // A vendor becomes past only when this check shows a different booking vendor
+  // in its place. Not seeing it this time (a widget that did not load, a site
+  // that timed out) keeps it current.
+  const realNowIds = new Set(rec.software.current.filter((s) => s.role !== "website" && s.platform_id !== "none").map((s) => s.platform_id));
   for (const old of prev.software?.current ?? []) {
     const still = rec.software.current.find((s) => s.platform_id === old.platform_id);
+    const auto = old.detected_via !== "manual" && old.detected_via !== "studio_stated";
     if (still) {
       still.observed_from = old.observed_from ?? still.observed_from;
       still.verified = old.verified || still.verified;
-    } else if ((old.detected_via !== "manual" && old.detected_via !== "studio_stated") || old.platform_id === "none") {
+    } else if (old.role === "website" && auto) {
+      // Which site builder hosts the pages is not booking history.
+      continue;
+    } else if (auto && old.platform_id !== "none" && realNowIds.size > 0) {
       previous.unshift({ ...old, observed_to: today });
     } else {
       rec.software.current.push(old);
