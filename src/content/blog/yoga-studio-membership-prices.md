@@ -16,9 +16,10 @@ whether they come or not, and you keep the lights on and the 6 pm class running.
 The price you put on it decides who says yes, and who still feels good about it
 in March.
 
-We read the public price pages of 86 yoga and Pilates businesses in the US, plus
-studios in Bali, the Philippines and a few other places. Everything here is in US
-dollars.
+We read the membership plans of 109 yoga and Pilates businesses in the US, plus
+studios in Bali, the Philippines and a few other places. In the US, 86 sell an
+unlimited month that renews: 67 for yoga and 20 for Pilates, with one studio in
+both. Everything here is in US dollars.
 
 **The short version:** the middle US yoga studio charges **$140 a month** for
 unlimited classes that renew. That pays off for the member on their sixth visit.
