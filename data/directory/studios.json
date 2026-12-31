@@ -374,7 +374,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "resnexus",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://reserve5.resnexus.com/resnexus/reservations/Newsletter/Subscribe",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -487,7 +499,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "cloudbeds",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://hotels.cloudbeds.com/en/reservation/pIFhZS",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": [
      {
       "platform_id": "squarespace",
@@ -614,6 +638,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "cloudbeds",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://us2.cloudbeds.com/en/reservation/4KFlZo",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -841,6 +876,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "cloudbeds",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://hotels.cloudbeds.com/en/reservation/tQUehB",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -951,18 +997,41 @@
    "software": {
     "current": [
      {
+      "platform_id": "guesty",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://nalunosara.guestybookings.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "bsport",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://cdn.bsport.io/scripts/widget.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "just show up",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 1
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -2108,7 +2177,7 @@
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+4915511520643",
    "email": null,
    "description": "JULY BABY Pilates is a pilates studio in Frankfurt, Germany.",
    "styles": [
@@ -2116,7 +2185,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "eversports",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://www.eversports.de/scl/july-baby-pilates",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -2138,6 +2219,12 @@
      "ref": "https://www.openstreetmap.org/node/12793389213",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:42:05.564Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://julybabypilates.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -2162,8 +2249,11 @@
     "styles": [
      0
     ],
-    "override": [
+    "phone": [
      1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:35:58.011Z",
@@ -2219,7 +2309,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "bsport",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://cdn.bsport.io/scripts/widget.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -2241,6 +2343,12 @@
      "ref": "https://www.openstreetmap.org/node/6063806975",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:42:05.564Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://lonapilates.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -2266,7 +2374,7 @@
      0
     ],
     "override": [
-     1
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:35:58.011Z",
@@ -2650,7 +2758,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "bsport",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://cdn.bsport.io/scripts/widget.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -3747,7 +3867,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "yogo",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://yogavidyaberlinmobil.yogobooking.de/frontend/index.html",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -4174,7 +4306,7 @@
     "website": "https://yourbody-yoursoul.de/",
     "website_domain": "yourbody-yoursoul.de",
     "instagram": "yourbodyyoursoul.studio",
-    "facebook": null,
+    "facebook": "https://www.facebook.com/p",
     "youtube": null,
     "tiktok": null,
     "booking": null
@@ -4182,10 +4314,29 @@
    "phone": null,
    "email": null,
    "description": "Your Body Your Soul is a yoga studio in Frankfurt, Germany.",
-   "styles": [],
+   "styles": [
+    "breathwork",
+    "functional-mobility",
+    "meditation",
+    "pilates",
+    "slow-gentle",
+    "yin"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "eversports",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://www.eversports.de/s/your-body-your-soul-1",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -4209,6 +4360,12 @@
      "fetched_at": "2026-11-11T05:42:05.564Z"
     },
     {
+     "type": "website",
+     "ref": "https://yourbody-yoursoul.de/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://yourbody-yoursoul.de/",
      "license": null,
@@ -4228,8 +4385,14 @@
     "geo": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:35:58.011Z",
@@ -4296,6 +4459,17 @@
       "role": "system_of_record",
       "detected_via": "booking_link_domain",
       "evidence": "https://momence.com/m/58763",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 2
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/yegor-aymcbali/30min",
       "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
@@ -4603,7 +4777,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "synxis",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://be.synxis.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -5431,7 +5617,7 @@
       "platform_id": "momence",
       "role": "system_of_record",
       "detected_via": "script_fingerprint",
-      "evidence": "https://momence.com/l/vrhoDBvy",
+      "evidence": "https://momence.com/The-IN-Movement/New-BegINnings-(Ice-and-Breath",
       "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
@@ -8407,6 +8593,7 @@
    "email": null,
    "description": "Agama Yoga Green Hall is a yoga studio in Koh Phangan, Thailand.",
    "styles": [
+    "chair-adaptive",
     "hatha",
     "kundalini",
     "power",
@@ -8523,6 +8710,7 @@
    "email": null,
    "description": "Agama Yoga Srithanu Campus is a yoga studio in Koh Phangan, Thailand.",
    "styles": [
+    "chair-adaptive",
     "hatha",
     "kundalini",
     "power",
@@ -9317,7 +9505,7 @@
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+66634956471",
    "email": null,
    "description": "Jangalika, House of Ashtanga Yoga is a yoga studio in Koh Phangan, Thailand.",
    "styles": [
@@ -9349,6 +9537,12 @@
      "fetched_at": "2026-11-11T05:42:53.012Z"
     },
     {
+     "type": "website",
+     "ref": "https://mannuyoga.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://mannuyoga.com/jangalika/",
      "license": null,
@@ -9371,8 +9565,11 @@
     "styles": [
      0
     ],
-    "override": [
+    "phone": [
      1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:42:03.019Z",
@@ -9725,12 +9922,12 @@
    "closed_year": null,
    "market": "koh-phangan",
    "address": {
-    "street": null,
+    "street": "58/34 Moo 8, Haad Salad",
     "area": null,
     "locality": "Koh Phangan",
     "region_code": "84",
     "region_name": "Surat Thani",
-    "postal_code": null,
+    "postal_code": "84280",
     "country_code": "TH",
     "country_name": "Thailand"
    },
@@ -9744,18 +9941,41 @@
     "website": "https://pyramidyoga.com/",
     "website_domain": "pyramidyoga.com",
     "instagram": "pyramidkohphangan",
-    "facebook": null,
+    "facebook": "https://www.facebook.com/PyramidKohPhangan",
     "youtube": null,
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+66810452174",
    "email": null,
    "description": "Pyramid Yoga Center is a yoga studio in Koh Phangan, Thailand.",
-   "styles": [],
+   "styles": [
+    "alignment-based",
+    "breathwork",
+    "ecstatic-dance",
+    "functional-mobility",
+    "meditation",
+    "power",
+    "seniors",
+    "slow-gentle",
+    "sound-bath",
+    "yoga-nidra"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "kajabi",
+      "role": "on_demand",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://chakrayoga.mykajabi.com/offers/5joQUCgA",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -9779,6 +9999,12 @@
      "fetched_at": "2026-11-11T05:42:53.012Z"
     },
     {
+     "type": "website",
+     "ref": "https://pyramidyoga.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://pyramidyoga.com/",
      "license": null,
@@ -9798,8 +10024,20 @@
     "geo": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "phone": [
+     1
+    ],
+    "address.street": [
+     1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:42:03.019Z",
@@ -9862,7 +10100,30 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "tickettailor",
+      "role": "payments",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://www.tickettailor.com/all-tickets-by-event/sammakaruna/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.7,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "cloudbeds",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://us2.cloudbeds.com/reservation/d1oJri",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -10649,7 +10910,7 @@
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+14153746580",
    "email": null,
    "description": "Active Pilates is a pilates studio in San Francisco, CA.",
    "styles": [
@@ -10657,7 +10918,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://clients.mindbodyonline.com/classic/home",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -10679,6 +10952,12 @@
      "ref": "https://www.openstreetmap.org/node/5840675556",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:37:22.917Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://active-pilates.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -10703,8 +10982,11 @@
     "styles": [
      0
     ],
-    "override": [
+    "phone": [
      1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:30:41.625Z",
@@ -11648,12 +11930,12 @@
    "closed_year": null,
    "market": "san-francisco",
    "address": {
-    "street": null,
+    "street": "493 Sanchez Street",
     "area": null,
     "locality": "San Francisco",
     "region_code": "CA",
     "region_name": "California",
-    "postal_code": null,
+    "postal_code": "94114",
     "country_code": "US",
     "country_name": "United States"
    },
@@ -11667,7 +11949,7 @@
     "website": "https://www.brightstarpilates.com/",
     "website_domain": "brightstarpilates.com",
     "instagram": "brightstarpilates",
-    "facebook": null,
+    "facebook": "https://www.facebook.com/brightstarpilates",
     "youtube": null,
     "tiktok": null,
     "booking": null
@@ -11680,7 +11962,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://clients.mindbodyonline.com/classic/ws",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -11702,6 +11996,12 @@
      "ref": "https://www.openstreetmap.org/node/12727181306",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:37:22.917Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://www.brightstarpilates.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -11726,8 +12026,14 @@
     "styles": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "address.street": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:30:41.625Z",
@@ -11987,6 +12293,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -13107,6 +13424,17 @@
       "confidence": 0.95,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/folksf-rachel/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -13874,6 +14202,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -15784,6 +16123,7 @@
     "candlelit",
     "gentle-yoga",
     "meditation",
+    "power",
     "restorative",
     "seniors",
     "sound-bath",
@@ -17002,7 +17342,30 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/bigshouldersyoga/bsy-info-call",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "tula",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://tulasoftware.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -17260,18 +17623,30 @@
    "software": {
     "current": [
      {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://bodybarpilates.marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "just show up",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 1
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -17384,18 +17759,30 @@
    "software": {
     "current": [
      {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://bodybarpilates.marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "just show up",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 1
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -17593,12 +17980,12 @@
     "website": "https://bkmetrochicago.org/",
     "website_domain": "bkmetrochicago.org",
     "instagram": "chicago_brahma_kumaris",
-    "facebook": null,
+    "facebook": "https://www.facebook.com/bkwsochicago",
     "youtube": null,
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+17736986339",
    "email": null,
    "description": "Brahma Kumaris Meditation Center is a yoga studio in Chicago, IL.",
    "styles": [
@@ -17606,7 +17993,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "none",
+      "role": "system_of_record",
+      "detected_via": "studio_stated",
+      "evidence": "Just Drop In",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.9,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -17628,6 +18027,12 @@
      "ref": "https://www.openstreetmap.org/node/6744908267",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:38:11.711Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://bkmetrochicago.org/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -17652,8 +18057,14 @@
     "styles": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "phone": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:31:36.108Z",
@@ -19338,6 +19749,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "studiogrowth",
+      "role": "system_of_record",
+      "detected_via": "iframe",
+      "evidence": "https://inpoweredyoga.studiogrowth.com/schedule",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -20000,6 +20422,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -20942,6 +21375,17 @@
       "observed_from": "2026-11-11",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "tula",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://tulasoftware.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -22803,12 +23247,12 @@
    "closed_year": null,
    "market": "new-york",
    "address": {
-    "street": null,
+    "street": "618 Washington Street",
     "area": null,
     "locality": "Hoboken",
     "region_code": "NJ",
     "region_name": "New Jersey",
-    "postal_code": null,
+    "postal_code": "07030",
     "country_code": "US",
     "country_name": "United States"
    },
@@ -22821,19 +23265,39 @@
    "links": {
     "website": "https://suryayogaacademy.com/pages/surya-yoga-hoboken",
     "website_domain": "suryayogaacademy.com",
-    "instagram": null,
-    "facebook": null,
+    "instagram": "suryayogaacademy",
+    "facebook": "https://www.facebook.com/SuryaYogaAcademy",
     "youtube": null,
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+12017987498",
    "email": null,
    "description": "Surya Yoga Academy is a yoga studio in New York, NY.",
-   "styles": [],
+   "styles": [
+    "chair-adaptive",
+    "hot",
+    "pilates",
+    "prenatal",
+    "sculpt",
+    "slow-gentle",
+    "stretch-release"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://clients.mindbodyonline.com/classic/ws",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -22857,6 +23321,12 @@
      "fetched_at": "2026-11-11T05:39:17.876Z"
     },
     {
+     "type": "website",
+     "ref": "https://suryayogaacademy.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://suryayogaacademy.com/pages/surya-yoga-hoboken",
      "license": null,
@@ -22876,8 +23346,23 @@
     "geo": [
      0
     ],
-    "override": [
+    "links.instagram": [
      1
+    ],
+    "links.facebook": [
+     1
+    ],
+    "phone": [
+     1
+    ],
+    "address.street": [
+     1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -23278,7 +23763,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -24374,7 +24871,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "recess",
+      "role": "on_demand",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://yoga-agora.recess.tv/app/open/auth/sign-in",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": [
      {
       "platform_id": "squarespace",
@@ -25153,7 +25662,7 @@
     "website": "https://renewdforlife.com/",
     "website_domain": "renewdforlife.com",
     "instagram": "renewd4life",
-    "facebook": null,
+    "facebook": "https://www.facebook.com/Renewd4life",
     "youtube": null,
     "tiktok": null,
     "booking": null
@@ -25161,10 +25670,27 @@
    "phone": "+19292847272",
    "email": null,
    "description": "Renew'd is a yoga studio in New York, NY.",
-   "styles": [],
+   "styles": [
+    "alignment-based",
+    "chair-adaptive",
+    "kids-family",
+    "slow-gentle"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "wellnessliving",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://www.wellnessliving.com/rs/skin-widget-static.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -25188,6 +25714,12 @@
      "fetched_at": "2026-11-11T05:39:17.876Z"
     },
     {
+     "type": "website",
+     "ref": "https://renewdforlife.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://renewdforlife.com/",
      "license": null,
@@ -25207,8 +25739,14 @@
     "geo": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -25683,7 +26221,30 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "squarespace",
+      "role": "website",
+      "detected_via": "booking_link_domain",
+      "evidence": "http://static1.squarespace.com/static/63c8a89767ac2c30ae93510e/t/69657c2d6716e902a59f40dd/1768258605120/2-Week-Trial-GIFv1.gif",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -25705,6 +26266,12 @@
      "ref": "https://www.openstreetmap.org/node/2552883693",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:39:17.876Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://www.thefurnacenewyork.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -25730,7 +26297,7 @@
      0
     ],
     "override": [
-     1
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -26034,6 +26601,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "karmasoft",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://app.karmasoft.io/iframe-resize.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -26139,13 +26717,31 @@
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+15163713715",
    "email": null,
    "description": "Peaceful Presence is a yoga studio in Cedarhurst, NY.",
-   "styles": [],
+   "styles": [
+    "alignment-based",
+    "breathwork",
+    "gentle-yoga",
+    "kripalu",
+    "meditation"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "none",
+      "role": "system_of_record",
+      "detected_via": "studio_stated",
+      "evidence": "Text to book",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.9,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -26169,6 +26765,12 @@
      "fetched_at": "2026-11-11T05:39:17.876Z"
     },
     {
+     "type": "website",
+     "ref": "https://peacefulpresence.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://peacefulpresence.com/",
      "license": null,
@@ -26188,8 +26790,14 @@
     "geo": [
      0
     ],
-    "override": [
+    "phone": [
      1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -26559,6 +27167,17 @@
       "detected_via": "script_fingerprint",
       "evidence": "https://widgets.healcode.com/javascripts/healcode.js",
       "observed_from": "2026-11-11",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://widget.hellowalla.com/gift-cards",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -27248,6 +27867,17 @@
       "confidence": 0.95,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/yogawithsophia",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -27368,18 +27998,41 @@
    "software": {
     "current": [
      {
+      "platform_id": "tickettailor",
+      "role": "payments",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://www.tickettailor.com/events/babycobrayoga",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.7,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "studiogrowth",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://babycobra.studiogrowth.com/buy",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "walk-ins only",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 1
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -27484,7 +28137,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -27506,6 +28171,12 @@
      "ref": "https://www.openstreetmap.org/node/12724672319",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:39:17.876Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://bayridgepilates.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     }
    ],
    "field_sources": {
@@ -27705,6 +28376,17 @@
       "observed_from": "2026-11-11",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -28691,7 +29373,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "ezfacility",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://mocc.ezfacility.com/Membership",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -30176,7 +30870,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "bookee",
+      "role": "system_of_record",
+      "detected_via": "iframe",
+      "evidence": "https://coreculturepilates.onbookee.com/public/forms/011d4c24-7600-4b42-a3f5-0c4f72bddf5e",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -31223,6 +31929,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "studiogrowth",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://dayayoga.studiogrowth.com/classpack/859",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -31764,6 +32481,17 @@
       "observed_from": "2026-11-11",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      },
@@ -32990,6 +33718,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -33112,6 +33851,17 @@
       "observed_from": "2026-11-11",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -33239,7 +33989,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -33857,6 +34619,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -36756,7 +37529,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://studiometamorphosis.marianatek.com/auth/password_reset_email",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -36868,7 +37653,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://studiometamorphosis.marianatek.com/auth/password_reset_email",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -37110,6 +37907,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://api.hellowalla.com/previews/164255",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -37920,7 +38728,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://messenger.mindbodyonline.com/widget",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -38914,6 +39734,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "bookee",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://pilatescovenllc.onbookee.com/embed/index.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -39030,6 +39861,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://api.hellowalla.com/previews/122162",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -39283,6 +40125,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://widget.hellowalla.com/video-on-demand",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -39382,13 +40235,13 @@
    "links": {
     "website": "http://www.pilateshouse.net/",
     "website_domain": "pilateshouse.net",
-    "instagram": null,
-    "facebook": null,
+    "instagram": "pilateshousenyc",
+    "facebook": "https://www.facebook.com/pilateshousenyc",
     "youtube": null,
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+12125951979",
    "email": null,
    "description": "Pilates House is a pilates studio in New York, NY.",
    "styles": [
@@ -39396,7 +40249,41 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "squarespace",
+      "role": "website",
+      "detected_via": "booking_link_domain",
+      "evidence": "http://static1.squarespace.com/static/51110a06e4b0837c1582c209/t/5b6b177a03ce64597faa2d37/1612194606841/PilatesHouse-Social.png",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "arketa",
+      "role": "system_of_record",
+      "detected_via": "iframe",
+      "evidence": "https://app.arketa.co/iframe/pilateshousenyc/schedule",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -39418,6 +40305,12 @@
      "ref": "https://www.openstreetmap.org/node/11117824265",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:39:17.876Z"
+    },
+    {
+     "type": "website",
+     "ref": "http://www.pilateshouse.net/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -39442,8 +40335,17 @@
     "styles": [
      0
     ],
-    "override": [
+    "links.instagram": [
      1
+    ],
+    "links.facebook": [
+     1
+    ],
+    "phone": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -39506,6 +40408,17 @@
       "detected_via": "booking_link_domain",
       "evidence": "https://momence.com/m/61082",
       "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://widget.hellowalla.com/loader/v1/walla-widget-loader.js&",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -41248,7 +42161,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://api.hellowalla.com/previews/5342",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -42082,6 +43007,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "recess",
+      "role": "on_demand",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://st-marks-yoga.recess.tv/app/open/auth/sign-in",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -43431,7 +44367,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "bookee",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://moveluxurywellness.onbookee.com/embed/index.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -44824,7 +45772,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://widget.hellowalla.com/packages/3371",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -46730,12 +47690,12 @@
    "closed_year": null,
    "market": "new-york",
    "address": {
-    "street": null,
+    "street": "1232 Bay Street",
     "area": null,
     "locality": "Staten Island",
     "region_code": "NY",
     "region_name": "New York",
-    "postal_code": null,
+    "postal_code": "10305",
     "country_code": "US",
     "country_name": "United States"
    },
@@ -46754,13 +47714,38 @@
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+17189810010",
    "email": null,
    "description": "Be Yoga & Dance is a yoga studio in New York, NY.",
-   "styles": [],
+   "styles": [
+    "alignment-based",
+    "anusara",
+    "baptiste-power-vinyasa",
+    "breathwork",
+    "functional-mobility",
+    "jivamukti",
+    "kripalu",
+    "meditation",
+    "slow-gentle",
+    "sound-bath",
+    "trauma-informed",
+    "vinyasa"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "momence",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://momence.com/m/970273",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -46784,6 +47769,12 @@
      "fetched_at": "2026-11-11T05:39:17.876Z"
     },
     {
+     "type": "website",
+     "ref": "https://www.beyogadance.net/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://www.beyogadance.net/",
      "license": null,
@@ -46803,8 +47794,17 @@
     "geo": [
      0
     ],
-    "override": [
+    "phone": [
      1
+    ],
+    "address.street": [
+     1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -46947,7 +47947,7 @@
     "website": "https://somelikeithotyogaandwellness.com/",
     "website_domain": "somelikeithotyogaandwellness.com",
     "instagram": "somelikeit_hotyogaandwellness",
-    "facebook": null,
+    "facebook": "https://www.facebook.com/SomeLikeItHotYogaandWellness",
     "youtube": null,
     "tiktok": null,
     "booking": null
@@ -46960,7 +47960,30 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "squarespace",
+      "role": "website",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://assets.squarespace.com/universal/default-favicon.ico",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://widgets.healcode.com/javascripts/healcode.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -46982,6 +48005,12 @@
      "ref": "https://www.openstreetmap.org/node/10195939242",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:39:17.876Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://somelikeithotyogaandwellness.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -47006,8 +48035,11 @@
     "styles": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:33:04.900Z",
@@ -47421,7 +48453,19 @@
    "styles": [],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "honeybook",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://www.honeybook.com/p.png",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -47551,7 +48595,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "bookee",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://anahatayogasanctuary.onbookee.com/embed/index.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -47919,6 +48975,17 @@
       "confidence": 0.95,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/hello-bpilatesaustin/discovery-call",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -48046,6 +49113,17 @@
       "detected_via": "booking_link_domain",
       "evidence": "https://clients.mindbodyonline.com/ASP/main_shop.asp",
       "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 2
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/bsy200hourteachertrainingdallas",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -49206,18 +50284,30 @@
    "software": {
     "current": [
      {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://clients-content.mindbodyonline.com/studios/flowyogatexas/staff/100000192_large.jpg",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 2
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "just show up",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 2
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -49336,18 +50426,30 @@
    "software": {
     "current": [
      {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://clients-content.mindbodyonline.com/studios/flowyogatexas/staff/100000192_large.jpg",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "just show up",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 1
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -49460,18 +50562,30 @@
    "software": {
     "current": [
      {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://clients-content.mindbodyonline.com/studios/flowyogatexas/staff/100000192_large.jpg",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "just show up",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 1
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -49597,7 +50711,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/hausofbpilates-info/mat-teacher-training-call",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -50573,6 +51699,17 @@
       "confidence": 0.95,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/zoe-presentpracticeyoga/15min",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -50686,7 +51823,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -50826,6 +51975,28 @@
       "detected_via": "script_fingerprint",
       "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
       "observed_from": "2026-11-11",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/bodylab-pureyogatexas",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -51198,18 +52369,30 @@
       "source": 2
      },
      {
+      "platform_id": "karmasoft",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://studiosatya.karmasoft.io/member/accounts/sign_in",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 2
+     }
+    ],
+    "previous": [
+     {
       "platform_id": "none",
       "role": "system_of_record",
       "detected_via": "studio_stated",
       "evidence": "Walk-ins Welcome",
       "observed_from": "2026-12-31",
-      "observed_to": null,
+      "observed_to": "2026-12-31",
       "confidence": 0.9,
       "verified": false,
       "source": 2
      }
-    ],
-    "previous": []
+    ]
    },
    "offers": {
     "teacher_training": null,
@@ -51341,6 +52524,17 @@
       "detected_via": "booking_link_domain",
       "evidence": "https://app.arketa.co/sukhayogaaustin/pricing/checkout/hWpGnP4t9jI1WDDPLB8o",
       "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/namaste-sukhayogaaustin/15-minute-chat-about-sukha-yoga-teacher-trainings",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -51480,6 +52674,17 @@
       "confidence": 0.95,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/namaste-sukhayogaaustin/15-minute-chat-about-sukha-yoga-teacher-trainings",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -51611,6 +52816,17 @@
       "detected_via": "booking_link_domain",
       "evidence": "https://app.arketa.co/sukhayogaaustin/pricing/checkout/hWpGnP4t9jI1WDDPLB8o",
       "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/namaste-sukhayogaaustin/15-minute-chat-about-sukha-yoga-teacher-trainings",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -52257,22 +53473,20 @@
    "email": null,
    "description": "Yoga East Austin is a yoga studio in East Austin, Austin, TX.",
    "styles": [
-    "aerial",
+    "ashtanga",
     "bikram",
     "breathwork",
-    "forrest",
     "hatha",
-    "hiit",
     "hot-26-2",
     "kids-family",
-    "led-primary",
+    "mat-pilates",
     "meditation",
-    "mysore",
-    "pilates",
+    "restorative",
     "rocket",
     "seniors",
-    "slow-gentle",
+    "slow-flow",
     "vinyasa",
+    "yin",
     "yoga-for-mobility"
    ],
    "levels": [],
@@ -52456,6 +53670,17 @@
       "detected_via": "iframe",
       "evidence": "https://app.arketa.co/iframe/present-practice-yoga/schedule",
       "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/zoe-presentpracticeyoga/15min",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,
@@ -54476,7 +55701,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://widget.hellowalla.com/loader/v1/walla-widget-loader.js",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -55309,7 +56546,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://api.hellowalla.com/previews/66623",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -55334,7 +56583,7 @@
     },
     {
      "type": "website",
-     "ref": "https://www.breathehotyoga.com/",
+     "ref": "https://breathehotyoga.com/",
      "license": null,
      "fetched_at": "2026-12-31T00:00:00Z"
     },
@@ -55418,7 +56667,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://api.hellowalla.com/previews/66623",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -55440,6 +56701,12 @@
      "ref": "https://www.openstreetmap.org/node/2396712678",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:36:30.624Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://breathehotyoga.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     }
    ],
    "field_sources": {
@@ -55518,7 +56785,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://api.hellowalla.com/previews/66623",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -55540,6 +56819,12 @@
      "ref": "https://www.openstreetmap.org/node/6579698689",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:36:30.624Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://breathehotyoga.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "website",
@@ -55565,7 +56850,7 @@
      0
     ],
     "override": [
-     1
+     2
     ]
    },
    "first_seen_at": "2026-11-10T20:39:56.715Z",
@@ -56030,6 +57315,17 @@
       "observed_from": "2026-11-10",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 1
      }
@@ -56683,6 +57979,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -57124,7 +58431,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://api.hellowalla.com/previews/7689575",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": [
      {
       "platform_id": "squarespace",
@@ -57579,7 +58898,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://inspireseattle.marianaiframes.com/polyfills",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -57954,6 +59285,17 @@
       "confidence": 0.5,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "mariana-tek",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://marianatek.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
@@ -58304,7 +59646,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "boulevard",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://blvd.app/@liftedbeautyandwellness/login",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -58436,7 +59790,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "walla",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://widget.hellowalla.com/account",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -60880,7 +62246,19 @@
    ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "squarespace",
+      "role": "website",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://assets.squarespace.com/universal/default-favicon.ico",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.5,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -60902,6 +62280,12 @@
      "ref": "https://www.openstreetmap.org/node/9847318321",
      "license": "ODbL-1.0",
      "fetched_at": "2026-11-11T05:36:30.624Z"
+    },
+    {
+     "type": "website",
+     "ref": "https://www.studiojacks.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
     },
     {
      "type": "manual",
@@ -60927,7 +62311,7 @@
      0
     ],
     "override": [
-     1
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:29:42.348Z",
@@ -60970,7 +62354,7 @@
     "website": "https://www.yogaseattle.com/",
     "website_domain": "yogaseattle.com",
     "instagram": null,
-    "facebook": null,
+    "facebook": "https://www.facebook.com/yogaseattle",
     "youtube": null,
     "tiktok": null,
     "booking": null
@@ -60978,10 +62362,32 @@
    "phone": null,
    "email": null,
    "description": "The Center for Yoga is a yoga studio in Seattle, WA.",
-   "styles": [],
+   "styles": [
+    "alignment-based",
+    "breathwork",
+    "chair-adaptive",
+    "hatha",
+    "hot",
+    "power-c2",
+    "restorative",
+    "slow-gentle",
+    "vinyasa"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "mindbody",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://widgets.healcode.com/",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -61005,6 +62411,12 @@
      "fetched_at": "2026-11-11T05:36:30.624Z"
     },
     {
+     "type": "website",
+     "ref": "https://www.yogaseattle.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://www.yogaseattle.com/",
      "license": null,
@@ -61024,8 +62436,14 @@
     "geo": [
      0
     ],
-    "override": [
+    "links.facebook": [
      1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:29:42.348Z",
@@ -61620,8 +63038,8 @@
    "links": {
     "website": "https://www.yogatree.com",
     "website_domain": "yogatree.com",
-    "instagram": null,
-    "facebook": null,
+    "instagram": "yogatreeseattle",
+    "facebook": "https://www.facebook.com/pg",
     "youtube": null,
     "tiktok": null,
     "booking": null
@@ -61629,7 +63047,21 @@
    "phone": null,
    "email": null,
    "description": "The Yoga Tree is a yoga studio in Seattle, WA.",
-   "styles": [],
+   "styles": [
+    "breathwork",
+    "chair-yoga",
+    "hatha",
+    "hot",
+    "meditation",
+    "prenatal",
+    "restorative",
+    "slow-gentle",
+    "somatic",
+    "stretch-release",
+    "trauma-informed",
+    "yoga-for-mobility",
+    "yoga-nidra"
+   ],
    "levels": [],
    "software": {
     "current": [
@@ -61671,7 +63103,7 @@
      "type": "website",
      "ref": "https://www.yogatree.com/",
      "license": null,
-     "fetched_at": "2026-11-10T00:00:00Z"
+     "fetched_at": "2026-12-31T00:00:00Z"
     }
    ],
    "field_sources": {
@@ -61692,6 +63124,15 @@
     ],
     "links.website_domain": [
      0
+    ],
+    "links.instagram": [
+     1
+    ],
+    "links.facebook": [
+     1
+    ],
+    "styles": [
+     1
     ]
    },
    "first_seen_at": "2026-11-10T19:29:42.348Z",
@@ -62413,19 +63854,40 @@
    "links": {
     "website": "https://wallingfordyoga.com/",
     "website_domain": "wallingfordyoga.com",
-    "instagram": null,
+    "instagram": "christyfisher756",
     "facebook": null,
     "youtube": null,
     "tiktok": null,
     "booking": null
    },
-   "phone": null,
+   "phone": "+12065472172",
    "email": null,
    "description": "Wallingford Studio is a yoga studio in Seattle, WA.",
-   "styles": [],
+   "styles": [
+    "breathwork",
+    "gentle-yoga",
+    "kids-family",
+    "kripalu",
+    "meditation",
+    "restorative",
+    "viniyoga",
+    "yoga-nidra"
+   ],
    "levels": [],
    "software": {
-    "current": [],
+    "current": [
+     {
+      "platform_id": "punchpass",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://wallingfordyoga.punchpass.com/passes/213958",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     }
+    ],
     "previous": []
    },
    "offers": {
@@ -62449,6 +63911,12 @@
      "fetched_at": "2026-11-11T05:36:30.624Z"
     },
     {
+     "type": "website",
+     "ref": "https://wallingfordyoga.com/",
+     "license": null,
+     "fetched_at": "2026-12-31T00:00:00Z"
+    },
+    {
      "type": "manual",
      "ref": "https://wallingfordyoga.com/",
      "license": null,
@@ -62468,8 +63936,17 @@
     "geo": [
      0
     ],
-    "override": [
+    "links.instagram": [
      1
+    ],
+    "phone": [
+     1
+    ],
+    "styles": [
+     1
+    ],
+    "override": [
+     2
     ]
    },
    "first_seen_at": "2026-11-10T19:29:42.348Z",
@@ -62672,6 +64149,17 @@
       "observed_from": "2026-11-11",
       "observed_to": null,
       "confidence": 0.5,
+      "verified": false,
+      "source": 2
+     },
+     {
+      "platform_id": "fitdegree",
+      "role": "system_of_record",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://app.fitdegree.com/t/dashboard/fitspot/462/store/gift-cards",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
       "verified": false,
       "source": 2
      }
@@ -63068,6 +64556,17 @@
       "detected_via": "iframe",
       "evidence": "https://app.arketa.co/iframe/soulhealingcollective/form/subscribe",
       "observed_from": "2026-11-10",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
+     },
+     {
+      "platform_id": "fitdegree",
+      "role": "system_of_record",
+      "detected_via": "script_fingerprint",
+      "evidence": "https://support.fitdegree.com/widget/fd-widget.min.js",
+      "observed_from": "2026-12-31",
       "observed_to": null,
       "confidence": 0.95,
       "verified": false,

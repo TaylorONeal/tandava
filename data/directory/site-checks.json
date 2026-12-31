@@ -67,7 +67,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "3rdeyemeditationlounge.com": {
       "checked_on": "2026-12-31",
@@ -80,7 +80,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "5boropoweryoga.com": {
       "checked_on": "2026-12-31",
@@ -102,6 +102,13 @@
           "detected_via": "script_fingerprint",
           "evidence": "https://widgets.healcode.com/javascripts/healcode.js",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://widget.hellowalla.com/gift-cards",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -112,8 +119,7 @@
         "powr.io",
         "projecthospitality.org",
         "static.dudamobile.com",
-        "track.pstmrk.it",
-        "widget.hellowalla.com"
+        "track.pstmrk.it"
       ],
       "facts": {
         "instagram": "5boropoweryoga",
@@ -129,7 +135,7 @@
         "restorative",
         "seniors"
       ],
-      "version": 2
+      "version": 3
     },
     "8limbsyoga.com": {
       "checked_on": "2026-12-31",
@@ -191,7 +197,7 @@
         "trauma-informed",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "abhayayoga.com": {
       "checked_on": "2026-12-31",
@@ -258,7 +264,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "absoluteboutiquefitness.com": {
       "checked_on": "2026-11-11",
@@ -309,7 +315,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "activ8studio.com": {
       "checked_on": "2026-12-31",
@@ -338,7 +344,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -346,6 +352,41 @@
         "platforms": [],
         "unmatched_hosts": []
       }
+    },
+    "active-pilates.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://active-pilates.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://active-pilates.com/",
+        "https://active-pilates.com/rates/"
+      ],
+      "platforms": [
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://clients.mindbodyonline.com/classic/home",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "api.w.org",
+        "s.w.org"
+      ],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": "4153746580",
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "reformer-pilates"
+      ],
+      "version": 3
     },
     "aditistudio.com": {
       "checked_on": "2026-12-31",
@@ -417,7 +458,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "agamayoga.com": {
       "checked_on": "2026-12-31",
@@ -429,7 +470,11 @@
         "https://agamayoga.com/shop/",
         "https://agamayoga.com/calendar/",
         "https://agamayoga.com/my-account/",
-        "https://agamayoga.com/teacher-trainings/"
+        "https://agamayoga.com/teacher-trainings/",
+        "https://agamayoga.com/calendar-free-events/",
+        "https://agamayoga.com/product/mahavidya-introduction/",
+        "https://agamayoga.com/course/kali-mahavidyas/",
+        "https://agamayoga.com/course/ganesha-initiation/"
       ],
       "platforms": [],
       "unmatched_hosts": [
@@ -450,13 +495,14 @@
       },
       "offline_booking": null,
       "styles": [
+        "chair-adaptive",
         "hatha",
         "kundalini",
         "power",
         "restorative",
         "yin"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -493,6 +539,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://momence.com/m/58763",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/yegor-aymcbali/30min",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -500,7 +553,6 @@
         "alchemybali.com",
         "aymckula.com",
         "browser.sentry-cdn.com",
-        "calendly.com",
         "ibuku.com",
         "kulkulfarmbali.com",
         "panorama.wixapps.net",
@@ -531,7 +583,20 @@
         "sound-bath",
         "yin"
       ],
-      "version": 2
+      "version": 3
+    },
+    "alignpilateshoboken.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.alignpilateshoboken.com/",
+      "status": "fetch_error",
+      "http_status": null,
+      "pages": [],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": null,
+      "offline_booking": null,
+      "styles": [],
+      "version": 3
     },
     "alinepilatesnyc.com": {
       "checked_on": "2026-12-31",
@@ -581,7 +646,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "allyoganyc.com": {
       "checked_on": "2026-12-31",
@@ -594,7 +659,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "anahatayogaatx.com": {
       "checked_on": "2026-12-31",
@@ -608,9 +673,16 @@
         "https://www.anahatayogaatx.com/classes",
         "https://www.anahatayogaatx.com/community"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "bookee",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://anahatayogasanctuary.onbookee.com/embed/index.js",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "anahatayogasanctuary.onbookee.com",
         "browser.sentry-cdn.com",
         "crm.gokenko.com",
         "panorama.wixapps.net"
@@ -644,19 +716,37 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3
+    },
+    "ananda-iyc.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "http://www.ananda-iyc.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.ananda-iyc.com/"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "breathwork",
+        "iyengar"
+      ],
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
         "rendered_on": "2026-12-31",
         "platforms": [],
-        "unmatched_hosts": [
-          "anahatayogasanctuary.onbookee.com",
-          "browser.sentry-cdn.com",
-          "cdn.lr-ingest.io",
-          "data.bookeeapp.com",
-          "panorama.wixapps.net"
-        ]
+        "unmatched_hosts": []
       }
     },
     "andyogastudios.com": {
@@ -735,7 +825,7 @@
         "reformer-pilates",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "arise.yoga": {
       "checked_on": "2026-12-31",
@@ -766,13 +856,19 @@
           "detected_via": "script_fingerprint",
           "evidence": "https://www.wellnessliving.com/rs/skin-widget-static.js",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/yogawithsophia",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "ariseyoga.squarespace.com",
         "assets.squarespace.com",
         "bodyworkbycarmela.com",
-        "calendly.com",
         "cordeliabrooklyn.com",
         "drdarrenweissman.com",
         "hannahfrancocreative.mypixieset.com",
@@ -815,7 +911,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "ashtangayogaaustin.com": {
       "checked_on": "2026-12-31",
@@ -850,7 +946,7 @@
       "styles": [
         "mysore"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -914,7 +1010,20 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
+    },
+    "athalifestyle.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.athalifestyle.com/",
+      "status": "fetch_error",
+      "http_status": null,
+      "pages": [],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": null,
+      "offline_booking": null,
+      "styles": [],
+      "version": 3
     },
     "atlaspilates.com": {
       "checked_on": "2026-12-31",
@@ -932,13 +1041,20 @@
         "https://atlaspilates.com/user-account/class-schedule/",
         "https://atlaspilates.com/34101/winter-workshop-jan-2027/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://widget.hellowalla.com/loader/v1/walla-widget-loader.js",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "hellowalla.com",
         "js.stripe.com",
         "stripe.com",
-        "widget.hellowalla.com",
         "zoom.com"
       ],
       "facts": {
@@ -952,24 +1068,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "r.stripe.com",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
     },
     "austinbodycollective.com": {
       "checked_on": "2026-12-31",
@@ -982,7 +1081,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "austinyogalounge.com": {
       "checked_on": "2026-12-31",
@@ -1046,7 +1145,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "babycobrayoga.com": {
       "checked_on": "2026-12-31",
@@ -1058,13 +1157,26 @@
         "https://babycobrayoga.com/training/",
         "https://babycobrayoga.com/membership/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "tickettailor",
+          "role": "payments",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://www.tickettailor.com/events/babycobrayoga",
+          "confidence": 0.7
+        },
+        {
+          "platform_id": "studiogrowth",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://babycobra.studiogrowth.com/buy",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "app.cleverwaiver.com",
-        "babycobra.studiogrowth.com",
-        "s.w.org",
-        "tickettailor.com"
+        "s.w.org"
       ],
       "facts": {
         "instagram": null,
@@ -1085,18 +1197,7 @@
         "vinyasa",
         "yoga-nidra"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "app.cleverwaiver.com",
-          "babycobra.studiogrowth.com",
-          "tickettailor.com"
-        ]
-      }
+      "version": 3
     },
     "balanceyoga.de": {
       "checked_on": "2026-12-31",
@@ -1109,7 +1210,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "barefeetwellness.com": {
       "checked_on": "2026-12-31",
@@ -1172,7 +1273,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "bayridgepilates.com": {
       "checked_on": "2026-12-31",
@@ -1185,10 +1286,16 @@
         "https://bayridgepilates.com/schedule/",
         "https://bayridgepilates.com/create-account/"
       ],
-      "platforms": [],
-      "unmatched_hosts": [
-        "marianatek.com"
+      "platforms": [
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
+        }
       ],
+      "unmatched_hosts": [],
       "facts": {
         "instagram": null,
         "facebook": null,
@@ -1201,17 +1308,7 @@
         "power",
         "reformer-pilates"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "bayridgepilates.marianaiframes.com",
-          "bayridgepilates.marianatek.com"
-        ]
-      }
+      "version": 3
     },
     "beachglasshyp.com": {
       "checked_on": "2026-12-31",
@@ -1246,7 +1343,7 @@
         "stretch-release",
         "yin"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -1275,6 +1372,99 @@
           "widgets.mindbodyonline.com"
         ]
       }
+    },
+    "bewegung-pur.de": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.bewegung-pur.de/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.bewegung-pur.de/",
+        "https://www.bewegung-pur.de/buchung/"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [
+        "api.w.org",
+        "t2e8fe4f4.emailsys1a.net",
+        "wpamelia.com",
+        "wpgridbuilder.com"
+      ],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "reformer-pilates"
+      ],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [],
+        "unmatched_hosts": [
+          "t2e8fe4f4.emailsys1a.net"
+        ]
+      }
+    },
+    "beyogadance.net": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.beyogadance.net/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.beyogadance.net/",
+        "https://www.beyogadance.net/prices",
+        "https://www.beyogadance.net/events-workshops",
+        "https://www.beyogadance.net/schedule-statenisland",
+        "https://www.beyogadance.net/200-hour-teacher-training",
+        "https://www.beyogadance.net/300hr-teacher-training-2025",
+        "https://www.beyogadance.net/category/all-products",
+        "https://www.beyogadance.net/mentorship-application"
+      ],
+      "platforms": [
+        {
+          "platform_id": "momence",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://momence.com/m/970273",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "amazon.com",
+        "browser.sentry-cdn.com",
+        "forms.gle",
+        "goodreads.com",
+        "panorama.wixapps.net"
+      ],
+      "facts": {
+        "instagram": "beyogasi",
+        "facebook": null,
+        "phone": "7189810010",
+        "street": "1232 Bay Street",
+        "postal_code": "10305"
+      },
+      "offline_booking": null,
+      "styles": [
+        "alignment-based",
+        "anusara",
+        "baptiste-power-vinyasa",
+        "breathwork",
+        "functional-mobility",
+        "jivamukti",
+        "kripalu",
+        "meditation",
+        "slow-gentle",
+        "sound-bath",
+        "trauma-informed",
+        "vinyasa"
+      ],
+      "version": 3
     },
     "beyondpilates.net": {
       "checked_on": "2026-12-31",
@@ -1319,7 +1509,9 @@
           "jp-api2.namesvr.dev",
           "vpnkoialt.win"
         ]
-      }
+      },
+      "last_attempt_on": "2026-12-31",
+      "last_attempt_status": "parked"
     },
     "bhaktisf.com": {
       "checked_on": "2026-12-31",
@@ -1356,7 +1548,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -1389,15 +1581,19 @@
           "assets.squarespace.com",
           "bucket.setmore.com",
           "cdn-s.acuityscheduling.com",
+          "cdn.commoninja.com",
+          "commoninja.com",
           "datadoghq-browser-agent.com",
           "embed.acuityscheduling.com",
           "js.stripe.com",
+          "lh3.googleusercontent.com",
           "m.stripe.com",
           "m.stripe.network",
           "secure.givelively.org",
           "static1.squarespace.com",
           "storage.setmore.com",
-          "via.placeholder.com"
+          "via.placeholder.com",
+          "website-assets.commoninja.com"
         ]
       }
     },
@@ -1441,7 +1637,7 @@
         "meditation",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "bigshouldersyoga.com": {
       "checked_on": "2026-12-31",
@@ -1460,9 +1656,23 @@
         "https://chicagoyoga.bigshouldersyoga.com/calendar/embed",
         "https://chicagoyoga.bigshouldersyoga.com/student/ondemand_widget"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/bigshouldersyoga/bsy-info-call",
+          "confidence": 0.95
+        },
+        {
+          "platform_id": "tula",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://tulasoftware.com/",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "calendly.com",
         "forms.gle",
         "fund.nnaf.org",
         "g.page",
@@ -1474,7 +1684,6 @@
         "prismatichealing.com",
         "salesiq.zoho.com",
         "tinyurl.com",
-        "tulasoftware.com",
         "youtu.be"
       ],
       "facts": {
@@ -1504,25 +1713,7 @@
         "trauma-informed",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "forms.gle",
-          "goldberrywoods.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "poetryfoundation.org",
-          "r.stripe.com",
-          "salesiq.zoho.com",
-          "salesiq.zohopublic.com",
-          "static.zohocdn.com"
-        ]
-      }
+      "version": 3
     },
     "bijayoga.com": {
       "checked_on": "2026-12-31",
@@ -1563,7 +1754,7 @@
         "postnatal",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "bilikyoga.com": {
       "checked_on": "2026-12-31",
@@ -1601,7 +1792,7 @@
         "trauma-informed",
         "vinyasa"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -1611,6 +1802,60 @@
           "browser.sentry-cdn.com",
           "engage.wixapps.net",
           "panorama.wixapps.net"
+        ]
+      }
+    },
+    "bkmetrochicago.org": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://bkmetrochicago.org/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://bkmetrochicago.org/",
+        "https://bkmetrochicago.org/event/",
+        "https://bkmetrochicago.org/ongoing-events/",
+        "https://bkmetrochicago.org/ongoing-events/",
+        "https://bkmetrochicago.org/events/2027-the-year-of-self-mastery-in-person/",
+        "https://bkmetrochicago.org/events/meditation-for-beginners-on-zoom-jan-2027/",
+        "https://bkmetrochicago.org/events/meditation-for-beginners-in-person-jan-2027/"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [
+        "api.w.org",
+        "api.whatsapp.com",
+        "brahmakumaris.org",
+        "brahmakumaris.zoom.us",
+        "get.adobe.com",
+        "rankmath.com",
+        "s.w.org",
+        "static.ctctcdn.com"
+      ],
+      "facts": {
+        "instagram": "chicago_brahma_kumaris",
+        "facebook": "https://www.facebook.com/bkwsochicago",
+        "phone": "+17736986339",
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": "Just Drop In",
+      "styles": [
+        "meditation",
+        "power",
+        "slow-gentle"
+      ],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [],
+        "unmatched_hosts": [
+          "api.whatsapp.com",
+          "brahmakumaris.org",
+          "brahmakumaris.zoom.us",
+          "constantcontact.com",
+          "listgrowth.ctctcdn.com",
+          "static.ctctcdn.com"
         ]
       }
     },
@@ -1640,13 +1885,19 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://clients.mindbodyonline.com/ASP/main_shop.asp",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/bsy200hourteachertrainingdallas",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "black-swan-yoga-san-antonio.myshopify.com",
         "bounceclients.com",
         "bsy.tv",
-        "calendly.com",
         "cdn.storepoint.co",
         "cdn.vimkit.app",
         "js.hsforms.net",
@@ -1683,7 +1934,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "blogspot.com": {
       "checked_on": "2026-12-31",
@@ -1720,7 +1971,9 @@
           "blogger.googleusercontent.com",
           "resources.blogblog.com"
         ]
-      }
+      },
+      "last_attempt_on": "2026-12-31",
+      "last_attempt_status": "http_error"
     },
     "bloompilatesstudio.com": {
       "checked_on": "2026-12-31",
@@ -1740,12 +1993,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/661bd9859e4dcb527909103e/t/66460f92e8b9514338ac17df/1715867538724/bloom-pilates-home-01.jpg",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "asparagus-bumblebee-efcb.squarespace.com",
         "assets.squarespace.com",
-        "marianatek.com",
         "opengraphprotocol.org"
       ],
       "facts": {
@@ -1762,27 +2021,7 @@
         "sculpt",
         "stretch-release"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "bloom.marianaiframes.com",
-          "performance.squarespace.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "blosmstudio.com": {
       "checked_on": "2026-12-31",
@@ -1826,7 +2065,7 @@
         "restorative",
         "sound-bath"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -1904,7 +2143,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "bluespiritcostarica.com": {
       "checked_on": "2026-12-31",
@@ -1917,7 +2156,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "bodhitreeyogaresort.com": {
       "checked_on": "2026-12-31",
@@ -1984,7 +2223,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -2045,7 +2284,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "bodybarpilates.com": {
       "checked_on": "2026-12-31",
@@ -2057,11 +2296,18 @@
         "https://bodybarpilates.com/account/",
         "https://bodybarpilates.com/first-time/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://bodybarpilates.marianatek.com/",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "acsbapp.com",
         "api.w.org",
-        "bodybarpilates.marianatek.com",
         "js.stripe.com",
         "s.w.org",
         "tegan.io",
@@ -2084,27 +2330,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "accessibe.com",
-          "acsbapp.com",
-          "analytics-ipv6.tiktokw.us",
-          "cdn.acsbapp.com",
-          "d.adroll.com",
-          "googleadservices.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "pixel.byspotify.com",
-          "s.adroll.com",
-          "tegan.io"
-        ]
-      }
+      "version": 3
     },
     "bodycenterstudios.com": {
       "checked_on": "2026-12-31",
@@ -2164,7 +2390,7 @@
         "reformer-pilates",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "bodycraftstudio.com": {
       "checked_on": "2026-12-31",
@@ -2210,7 +2436,7 @@
         "slow-gentle",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "bodynbrain.com": {
       "checked_on": "2026-12-31",
@@ -2266,7 +2492,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -2369,7 +2595,7 @@
         "sculpt",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -2444,7 +2670,7 @@
         "slow-gentle",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "boutiquepilatesnyc.com": {
       "checked_on": "2026-12-31",
@@ -2496,7 +2722,7 @@
         "slow-gentle",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "bpilatesaustin.com": {
       "checked_on": "2026-12-31",
@@ -2515,11 +2741,17 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://clients.mindbodyonline.com/classic/ws",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/hello-bpilatesaustin/discovery-call",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "browser.sentry-cdn.com",
-        "calendly.com",
         "panorama.wixapps.net"
       ],
       "facts": {
@@ -2531,9 +2763,10 @@
       },
       "offline_booking": null,
       "styles": [
-        "pilates"
+        "pilates",
+        "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "breathandbalancebodyworks.com": {
       "checked_on": "2026-12-31",
@@ -2554,7 +2787,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -2620,11 +2853,11 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "breathehotyoga.com": {
       "checked_on": "2026-12-31",
-      "homepage": "https://www.breathehotyoga.com/",
+      "homepage": "https://breathehotyoga.com/",
       "status": "ok",
       "http_status": 200,
       "pages": [
@@ -2634,9 +2867,16 @@
         "https://breathehotyoga.com/Schedule",
         "https://breathehotyoga.com/Workshops"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://api.hellowalla.com/previews/66623",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "api.hellowalla.com",
         "chelseaabril.com",
         "widget.hellowalla.com"
       ],
@@ -2657,30 +2897,47 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "browser.sentry-cdn.com",
-          "cdn.giftup.app",
-          "cdn.yourgift.cards",
-          "chelseaabril.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "js.sentry-cdn.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "process.yourgift.cards",
-          "r.stripe.com",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
+    },
+    "brightstarpilates.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.brightstarpilates.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.brightstarpilates.com/",
+        "https://www.brightstarpilates.com/pricing",
+        "https://www.brightstarpilates.com/book-online",
+        "https://www.brightstarpilates.com/services-8"
+      ],
+      "platforms": [
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://clients.mindbodyonline.com/classic/ws",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "browser.sentry-cdn.com",
+        "cdn.attn.tv",
+        "go.mindbodyonline.com",
+        "panorama.wixapps.net"
+      ],
+      "facts": {
+        "instagram": "brightstarpilates",
+        "facebook": "https://www.facebook.com/brightstarpilates",
+        "phone": null,
+        "street": "493 Sanchez Street",
+        "postal_code": "94114"
+      },
+      "offline_booking": null,
+      "styles": [
+        "pilates",
+        "yoga-for-mobility"
+      ],
+      "version": 3
     },
     "brooklynbornpilates.com": {
       "checked_on": "2026-12-31",
@@ -2712,7 +2969,7 @@
         "prenatal",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -2780,7 +3037,7 @@
         "postnatal",
         "prenatal"
       ],
-      "version": 2
+      "version": 3
     },
     "brooklynphysicaltherapy.com": {
       "checked_on": "2026-12-31",
@@ -2848,7 +3105,7 @@
         "reformer-pilates",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "brooklynyogaproject.com": {
       "checked_on": "2026-12-31",
@@ -2904,7 +3161,50 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
+    },
+    "classypilates.de": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://classypilates.de/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://classypilates.de/",
+        "https://classypilates.de/shop",
+        "https://classypilates.de/classfit"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [
+        "wa.me"
+      ],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "barre",
+        "hiit",
+        "mat-pilates",
+        "power",
+        "prenatal",
+        "reformer-pilates",
+        "slow-gentle"
+      ],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [],
+        "unmatched_hosts": [
+          "images.unsplash.com",
+          "wa.me"
+        ]
+      }
     },
     "clubpilates.com": {
       "checked_on": "2026-11-10",
@@ -2991,7 +3291,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -3032,6 +3332,13 @@
           "detected_via": "script_fingerprint",
           "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -3042,7 +3349,6 @@
         "custom.transaction",
         "js.braintreegateway.com",
         "js.stripe.com",
-        "marianatek.com",
         "ocelot-cone-z5x9.squarespace.com",
         "opengraphprotocol.org",
         "paypalobjects.com",
@@ -3073,30 +3379,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "communeyoga.marianaiframes.com",
-          "communeyoga.marianatek.com",
-          "communeyoga.myshopify.com",
-          "performance.squarespace.com",
-          "static1.squarespace.com",
-          "tracing.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "copalhotmat.studio": {
       "checked_on": "2026-12-31",
@@ -3117,11 +3400,17 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/694ecc11272921765ce5fe84/t/69c5e61f32215f083d450962/1774577183192/Copal+Studio_Logolockup_white.PNG",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
-        "marianatek.com",
         "opengraphprotocol.org",
         "resetwithcourtney.com",
         "sunflower-conch-969t.squarespace.com"
@@ -3141,29 +3430,7 @@
         "sculpt",
         "slow-gentle"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "copalhotmat.marianaiframes.com",
-          "copalhotmat.marianatek.com",
-          "performance.squarespace.com",
-          "resetwithcourtney.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "coreculturepilates.com": {
       "checked_on": "2026-12-31",
@@ -3174,9 +3441,16 @@
         "https://www.coreculturepilates.com/",
         "https://www.coreculturepilates.com/schedule"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "bookee",
+          "role": "system_of_record",
+          "detected_via": "iframe",
+          "evidence": "https://coreculturepilates.onbookee.com/public/forms/011d4c24-7600-4b42-a3f5-0c4f72bddf5e",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "coreculturepilates.onbookee.com",
         "events.framer.com",
         "framer.com",
         "framerusercontent.com",
@@ -3195,24 +3469,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.framer.com",
-          "app.framerstatic.com",
-          "cdn.lr-ingest.io",
-          "coreculturepilates.onbookee.com",
-          "data.bookeeapp.com",
-          "events.framer.com",
-          "framer.com",
-          "framerusercontent.com",
-          "gokenko.com"
-        ]
-      }
+      "version": 3
     },
     "corehavn.com": {
       "checked_on": "2026-12-31",
@@ -3252,7 +3509,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "corepoweryoga.com": {
       "checked_on": "2026-11-10",
@@ -3303,7 +3560,7 @@
         "functional-mobility",
         "reformer-pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -3344,7 +3601,7 @@
         "hiit",
         "sculpt"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -3403,7 +3660,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "dahnyoga.com": {
       "checked_on": "2026-12-31",
@@ -3416,7 +3673,20 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
+    },
+    "danischer.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.danischer.com/",
+      "status": "fetch_error",
+      "http_status": null,
+      "pages": [],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": null,
+      "offline_booking": null,
+      "styles": [],
+      "version": 3
     },
     "datzastudios.com": {
       "checked_on": "2026-12-31",
@@ -3479,7 +3749,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "dayayogastudio.com": {
       "checked_on": "2026-12-31",
@@ -3505,12 +3775,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/57b7485c8419c25f89b780e2/t/6aa863ca7428d615f01dcf58/1789420490223/Daya-Logo-White.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "studiogrowth",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://dayayoga.studiogrowth.com/classpack/859",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "app.studiogrowth.com",
         "assets.squarespace.com",
-        "dayayoga.studiogrowth.com",
         "dayayogadigitalstudio.vhx.tv",
         "dayayogastudio.squarespace.com",
         "goo.gl",
@@ -3549,30 +3825,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "app.studiogrowth.com",
-          "assets.squarespace.com",
-          "dayayoga.studiogrowth.com",
-          "dayayogadigitalstudio.vhx.tv",
-          "goo.gl",
-          "static1.squarespace.com",
-          "studiogrowth.com"
-        ]
-      }
+      "version": 3
     },
     "deryoga.eu": {
       "checked_on": "2026-12-31",
@@ -3585,7 +3838,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "dharma-yoga.net": {
       "checked_on": "2026-12-31",
@@ -3638,7 +3891,7 @@
         "slow-gentle",
         "vinyasa"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -3669,7 +3922,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "dou-yoga.com": {
       "checked_on": "2026-12-31",
@@ -3735,7 +3988,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "driftyogajuicebar.com": {
       "checked_on": "2026-12-31",
@@ -3759,12 +4012,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/5e6e92382af6d508e3489c1e/t/5f90963754f05d40af05d7d0/1603311165171/Logo_new_Rev1_no_background_300dpi_camel.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
         "juliafrancis.com",
-        "marianatek.com",
         "opengraphprotocol.org",
         "tools.applemediaservices.com",
         "vivian-duelli-8sf25.squarespace.com"
@@ -3796,29 +4055,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "driftyogajuicebar.marianaiframes.com",
-          "driftyogajuicebar.marianatek.com",
-          "performance.squarespace.com",
-          "static1.squarespace.com",
-          "tools.applemediaservices.com"
-        ]
-      }
+      "version": 3
     },
     "eastriverpilates.com": {
       "checked_on": "2026-12-31",
@@ -3882,7 +4119,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "ehspilates.com": {
       "checked_on": "2026-12-31",
@@ -3927,7 +4164,7 @@
         "slow-gentle",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "elevatepilates.us": {
       "checked_on": "2026-12-31",
@@ -3953,6 +4190,13 @@
           "confidence": 0.5
         },
         {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
+        },
+        {
           "platform_id": "momence",
           "role": "system_of_record",
           "detected_via": "script_fingerprint",
@@ -3962,7 +4206,6 @@
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
-        "marianatek.com",
         "opengraphprotocol.org",
         "rabbit-terrier-l4j4.squarespace.com"
       ],
@@ -3982,7 +4225,7 @@
         "reformer-pilates",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "emeraldcitypilates.com": {
       "checked_on": "2026-12-31",
@@ -4036,7 +4279,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "ensopilatesnyc.com": {
       "checked_on": "2026-12-31",
@@ -4079,7 +4322,7 @@
         "slow-gentle",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "equinox.com": {
       "checked_on": "2026-12-31",
@@ -4143,7 +4386,7 @@
         "vinyasa",
         "yoga-barre"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -4227,7 +4470,7 @@
         "reformer-pilates",
         "sculpt"
       ],
-      "version": 2
+      "version": 3
     },
     "faclimbing.com": {
       "checked_on": "2026-12-31",
@@ -4272,7 +4515,7 @@
         "chair-adaptive",
         "functional-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "fiercegrace.com": {
       "checked_on": "2026-12-31",
@@ -4360,7 +4603,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "fifty50pilates.com": {
       "checked_on": "2026-12-31",
@@ -4385,7 +4628,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -4442,7 +4685,7 @@
         "sound-bath",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -4521,7 +4764,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "fivelementsbali.com": {
       "checked_on": "2026-12-31",
@@ -4534,11 +4777,18 @@
         "https://fivelements.com/ubud/article/panca-mahabhuta-retreat-close-the-year/",
         "https://fivelements.com/ubud/article/fivelements-retreat-bali-becomes-fivelements-ubud-a-new-chapter-in-our-story/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "synxis",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://be.synxis.com/",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "api.whatsapp.com",
-        "be.synxis.com",
         "plaimanas.com",
         "s.w.org",
         "yoast.com"
@@ -4560,55 +4810,7 @@
         "slow-gentle",
         "sound-bath"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "aa.agkn.com",
-          "api.audiences.triptease.io",
-          "api.paidsearch.triptease.io",
-          "api.sync-dev.carbonreach.io",
-          "api.whatsapp.com",
-          "b.triptease.io",
-          "bh.contextweb.com",
-          "capi.connatix.com",
-          "ce.lijit.com",
-          "cms.analytics.yahoo.com",
-          "crb.kargo.com",
-          "csync.loopme.me",
-          "d.turn.com",
-          "dmp.truoptik.com",
-          "dpm.demdex.net",
-          "dsum-sec.casalemedia.com",
-          "eb2.3lift.com",
-          "fivelements.com",
-          "i.liadm.com",
-          "ib.adnxs.com",
-          "id5-sync.com",
-          "idsync.live.streamtheworld.com",
-          "idsync.rlcdn.com",
-          "image2.pubmatic.com",
-          "loadus.exelator.com",
-          "match.prod.bidr.io",
-          "messages-decisions.triptease.io",
-          "onboard.triptease.io",
-          "partners.tremorhub.com",
-          "pixel.rubiconproject.com",
-          "pixel.tapad.com",
-          "plaimanas.com",
-          "s.amazon-adsystem.com",
-          "s.seedtag.com",
-          "secure.adnxs.com",
-          "static.ads.triptease.io",
-          "static.meta.triptease.io",
-          "static.paidsearch.triptease.io",
-          "sync.alphonso.tv",
-          "sync.colossusssp.com"
-        ]
-      }
+      "version": 3
     },
     "flightroomseattle.com": {
       "checked_on": "2026-12-31",
@@ -4626,10 +4828,16 @@
         "https://www.flightroomseattle.com/schedule/central-district/",
         "https://www.flightroomseattle.com/studios/"
       ],
-      "platforms": [],
-      "unmatched_hosts": [
-        "api.hellowalla.com"
+      "platforms": [
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://api.hellowalla.com/previews/7689575",
+          "confidence": 0.95
+        }
       ],
+      "unmatched_hosts": [],
       "facts": {
         "instagram": "flightroomseattle",
         "facebook": "https://www.facebook.com/FlightRoomSeattle",
@@ -4653,14 +4861,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": []
-      }
+      "version": 3
     },
     "flowpilatesny.com": {
       "checked_on": "2026-12-31",
@@ -4710,7 +4911,7 @@
         "slow-gentle",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "flowyogatx.com": {
       "checked_on": "2026-12-31",
@@ -4729,10 +4930,17 @@
         "https://flowyogatx.com/online/on-demand/",
         "https://store.flowyogatx.com/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://clients-content.mindbodyonline.com/studios/flowyogatexas/staff/100000192_large.jpg",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "3rdeyemeditationlounge.com",
-        "clients-content.mindbodyonline.com",
         "goo.gl",
         "imagedelivery.net",
         "js.hsforms.net",
@@ -4776,17 +4984,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "capig.stape.biz",
-          "lh3.googleusercontent.com"
-        ]
-      }
+      "version": 3
     },
     "flychicago.com": {
       "checked_on": "2026-12-31",
@@ -4799,7 +4997,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "folksf.com": {
       "checked_on": "2026-12-31",
@@ -4824,10 +5022,16 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://momence.com/video/plugin/35337",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/folksf-rachel/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
-        "calendly.com",
         "connect.livechatinc.com",
         "yoast.com"
       ],
@@ -4852,7 +5056,7 @@
         "trauma-informed",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "fortpilates.com": {
       "checked_on": "2026-12-31",
@@ -4907,7 +5111,7 @@
         "reformer-pilates",
         "restorative"
       ],
-      "version": 2
+      "version": 3
     },
     "frangallo.com": {
       "checked_on": "2026-12-31",
@@ -4967,7 +5171,9 @@
         "stretch-release",
         "yin"
       ],
-      "version": 2
+      "version": 2,
+      "last_attempt_on": "2026-12-31",
+      "last_attempt_status": "timeout"
     },
     "fullcirclechicago.com": {
       "checked_on": "2026-12-31",
@@ -5016,7 +5222,7 @@
         "pilates",
         "sound-bath"
       ],
-      "version": 2
+      "version": 3
     },
     "fuzehouse.com": {
       "checked_on": "2026-12-31",
@@ -5040,6 +5246,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/60f3566021958c59e07f7817/t/659cc11640d717420f4c24c6/1704771862670/Fuze+House+Logo.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -5048,7 +5261,6 @@
         "dictionary.cambridge.org",
         "eastwindhotels.com",
         "ipstudio.co",
-        "marianatek.com",
         "octopus-trombone-ls7x.squarespace.com",
         "opengraphprotocol.org"
       ],
@@ -5072,29 +5284,7 @@
         "sculpt",
         "slow-gentle"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "dictionary.cambridge.org",
-          "fuzehouse.marianaiframes.com",
-          "fuzehouse.marianatek.com",
-          "performance.squarespace.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "fyrayoga.com": {
       "checked_on": "2026-12-31",
@@ -5112,15 +5302,22 @@
         "https://www.fyrayoga.com/buy/west-village",
         "https://www.fyrayoga.com/nyc/buy/west-village"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "airtable.com",
         "api.consentpro.com",
         "api.prd.xplorcs.com",
         "blackbirdlabs.onelink.me",
         "forms.prd.xplorcs.com",
-        "g10498469755.co",
-        "marianatek.com"
+        "g10498469755.co"
       ],
       "facts": {
         "instagram": "fyrayoga",
@@ -5145,23 +5342,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.consentpro.com",
-          "blackbirdlabs.onelink.me",
-          "example-tenant-name.marianaiframes.com",
-          "forms.prd.xplorcs.com",
-          "fyrayoga.marianaiframes.com",
-          "fyrayoga.marianatek.com",
-          "g10498469755.co",
-          "pagead2.googlesyndication.com"
-        ]
-      }
+      "version": 3
     },
     "gaiayogashalla.com": {
       "checked_on": "2026-12-31",
@@ -5174,7 +5355,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "genesiscentre.info": {
       "checked_on": "2026-12-31",
@@ -5187,7 +5368,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "gipsyoga.com": {
       "checked_on": "2026-12-31",
@@ -5210,7 +5391,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -5292,7 +5473,7 @@
         "yoga-barre",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "gluecks-yoga-badhomburg.de": {
       "checked_on": "2026-12-31",
@@ -5319,7 +5500,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -5398,7 +5579,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "goodmovenyc.com": {
       "checked_on": "2026-12-31",
@@ -5410,11 +5591,11 @@
         "https://www.goodmovenyc.com/merch",
         "https://www.goodmovenyc.com/pricing",
         "https://www.goodmovenyc.com/aboutclasses",
-        "https://www.goodmovenyc.com/retreats",
         "https://www.goodmovenyc.com/workshops",
         "https://www.goodmovenyc.com/giftcards",
         "https://www.goodmovenyc.com/aboutclasses",
-        "https://www.goodmovenyc.com/class-schedule"
+        "https://www.goodmovenyc.com/class-schedule",
+        "https://www.goodmovenyc.com/retreats-redesign"
       ],
       "platforms": [
         {
@@ -5473,7 +5654,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "goodtimepilates.com": {
       "checked_on": "2026-12-31",
@@ -5539,7 +5720,7 @@
         "reformer-pilates",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "haleayoga.com": {
       "checked_on": "2026-12-31",
@@ -5552,7 +5733,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "harlempilates.com": {
       "checked_on": "2026-12-31",
@@ -5574,6 +5755,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/5c49e70cec4eb778e40b8ef1/t/65b470bf332baa385eb459d9/1706324159295/Submark.circle.brick.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -5581,7 +5769,6 @@
         "assets.squarespace.com",
         "caper-fox-br2p.squarespace.com",
         "form.flodesk.com",
-        "marianatek.com",
         "opengraphprotocol.org"
       ],
       "facts": {
@@ -5596,32 +5783,7 @@
         "chair-adaptive",
         "pilates"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "api.fontshare.com",
-          "assets.flodesk.com",
-          "assets.squarespace.com",
-          "cdn.fontshare.com",
-          "form.flodesk.com",
-          "harlempilates.marianaiframes.com",
-          "harlempilates.marianatek.com",
-          "performance.squarespace.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "harmonynosara.com": {
       "checked_on": "2026-12-31",
@@ -5653,7 +5815,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -5679,7 +5841,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "hausofbpilates.com": {
       "checked_on": "2026-12-31",
@@ -5695,10 +5857,17 @@
         "https://www.hausofbpilates.com/comprehensive-mat-training",
         "https://www.hausofbpilates.com/comprehensive-reformer-training"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/hausofbpilates-info/mat-teacher-training-call",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "browser.sentry-cdn.com",
-        "calendly.com",
         "forms.prd.xplorcs.com",
         "panorama.wixapps.net"
       ],
@@ -5728,23 +5897,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.embedreach.com",
-          "api.prd.xplorcs.com",
-          "browser.sentry-cdn.com",
-          "forms.prd.xplorcs.com",
-          "hausofbpilates.marianaiframes.com",
-          "panorama.wixapps.net",
-          "public.embedreach.com",
-          "us-assets.i.posthog.com"
-        ]
-      }
+      "version": 3
     },
     "hauteyogaqueenanne.com": {
       "checked_on": "2026-12-31",
@@ -5792,7 +5945,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "healhaus.com": {
       "checked_on": "2026-12-31",
@@ -5829,7 +5982,7 @@
       "styles": [
         "meditation"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -5866,7 +6019,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -5920,7 +6073,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -6011,7 +6164,7 @@
       "styles": [
         "meditation"
       ],
-      "version": 2
+      "version": 3
     },
     "highbridgepilates.com": {
       "checked_on": "2026-12-31",
@@ -6056,7 +6209,7 @@
         "sculpt",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "hot8yoga.com": {
       "checked_on": "2026-12-31",
@@ -6100,6 +6253,7 @@
         "collector.vhx.tv",
         "embed.vhx.tv",
         "forms.clickup.com",
+        "forms.gle",
         "goo.gl",
         "hot8yoga1.vhx.tv",
         "monorail-edge.shopifysvc.com",
@@ -6136,7 +6290,7 @@
         "yoga-barre",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "hotyogaplus-sf.com": {
       "checked_on": "2026-12-31",
@@ -6217,7 +6371,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "hotyogaregopark.com": {
       "checked_on": "2026-12-31",
@@ -6273,7 +6427,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "hotyogarockawaybeach.com": {
       "checked_on": "2026-12-31",
@@ -6330,7 +6484,7 @@
         "yoga-barre",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "humanitypilates.com": {
       "checked_on": "2026-12-31",
@@ -6381,7 +6535,7 @@
         "seniors",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "iluminarnosara.com": {
       "checked_on": "2026-12-31",
@@ -6391,14 +6545,21 @@
       "pages": [
         "https://iluminarnosara.com/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "resnexus",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://reserve5.resnexus.com/resnexus/reservations/Newsletter/Subscribe",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "clickcease.com",
         "g.page",
         "labproductions.biz",
         "monitor.clickcease.com",
-        "reserve5.resnexus.com",
         "resnexus.com",
         "thegildediguana.com"
       ],
@@ -6411,23 +6572,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "clickcease.com",
-          "csp.secureserver.net",
-          "csp.withgoogle.com",
-          "g.page",
-          "labproductions.biz",
-          "reserve5.resnexus.com",
-          "resnexus.com",
-          "thegildediguana.com"
-        ]
-      }
+      "version": 3
     },
     "imxpilates.com": {
       "checked_on": "2026-12-31",
@@ -6471,7 +6616,7 @@
         "reformer-pilates",
         "stretch-release"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -6490,6 +6635,37 @@
         ]
       }
     },
+    "in.th": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://wellfit.in.th/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://wellfit.in.th/"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": "026765514",
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [],
+        "unmatched_hosts": [
+          "flagcdn.com",
+          "line.me"
+        ]
+      }
+    },
     "indriyaretreat.com": {
       "checked_on": "2026-12-31",
       "homepage": "https://www.indriyaretreat.com/",
@@ -6503,7 +6679,6 @@
         "https://indriyaretreat.com/may-2027",
         "https://indriyaretreat.com/june-2027",
         "https://indriyaretreat.com/july-2027",
-        "https://indriyaretreat.com/august-2027",
         "https://indriyaretreat.com/lab4love2027"
       ],
       "platforms": [],
@@ -6541,7 +6716,7 @@
         "power",
         "slow-gentle"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -6563,6 +6738,7 @@
           "t.me",
           "telegram.org",
           "thb.tildacdn.com",
+          "tilda.ws",
           "top-fwz1.mail.ru",
           "wa.me",
           "wbhbudnikov.ru",
@@ -6592,6 +6768,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/650846b372f3bd7e80a639ef/t/6a24a56d71545e6381c84c8b/1780786541363/Square+Logo+Circle+Only.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "studiogrowth",
+          "role": "system_of_record",
+          "detected_via": "iframe",
+          "evidence": "https://inpoweredyoga.studiogrowth.com/schedule",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -6605,7 +6788,6 @@
         "forms.gle",
         "inpowered.squarespace.com",
         "inpoweredtherapy.intakeq.com",
-        "inpoweredyoga.studiogrowth.com",
         "intakeq.com",
         "lincolnsquarechamber.chambermaster.com",
         "member.psychologytoday.com",
@@ -6633,38 +6815,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.codepen.io",
-          "assets.squarespace.com",
-          "assets.squarewebsites.org",
-          "bridgetporterfieldyoga.com",
-          "forms.gle",
-          "inpoweredtherapy.intakeq.com",
-          "inpoweredyoga.studiogrowth.com",
-          "intakeq.com",
-          "lincolnsquarechamber.chambermaster.com",
-          "lincolnsquareravenswood.org",
-          "member.psychologytoday.com",
-          "plugins.squarewebsites.org",
-          "psychologytoday.com",
-          "static1.squarespace.com",
-          "tools.squarewebsites.org"
-        ]
-      }
+      "version": 3
     },
     "insideyoga.de": {
       "checked_on": "2026-12-31",
@@ -6719,7 +6870,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "inspireseattle.com": {
       "checked_on": "2026-12-31",
@@ -6760,12 +6911,20 @@
         "slow-gentle",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
         "rendered_on": "2026-12-31",
-        "platforms": [],
+        "platforms": [
+          {
+            "platform_id": "mariana-tek",
+            "role": "system_of_record",
+            "detected_via": "script_fingerprint",
+            "evidence": "https://inspireseattle.marianaiframes.com/polyfills",
+            "confidence": 0.95
+          }
+        ],
         "unmatched_hosts": [
           "cdn.elementor.com",
           "inspireseattle.marianaiframes.com",
@@ -6828,7 +6987,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -6857,7 +7016,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "ishtayoga.com": {
       "checked_on": "2026-12-31",
@@ -6940,7 +7099,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "iyengar-yoga-institut.de": {
       "checked_on": "2026-12-31",
@@ -6964,7 +7123,7 @@
       "styles": [
         "iyengar"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -7032,7 +7191,7 @@
         "seniors",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "iyiny.org": {
       "checked_on": "2026-12-31",
@@ -7089,7 +7248,7 @@
         "slow-gentle",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "jahnvolk.de": {
       "checked_on": "2026-12-31",
@@ -7102,7 +7261,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "jaipureyoga.com": {
       "checked_on": "2026-11-10",
@@ -7172,7 +7331,7 @@
         "restorative",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "jenniferbrilliant.com": {
       "checked_on": "2026-12-31",
@@ -7221,7 +7380,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "jetsetpilates.com": {
       "checked_on": "2026-11-10",
@@ -7253,6 +7412,47 @@
         ]
       }
     },
+    "julybabypilates.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://julybabypilates.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.julybabypilates.com/",
+        "https://www.julybabypilates.com/events",
+        "https://www.julybabypilates.com/pricing"
+      ],
+      "platforms": [
+        {
+          "platform_id": "eversports",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://www.eversports.de/scl/july-baby-pilates",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "browser.sentry-cdn.com",
+        "panorama.wixapps.net",
+        "whatsapp.com"
+      ],
+      "facts": {
+        "instagram": "julybaby_pilates",
+        "facebook": null,
+        "phone": "+4915511520643",
+        "street": "13 Rotteckstraße",
+        "postal_code": "60316"
+      },
+      "offline_booking": null,
+      "styles": [
+        "chair-adaptive",
+        "postnatal",
+        "prenatal",
+        "reformer-pilates",
+        "slow-gentle"
+      ],
+      "version": 3
+    },
     "jungles-edge.com": {
       "checked_on": "2026-12-31",
       "homepage": "https://jungles-edge.com/",
@@ -7266,9 +7466,16 @@
         "https://www.jungles-edge.com/blog-1-1/discover-the-best-martial-arts-retreat-in-costa-rica",
         "https://www.jungles-edge.com/blog-1-1/surf-sand-and-serenity-the-allure-of-a-costa-rican-surf-retreat-in-nosara"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "cloudbeds",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://hotels.cloudbeds.com/en/reservation/pIFhZS",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "hotels.cloudbeds.com",
         "wa.me"
       ],
       "facts": {
@@ -7287,17 +7494,7 @@
         "slow-gentle",
         "sup"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "hotels.cloudbeds.com",
-          "wa.me"
-        ]
-      }
+      "version": 3
     },
     "juniperyogafitness.com": {
       "checked_on": "2026-12-31",
@@ -7354,7 +7551,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "kinesiapilates.com": {
       "checked_on": "2026-12-31",
@@ -7413,7 +7610,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "lagartalodge.com": {
       "checked_on": "2026-12-31",
@@ -7474,7 +7671,7 @@
         "restorative",
         "vinyasa"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -7484,7 +7681,6 @@
           "adobecar.com",
           "bit.ly",
           "constantcontact.com",
-          "csp.withgoogle.com",
           "esencialcostarica.com",
           "flysansa.com",
           "goo.gl",
@@ -7549,7 +7745,7 @@
         "reformer-pilates",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "lanegranosara.com": {
       "checked_on": "2026-12-31",
@@ -7568,6 +7764,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/698a63bd2d4e320fdc3d4e71/t/6b26db2cf046ed6e566a5fc0/1797708588894/LaNegra_wave_black.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "cloudbeds",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://us2.cloudbeds.com/en/reservation/4KFlZo",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -7576,7 +7779,6 @@
         "opengraphprotocol.org",
         "ruby-piano-xg8f.squarespace.com",
         "static1.cloudbeds.com",
-        "us2.cloudbeds.com",
         "wa.me"
       ],
       "facts": {
@@ -7588,28 +7790,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "api.whatsapp.com",
-          "assets.squarespace.com",
-          "static1.squarespace.com",
-          "us2.cloudbeds.com",
-          "wa.me"
-        ]
-      }
+      "version": 3
     },
     "liftedbeautyandwellness.com": {
       "checked_on": "2026-12-31",
@@ -7625,10 +7806,17 @@
         "https://liftedbeautyandwellness.com/booking-cancellation-refund-policy/",
         "https://store.liftedbeautyandwellness.com/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "boulevard",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://blvd.app/@liftedbeautyandwellness/login",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
-        "blvd.app",
         "blvd.me",
         "dashboard.boulevard.io",
         "g.page",
@@ -7654,23 +7842,7 @@
         "prenatal",
         "sculpt"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "blvd.app",
-          "blvd.me",
-          "g.page",
-          "joinblvd.com",
-          "js.web-2-tel.com",
-          "localedge.piwik.pro",
-          "static.joinboulevard.com",
-          "urgeinteractive.com"
-        ]
-      }
+      "version": 3
     },
     "limberyoga.com": {
       "checked_on": "2026-12-31",
@@ -7688,13 +7860,20 @@
         "https://www.limberyoga.com/costa-rica-retreat.html",
         "https://www.limberyoga.com/sauna.html"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://widget.hellowalla.com/account",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.hellowalla.com",
         "dropbox.com",
         "jennygwinnmcglothern.com",
-        "synergycostarica.com",
-        "widget.hellowalla.com"
+        "synergycostarica.com"
       ],
       "facts": {
         "instagram": "limberyoga",
@@ -7724,31 +7903,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "assets.powrcdn.com",
-          "bam.nr-data.net",
-          "cdn.hellowalla.com",
-          "clientstream.launchdarkly.com",
-          "counter.powr.io",
-          "events.launchdarkly.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "powr.io",
-          "public.powrcdn.com",
-          "r.stripe.com",
-          "tiles.openfreemap.org",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
     },
     "liveloveflowstudios.com": {
       "checked_on": "2026-12-31",
@@ -7802,7 +7957,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "livinghotelnosara.com": {
       "checked_on": "2026-12-31",
@@ -7819,6 +7974,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://static1.squarespace.com/static/65af0aaeee38dd0114941417/t/65af102c246edb31d1afee77/1705971756140/Wordmark_Night.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "cloudbeds",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://hotels.cloudbeds.com/en/reservation/tQUehB",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -7827,7 +7989,6 @@
         "edgecamp.com",
         "elfsightcdn.com",
         "grandview-gardens.com",
-        "hotels.cloudbeds.com",
         "indigo-garlic-jnaf.squarespace.com",
         "lamaisonpalmsprings.com",
         "opengraphprotocol.org"
@@ -7841,32 +8002,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "atlantichotelsouthampton.com",
-          "cdn.weglot.com",
-          "edgecamp.com",
-          "elfsightcdn.com",
-          "grandview-gardens.com",
-          "hotels.cloudbeds.com",
-          "lamaisonpalmsprings.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "lizardyoga.com": {
       "checked_on": "2026-12-31",
@@ -7930,7 +8066,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "llstudioyoga.com": {
       "checked_on": "2026-12-31",
@@ -7943,7 +8079,55 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
+    },
+    "lonapilates.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://lonapilates.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://lonapilates.com/",
+        "https://lonapilates.com/booking/",
+        "https://lonapilates.com/pricing/",
+        "https://lonapilates.com/classes/"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": {
+        "instagram": "lonapilatesclub",
+        "facebook": null,
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "hiit",
+        "reformer-pilates"
+      ],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [
+          {
+            "platform_id": "bsport",
+            "role": "system_of_record",
+            "detected_via": "script_fingerprint",
+            "evidence": "https://cdn.bsport.io/scripts/widget.js",
+            "confidence": 0.95
+          }
+        ],
+        "unmatched_hosts": [
+          "api.production.bsport.io",
+          "backoffice.bsport.io",
+          "cdn.bsport.io",
+          "pro.bsport.io",
+          "unleash.tooling.bsport.io"
+        ]
+      }
     },
     "loomyoga.com": {
       "checked_on": "2026-12-31",
@@ -7956,7 +8140,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "lotuslandyogasf.com": {
       "checked_on": "2026-12-31",
@@ -8021,7 +8205,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "lotusyoga.biz": {
       "checked_on": "2026-12-31",
@@ -8064,7 +8248,9 @@
           "esbk.admin.ch",
           "top-casinoschweiz.com"
         ]
-      }
+      },
+      "last_attempt_on": "2026-12-31",
+      "last_attempt_status": "parked"
     },
     "lovestoryyoga.com": {
       "checked_on": "2026-12-31",
@@ -8089,12 +8275,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/5f6918424a397c549c1e62da/t/5f8f7d3364c45d17ff2aea38/1603239223696/inline-logo-lsy.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
         "lovestoryyoga.typeform.com",
-        "marianatek.com",
         "onelink.to",
         "opengraphprotocol.org",
         "spinach-sparrow-wbtx.squarespace.com"
@@ -8124,29 +8316,7 @@
         "sound-bath",
         "yin"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "lovestoryyoga.marianaiframes.com",
-          "lovestoryyoga.marianatek.com",
-          "onelink.to",
-          "performance.squarespace.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "lumeriayoga.com": {
       "checked_on": "2026-12-31",
@@ -8215,7 +8385,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "maa-phangan.com": {
       "checked_on": "2026-12-31",
@@ -8226,7 +8396,8 @@
         "https://maa-phangan.com/",
         "https://maa-phangan.com/pricing/",
         "https://maa-phangan.com/pro-shop/",
-        "https://maa-phangan.com/schedule-maa/"
+        "https://maa-phangan.com/schedule-maa/",
+        "https://maa-phangan.com/private-training/"
       ],
       "platforms": [],
       "unmatched_hosts": [
@@ -8248,7 +8419,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -8323,7 +8494,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -8386,7 +8557,7 @@
         "slow-gentle",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "maisonluxepilatesandwellness.com": {
       "checked_on": "2026-12-31",
@@ -8429,7 +8600,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -8450,13 +8621,20 @@
         "https://majorowenscenter.com/",
         "https://majorowenscenter.com/memberships/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "ezfacility",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://mocc.ezfacility.com/Membership",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "asphaltgreen.org",
         "brooklynplaza.org",
         "forms.asphaltgreen.org",
         "m0n.co",
-        "mocc.ezfacility.com",
         "yoast.com"
       ],
       "facts": {
@@ -8472,17 +8650,40 @@
         "functional-mobility",
         "hiit"
       ],
-      "version": 2,
+      "version": 3
+    },
+    "mannuyoga.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://mannuyoga.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://mannuyoga.com/"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [
+        "manus-analytics.com"
+      ],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": "+66634956471",
+        "street": "Jangalika, Unnamed Road",
+        "postal_code": "84280"
+      },
+      "offline_booking": null,
+      "styles": [
+        "mysore"
+      ],
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
         "rendered_on": "2026-12-31",
         "platforms": [],
         "unmatched_hosts": [
-          "asphaltgreen.org",
-          "brooklynplaza.org",
-          "forms.asphaltgreen.org",
-          "mocc.ezfacility.com"
+          "manus-analytics.com",
+          "wa.me"
         ]
       }
     },
@@ -8497,7 +8698,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "metropolitanpilates.com": {
       "checked_on": "2026-12-31",
@@ -8534,7 +8735,7 @@
         "pilates",
         "sculpt"
       ],
-      "version": 2
+      "version": 3
     },
     "mightypilates.com": {
       "checked_on": "2026-12-31",
@@ -8585,7 +8786,7 @@
         "sculpt",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "mindpilatesinc.com": {
       "checked_on": "2026-12-31",
@@ -8625,7 +8826,7 @@
         "power",
         "reformer-pilates"
       ],
-      "version": 2
+      "version": 3
     },
     "minimalistmovementnyc.com": {
       "checked_on": "2026-12-31",
@@ -8649,10 +8850,16 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/6894f6f98ec3393769b2acbf/t/68962403132e6b62fc863568/1754670083318/KIN-green.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://api.hellowalla.com/previews/164255",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
-        "api.hellowalla.com",
         "assets.squarespace.com",
         "checkout.yourgift.cards",
         "giftup.app",
@@ -8677,36 +8884,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "assets.squarespace.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "giftup.app",
-          "js.stripe.com",
-          "kin-kollective.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "r.stripe.com",
-          "static1.squarespace.com",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
     },
     "modoyoga.com": {
       "checked_on": "2026-11-10",
@@ -8749,7 +8927,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -8801,7 +8979,7 @@
         "reformer-pilates",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "moonandstars.studio": {
       "checked_on": "2026-12-31",
@@ -8827,20 +9005,20 @@
         }
       ],
       "unmatched_hosts": [
-        "1188738207-atari-embeds.googleusercontent.com",
-        "1494685579-atari-embeds.googleusercontent.com",
-        "1646676178-atari-embeds.googleusercontent.com",
-        "1761939435-atari-embeds.googleusercontent.com",
-        "1763548541-atari-embeds.googleusercontent.com",
-        "1997563593-atari-embeds.googleusercontent.com",
-        "2078722008-atari-embeds.googleusercontent.com",
-        "2144305987-atari-embeds.googleusercontent.com",
-        "327386522-atari-embeds.googleusercontent.com",
-        "534703742-atari-embeds.googleusercontent.com",
-        "571094212-atari-embeds.googleusercontent.com",
-        "62795643-atari-embeds.googleusercontent.com",
-        "631801743-atari-embeds.googleusercontent.com",
-        "848333852-atari-embeds.googleusercontent.com",
+        "1233747062-atari-embeds.googleusercontent.com",
+        "1323694391-atari-embeds.googleusercontent.com",
+        "1373122217-atari-embeds.googleusercontent.com",
+        "1663951291-atari-embeds.googleusercontent.com",
+        "1841124484-atari-embeds.googleusercontent.com",
+        "1844353422-atari-embeds.googleusercontent.com",
+        "519955826-atari-embeds.googleusercontent.com",
+        "521599578-atari-embeds.googleusercontent.com",
+        "618255033-atari-embeds.googleusercontent.com",
+        "634688640-atari-embeds.googleusercontent.com",
+        "717989861-atari-embeds.googleusercontent.com",
+        "814704291-atari-embeds.googleusercontent.com",
+        "839752024-atari-embeds.googleusercontent.com",
+        "989093983-atari-embeds.googleusercontent.com",
         "brandedweb.mindbodyonline.com",
         "csp.withgoogle.com",
         "lh7-us.googleusercontent.com"
@@ -8858,7 +9036,7 @@
         "mat-pilates",
         "reformer-pilates"
       ],
-      "version": 2
+      "version": 3
     },
     "motheryogaseattle.com": {
       "checked_on": "2026-12-31",
@@ -8889,7 +9067,7 @@
         "power",
         "vinyasa"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -8910,7 +9088,7 @@
         "https://movewithgrace.com/",
         "https://movewithgrace.com/pages/signature-classes",
         "https://movewithgrace.com/collections/all",
-        "https://shopify.com/authentication/92730884390/oauth/authorize?analytics_trace_id=71830208-1d74-4237-93c7-3335d9115f09&buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqdzgxczEtYTUubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk5MzM3OTE3LCJuYmYiOjE3OTg3MzMxMTd9.6qDXtGlpJEn7yU4BW0EW1nhWKnb-D1TItxdsbsv0_XM&client_id=9a49a858-ec0e-4f69-9a9c-bb56271b74c6&locale=en-US&nonce=446e7995-1f3f-46a3-8e92-b757e1d83d52&redirect_uri=https%3A%2F%2Fshopify.com%2F92730884390%2Faccount%2Fcallback&response_type=code&scope=openid+email+customer-account-api%3Afull&state=shcst_VyFGf-SyQFCjrQq29RaPckQhkMVY3ENLgO6dOxrKGQ9WClrmkFBv7YrlsoMTXAb7DrTVqkub5jdONh9t0yzqwAWIuO1K5A5_6niII4eeHcS3eGqxCXxIrZ2Dslm5L-fGP3c2XFfsHNP7QOYIXHJn79tI4HxMdra6ME4g43k-rO0qgyE2BIi84Ah5IwVt9uc79PUOciwwezEh33xIPRWECHtYU1DpzdDcIqS3eJgrW9JJe2zKfVjm47mgjr8D4wEKzo_nZ4W9tDeEsJv2vco3bkVCM-O0VlO_d_FXMNPq5WSpPXjr-YTCLKZu-t2_70lKr8hIiE7wh-2x5Otmdr8Ps78w-0di_G9g1iOdHoAQ9ZbCaWkQRPj0sMYYZVuESlp0QQx9Yz3AWnm6mdzz4M40lSDz_a-AXlQMJy9ObA-9PTiOQOsCddiEcfVZYUQYIm9tU08Qpv7yPryz9ZL9boxDkUAdQdwSmP7FPcUlu8IF_M6IaYzGqN0WSIFOUBYApnt65m-ZQe-igmrI079Pgjsf9dmbHl2Nnv8FfcwDe8VUPzCFC7YtIdpFlYU92aayIgC8vwblFyQRRWAHN9ZS8zFqrXjhAy0JDBCUBPaFf4thqYzVQKZRNCGGqSWJ5J0pWLQAK8pizdFjEkC9VIbNClgtrg5QYOp7otEg5yB1WkDzkXIQ61KM8o_JNQFnR5YuAjQEREYxn_ExP2g_1ca_tmTI6r2Q4QZ71PDSXz7zZsmWPrqEXbULBWfv0bZrCrKgfYSC2b0MzhMQZ1QCsboyjKhw7306CTqmxeUY08hOQBDNw_f8unOHFiEC1RyDOzk8WTdB3ln-PA03--lPPOyKhtbnHmCz9Zhgj_JNUB4XFVB6yxWgL3oau2Fw6Iinj8GBTGKnDwAu2vcyeZSDU7RLASm692R100esu3mJLsLmieMXTguhGHywIpvmY27h6sBeChGKOcAoURX-xBSatzCF9qOlShJrgAHIZ6lI_2_oS9KQBnSeYJD3jpVz1nJluFmw_12BQ7CY-qHVao__plt-ozZgTJCEXHf7XnrZLg--tAFMGJgLNeJ75OpP--6x9oaT9CZx60BykenaGSOg"
+        "https://shopify.com/authentication/92730884390/oauth/authorize?analytics_trace_id=83cea4d4-54a9-4c12-ab75-4763be3acebb&buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJqdzgxczEtYTUubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk5MzUzOTQ1LCJuYmYiOjE3OTg3NDkxNDV9.NBy5mQRL7mbek2fTcEINYBEJr7WD7WZVEH32M20rBWk&client_id=9a49a858-ec0e-4f69-9a9c-bb56271b74c6&locale=en-US&nonce=9b26620c-ec32-4686-8352-cc295c3a77af&redirect_uri=https%3A%2F%2Fshopify.com%2F92730884390%2Faccount%2Fcallback&response_type=code&scope=openid+email+customer-account-api%3Afull&state=shcst_CsJE_cSgm8cx69IYKY2XD_RNeNkhVK7ZvVheu42qw4BF7dKxsTXeRSJPE6FUG6xzy6WHzZVVWp0kl6kixUbb5-Lk1jplROwrBKn_v56XJZrVrvsYK8aJUMY5dwc6Wqj49lU26gJgmTlE-bW7yIfIg59o49Mw3SKmI7sKy602zXxlufE1IPmP64GrhcgGhzo5RNLR8tbX17ODAZtQb43LZPAe_5sn46H4itDJWK18pJKjjJNDVTaCHE8UZJWe8J7ZIFSZ3YwW91MDtd-IjrWqKTsG7GUbwSKCC07uw9FOsCyvqJj2qiJ1HU4f6_YQUXQJU7LtPR1N2-1oXYC-noi7rMlnjQNq9lGcqUPYsw_va-Jp5ErGEP4RbrvWsjoHD7Lt6uQAZ3Xo2iIT7Qms_OKL0XAK4MPJnFNTU-VfS-aIwjIU4XpKqEkMvU4csLTS1SqWEBGS40ZfjJ8TkiP2xZPTfQpDXPGVtHK8x2PBIj9Spn58RIXgnJNYWQCmWnzFnsgblYOpa-3EuXY4vck8HeE1LNiVPsHKUqsgLX4M8_OKJEy22g67ya2QkufkhvbNm4nIPpbs5wIyTVA67lsGPbHSqBzW9a01L0U5_bhm-9_C3utAZ26MCZKz5qh5jZRV4zWIkfGTFZf539O07ZV5tS9NlItvavDPOAYnGvwdDv9YVh-ATILFmao7ZZrROu5ba7ZMsSrSD9q0YUjLzYUeBxRXA48opw7p2UsK3-7dp-lHEBHEfs8z46C5_K8_evmExNDSVbbgQ69m6MjO8T7z1E9PwUvak583F0VfzfCUA7qTJcyBY08jxQQ9AB8p9XX-D6NMIH7ZhpFNQAhwhoTBVqmrExtLvzaniUAt3MnlCZPmqH5OzxGkT05m8YdpTEbnQH4DIzEjelhCTAQ070jq1CIGJP6RdQVVyDqYm8WjsrWnMX_rsETn__-jILBbdFRUszlLkhD_NqOxc4NffY0_GE0pYMWpxsrct8ZNQJofOmBHxua6EDc59BsZS1AGZlUPWU0aCQ9R9j188rjFfCgCmDk9Nv1rhV5KrG5Pdw--FXKcSgF1MHGE0FcZ--nWrTO0StersV_gmSXEv04g"
       ],
       "platforms": [],
       "unmatched_hosts": [
@@ -8939,7 +9117,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9016,7 +9194,7 @@
         "vinyasa",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "mycorefire.com": {
       "checked_on": "2026-12-31",
@@ -9031,12 +9209,19 @@
         "https://mycorefire.com/ridgewood-schedule/",
         "https://mycorefire.com/old-tappan-schedule/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "bugherd.com",
         "get.adobe.com",
-        "marianatek.com",
         "s.w.org",
         "yoast.com"
       ],
@@ -9053,18 +9238,7 @@
         "reformer-pilates",
         "slow-gentle"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "bugherd.com",
-          "corefire.marianaiframes.com",
-          "sidebar.bugherd.com"
-        ]
-      }
+      "version": 3
     },
     "mylivingyoga.com": {
       "checked_on": "2026-12-31",
@@ -9085,7 +9259,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9117,7 +9291,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "myplantedpilates.com": {
       "checked_on": "2026-12-31",
@@ -9130,7 +9304,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "myvinyasapractice.com": {
       "checked_on": "2026-12-31",
@@ -9221,7 +9395,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9260,18 +9434,31 @@
         "https://nalunosara.com/retreats",
         "https://nalunosara.com/studio"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "guesty",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://nalunosara.guestybookings.com/",
+          "confidence": 0.95
+        },
+        {
+          "platform_id": "bsport",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://cdn.bsport.io/scripts/widget.js",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "app.guesty.com",
         "archdaily.com",
         "architecturaldigest.com",
-        "cdn.bsport.io",
         "designboom.com",
         "dezeen.com",
         "domusweb.it",
         "dwell.com",
         "elledecoration.vn",
-        "nalunosara.guestybookings.com",
         "wa.me",
         "wallpaper.com"
       ],
@@ -9299,25 +9486,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "archdaily.com",
-          "architecturaldigest.com",
-          "designboom.com",
-          "dezeen.com",
-          "domusweb.it",
-          "dwell.com",
-          "elledecoration.vn",
-          "nalunosara.guestybookings.com",
-          "wa.me",
-          "wallpaper.com"
-        ]
-      }
+      "version": 3
     },
     "newvibeyoga.com": {
       "checked_on": "2026-12-31",
@@ -9364,7 +9533,7 @@
         "ashtanga",
         "chair-adaptive"
       ],
-      "version": 2
+      "version": 3
     },
     "newyorkpilates.com": {
       "checked_on": "2026-11-11",
@@ -9405,12 +9574,20 @@
       "styles": [
         "hot"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
         "rendered_on": "2026-12-31",
-        "platforms": [],
+        "platforms": [
+          {
+            "platform_id": "mindbody",
+            "role": "system_of_record",
+            "detected_via": "script_fingerprint",
+            "evidence": "https://messenger.mindbodyonline.com/widget",
+            "confidence": 0.95
+          }
+        ],
         "unmatched_hosts": [
           "cdn.materialdesignicons.com",
           "constantcontact.com",
@@ -9463,7 +9640,7 @@
         "sculpt",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "noiryogabk.com": {
       "checked_on": "2026-12-31",
@@ -9533,7 +9710,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "nuyurevolution.com": {
       "checked_on": "2026-12-31",
@@ -9584,7 +9761,7 @@
         "stretch-release",
         "vinyasa"
       ],
-      "version": 2
+      "version": 3
     },
     "ohmcenter.com": {
       "checked_on": "2026-12-31",
@@ -9644,7 +9821,7 @@
         "sound-bath",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "omculture.com": {
       "checked_on": "2026-12-31",
@@ -9689,7 +9866,7 @@
         "functional-mobility",
         "kids-family"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9722,7 +9899,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "oneyogabangkok.com": {
       "checked_on": "2026-12-31",
@@ -9772,7 +9949,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9853,7 +10030,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9901,7 +10078,7 @@
         "postnatal",
         "reformer-pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -9936,13 +10113,62 @@
         "breathwork",
         "sivananda"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
         "rendered_on": "2026-12-31",
         "platforms": [],
         "unmatched_hosts": []
+      }
+    },
+    "peacefulpresence.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://peacefulpresence.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://peacefulpresence.com/",
+        "https://peacefulpresence.com/app/",
+        "https://peacefulpresence.com/ytt.html",
+        "https://peacefulpresence.com/services.html"
+      ],
+      "platforms": [],
+      "unmatched_hosts": [
+        "app.yogaalliance.org",
+        "lp.constantcontactpages.com",
+        "openstreetmap.org",
+        "square.link",
+        "wa.me"
+      ],
+      "facts": {
+        "instagram": null,
+        "facebook": null,
+        "phone": "+15163713715",
+        "street": "436 Central Avenue",
+        "postal_code": "11516"
+      },
+      "offline_booking": "Text to book",
+      "styles": [
+        "alignment-based",
+        "breathwork",
+        "gentle-yoga",
+        "kripalu",
+        "meditation"
+      ],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [],
+        "unmatched_hosts": [
+          "app.yogaalliance.org",
+          "csp.secureserver.net",
+          "lp.constantcontactpages.com",
+          "openstreetmap.org",
+          "square.link"
+        ]
       }
     },
     "performerspilates.com": {
@@ -9983,7 +10209,7 @@
       "styles": [
         "reformer-pilates"
       ],
-      "version": 2
+      "version": 3
     },
     "pilates-101.com": {
       "checked_on": "2026-12-31",
@@ -10044,7 +10270,7 @@
         "yoga-barre",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "pilatesaddiction.com": {
       "checked_on": "2026-12-31",
@@ -10084,7 +10310,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -10146,7 +10372,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -10187,13 +10413,19 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/6307dee2887c40738e222d80/t/6341b955a318dc69bfa0e403/1665251669296/IMG_20220709_162452_131.jpg",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "bookee",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://pilatescovenllc.onbookee.com/embed/index.js",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
         "azalea-sepia-g2ek.squarespace.com",
-        "opengraphprotocol.org",
-        "pilatescovenllc.onbookee.com"
+        "opengraphprotocol.org"
       ],
       "facts": {
         "instagram": null,
@@ -10210,28 +10442,7 @@
         "prenatal",
         "slow-gentle"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "cdn.lr-ingest.io",
-          "data.bookeeapp.com",
-          "pilatescovenllc.onbookee.com",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "pilatescrushnyc.com": {
       "checked_on": "2026-12-31",
@@ -10256,10 +10467,16 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/69133c91af952f0183b2a2e5/t/6ac160b158e078181c0053f9/1769634501415/Logos_Horz_Sm5.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://api.hellowalla.com/previews/122162",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
-        "api.hellowalla.com",
         "assets.squarespace.com",
         "opengraphprotocol.org",
         "pilatescrush.squarespace.com",
@@ -10281,35 +10498,7 @@
         "stretch-release",
         "vinyasa"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "assets.squarespace.com",
-          "cdn.hellowalla.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "r.stripe.com",
-          "static1.squarespace.com",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
     },
     "pilatesgarage.com": {
       "checked_on": "2026-12-31",
@@ -10362,7 +10551,7 @@
         "sculpt",
         "strength-flow"
       ],
-      "version": 2
+      "version": 3
     },
     "pilateshabitat.com": {
       "checked_on": "2026-12-31",
@@ -10403,7 +10592,7 @@
         "restorative",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "pilatesheightsbk.com": {
       "checked_on": "2026-12-31",
@@ -10425,6 +10614,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/62699255e8b3f46e855fab32/t/68b9ecfe65f35e7ec2d326e9/1757015294847/185-DSC04141.jpg",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://widget.hellowalla.com/video-on-demand",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -10434,8 +10630,7 @@
         "opengraphprotocol.org",
         "plums-trombone-mrpz.squarespace.com",
         "s.surveyplanet.com",
-        "share.google",
-        "widget.hellowalla.com"
+        "share.google"
       ],
       "facts": {
         "instagram": "pilatesheightsbk",
@@ -10461,36 +10656,60 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "assets.squarespace.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "r.stripe.com",
-          "s.surveyplanet.com",
-          "share.google",
-          "static1.squarespace.com",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
+    },
+    "pilateshouse.net": {
+      "checked_on": "2026-12-31",
+      "homepage": "http://www.pilateshouse.net/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.pilateshouse.net/",
+        "https://www.pilateshouse.net/login",
+        "https://www.pilateshouse.net/upcoming-events-1",
+        "https://www.pilateshouse.net/services-fees"
+      ],
+      "platforms": [
+        {
+          "platform_id": "squarespace",
+          "role": "website",
+          "detected_via": "booking_link_domain",
+          "evidence": "http://static1.squarespace.com/static/51110a06e4b0837c1582c209/t/5b6b177a03ce64597faa2d37/1612194606841/PilatesHouse-Social.png",
+          "confidence": 0.5
+        },
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
+          "confidence": 0.95
+        },
+        {
+          "platform_id": "arketa",
+          "role": "system_of_record",
+          "detected_via": "iframe",
+          "evidence": "https://app.arketa.co/iframe/pilateshousenyc/schedule",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "annette-fletcher.squarespace.com",
+        "assets.squarespace.com",
+        "opengraphprotocol.org",
+        "yt3.ggpht.com"
+      ],
+      "facts": {
+        "instagram": "pilateshousenyc",
+        "facebook": "https://www.facebook.com/pilateshousenyc",
+        "phone": "2125951979",
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "pilates"
+      ],
+      "version": 3
     },
     "pilateshubseattle.com": {
       "checked_on": "2026-12-31",
@@ -10542,7 +10761,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "pilateson10th.com": {
       "checked_on": "2026-12-31",
@@ -10594,7 +10813,7 @@
         "pilates",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "pilatesonludlow.com": {
       "checked_on": "2026-12-31",
@@ -10614,12 +10833,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://momence.com/m/61082",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://widget.hellowalla.com/loader/v1/walla-widget-loader.js&",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "ea7b29dc.59c5.4c8c.b50c.3acc6761975f.com",
-        "scripts.sil.org",
-        "widget.hellowalla.com"
+        "scripts.sil.org"
       ],
       "facts": {
         "instagram": "pilatesonludlow",
@@ -10639,7 +10864,7 @@
         "reformer-pilates",
         "sculpt"
       ],
-      "version": 2
+      "version": 3
     },
     "pilatesstatenisland.com": {
       "checked_on": "2026-12-31",
@@ -10678,7 +10903,7 @@
         "pilates",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -10753,7 +10978,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "pilatesstorystudio.com": {
       "checked_on": "2026-12-31",
@@ -10793,7 +11018,7 @@
         "mat-pilates",
         "meditation"
       ],
-      "version": 2
+      "version": 3
     },
     "pilatestwentyfour.de": {
       "checked_on": "2026-12-31",
@@ -10808,10 +11033,17 @@
         "https://www.pilatestwentyfour.de/gift-cards/",
         "https://www.pilatestwentyfour.de/our-classes/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "bsport",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://cdn.bsport.io/scripts/widget.js",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
-        "cdn.bsport.io",
         "u.wechat.com",
         "wa.me"
       ],
@@ -10826,24 +11058,7 @@
       "styles": [
         "reformer-pilates"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.production.bsport.io",
-          "assets.production.bsport.io",
-          "backoffice.bsport.io",
-          "cdn.bsport.io",
-          "pilatestwentyfour.com",
-          "pro.bsport.io",
-          "u.wechat.com",
-          "unleash.tooling.bsport.io",
-          "wa.me"
-        ]
-      }
+      "version": 3
     },
     "pilatesville.com": {
       "checked_on": "2026-12-31",
@@ -10863,12 +11078,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/64ce6283680a64324f5498ca/t/654bdf01878e321d8db46332/1699471105906/aefdd5a052c70262c9f3ce19dcaaf13.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
         "azalea-armadillo-6km5.squarespace.com",
-        "marianatek.com",
         "opengraphprotocol.org"
       ],
       "facts": {
@@ -10883,29 +11104,7 @@
         "reformer-pilates",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "performance.squarespace.com",
-          "pilatesville.marianaiframes.com",
-          "pilatesville.marianatek.com",
-          "static1.squarespace.com",
-          "tracing.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "pop-sf.com": {
       "checked_on": "2026-11-10",
@@ -10986,7 +11185,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "practiceyogaaustin.com": {
       "checked_on": "2026-12-31",
@@ -11043,7 +11242,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "practiceyogabrooklyn.com": {
       "checked_on": "2026-11-10",
@@ -11109,7 +11308,7 @@
         "sound-bath",
         "yin"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -11190,7 +11389,7 @@
         "sculpt",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "premayogabrooklyn.com": {
       "checked_on": "2026-12-31",
@@ -11271,7 +11470,7 @@
         "stretch-release",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "premierpilates1.com": {
       "checked_on": "2026-12-31",
@@ -11284,7 +11483,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "presentpracticeyoga.com": {
       "checked_on": "2026-12-31",
@@ -11323,11 +11522,17 @@
           "detected_via": "iframe",
           "evidence": "https://app.arketa.co/iframe/present-practice-yoga/schedule",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/zoe-presentpracticeyoga/15min",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
-        "calendly.com",
         "diffuser-cdn.app-us1.com",
         "g.page",
         "opengraphprotocol.org",
@@ -11357,7 +11562,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "psygnyc.com": {
       "checked_on": "2026-12-31",
@@ -11386,7 +11591,7 @@
         "pilates",
         "sculpt"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -11414,11 +11619,18 @@
         "https://purelagree.com/schedule/south-lamar/",
         "https://purelagree.com/schedule/west-campus/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "elfsightcdn.com",
         "forms.prd.xplorcs.com",
-        "marianatek.com",
         "saevilrow.com",
         "yoast.com"
       ],
@@ -11433,7 +11645,6 @@
       "styles": [
         "alignment-based",
         "barre",
-        "breathwork",
         "hiit",
         "kids-family",
         "meditation",
@@ -11442,20 +11653,7 @@
         "sculpt",
         "slow-gentle"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "elfsightcdn.com",
-          "forms.prd.xplorcs.com",
-          "purelagree.com",
-          "purepilatesaustin.marianaiframes.com",
-          "saevilrow.com"
-        ]
-      }
+      "version": 3
     },
     "pures-pilates.de": {
       "checked_on": "2026-12-31",
@@ -11480,7 +11678,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -11500,7 +11698,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "pureyogatexas.com": {
       "checked_on": "2026-12-31",
@@ -11531,6 +11729,20 @@
           "detected_via": "script_fingerprint",
           "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/bodylab-pureyogatexas",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -11538,10 +11750,8 @@
         "austinkendo.org",
         "beenthere.org",
         "bfreeyogaaustin.com",
-        "calendly.com",
         "caritasofaustin.org",
         "cleancause.com",
-        "marianatek.com",
         "nellysorganics.com",
         "opengraphprotocol.org",
         "pixalitydesign.com",
@@ -11574,7 +11784,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "purushayoga.org": {
       "checked_on": "2026-12-31",
@@ -11626,7 +11836,9 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 2,
+      "last_attempt_on": "2026-12-31",
+      "last_attempt_status": "timeout"
     },
     "pyramidsofchi.com": {
       "checked_on": "2026-12-31",
@@ -11672,7 +11884,7 @@
         "somatic",
         "sound-bath"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -11686,6 +11898,62 @@
           "wt.omnisendlink.com"
         ]
       }
+    },
+    "pyramidyoga.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://pyramidyoga.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://pyramidyoga.com/",
+        "https://pyramidyoga.com/reserve/",
+        "https://pyramidyoga.com/200-hour-yoga-teacher-training-in-thailand-koh-phangan/",
+        "https://pyramidyoga.com/500-hour-yoga-teacher-training-in-thailand-koh-phangan/",
+        "https://pyramidyoga.com/compare/",
+        "https://pyramidyoga.com/ecstatic-dance/"
+      ],
+      "platforms": [
+        {
+          "platform_id": "kajabi",
+          "role": "on_demand",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://chakrayoga.mykajabi.com/offers/5joQUCgA",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "a0.muscache.com",
+        "api.w.org",
+        "chakrayoga.com",
+        "daneden.me",
+        "elegantthemes.com",
+        "gnu.org",
+        "opensource.org",
+        "wa.me",
+        "yoast.com",
+        "yogaalliance.org"
+      ],
+      "facts": {
+        "instagram": "pyramidkohphangan",
+        "facebook": "https://www.facebook.com/PyramidKohPhangan",
+        "phone": "+66810452174",
+        "street": "58/34 Moo 8, Haad Salad",
+        "postal_code": "84280"
+      },
+      "offline_booking": null,
+      "styles": [
+        "alignment-based",
+        "breathwork",
+        "ecstatic-dance",
+        "functional-mobility",
+        "meditation",
+        "power",
+        "seniors",
+        "slow-gentle",
+        "sound-bath",
+        "yoga-nidra"
+      ],
+      "version": 3
     },
     "quartieryoga.de": {
       "checked_on": "2026-12-31",
@@ -11742,7 +12010,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "radiantlyalive.com": {
       "checked_on": "2026-12-31",
@@ -11815,7 +12083,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "realpilatesnyc.com": {
       "checked_on": "2026-12-31",
@@ -11888,7 +12156,7 @@
         "reformer-pilates",
         "restorative"
       ],
-      "version": 2
+      "version": 3
     },
     "redhookpilates.com": {
       "checked_on": "2026-12-31",
@@ -11913,7 +12181,7 @@
       "styles": [
         "mat-pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -11949,7 +12217,7 @@
         "slow-gentle",
         "yin"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -11961,6 +12229,47 @@
           "queenannehelpline.org"
         ]
       }
+    },
+    "renewdforlife.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://renewdforlife.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://renewdforlife.com/",
+        "https://renewdforlife.com/classes/",
+        "https://renewdforlife.com/pricing/"
+      ],
+      "platforms": [
+        {
+          "platform_id": "wellnessliving",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://www.wellnessliving.com/rs/skin-widget-static.js",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "api.w.org",
+        "get.adobe.com",
+        "renewdbymonique.com",
+        "s.w.org"
+      ],
+      "facts": {
+        "instagram": "renewd4life",
+        "facebook": "https://www.facebook.com/Renewd4life",
+        "phone": "+1209292847272",
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "alignment-based",
+        "chair-adaptive",
+        "kids-family",
+        "slow-gentle"
+      ],
+      "version": 3
     },
     "retreatyogaaustin.com": {
       "checked_on": "2026-12-31",
@@ -12024,7 +12333,7 @@
         "stretch-release",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "riversidepilates.com": {
       "checked_on": "2026-12-31",
@@ -12045,7 +12354,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -12087,7 +12396,7 @@
         "sculpt",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -12119,7 +12428,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -12220,7 +12529,7 @@
         "restorative",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "sagoyayoga.com": {
       "checked_on": "2026-12-31",
@@ -12275,7 +12584,7 @@
         "hot-power",
         "vinyasa"
       ],
-      "version": 2
+      "version": 3
     },
     "samafit.com": {
       "checked_on": "2026-12-31",
@@ -12302,7 +12611,7 @@
         "hiit",
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -12330,7 +12639,22 @@
         "https://www.sammakaruna.org/en/tantra-teacher-training-retreat-europe/",
         "https://www.sammakaruna.org/en/choose-tantra-training-location/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "tickettailor",
+          "role": "payments",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://www.tickettailor.com/all-tickets-by-event/sammakaruna/",
+          "confidence": 0.7
+        },
+        {
+          "platform_id": "cloudbeds",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://us2.cloudbeds.com/reservation/d1oJri",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "asset-tidycal.b-cdn.net",
@@ -12344,9 +12668,7 @@
         "svgjs.com",
         "tetrabreath.org",
         "thearchegram.org",
-        "tickettailor.com",
         "tidycal.com",
-        "us2.cloudbeds.com",
         "wp-rocket.me",
         "yoast.com",
         "yogareviews.co.uk"
@@ -12369,25 +12691,7 @@
         "slow-gentle",
         "somatic"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "assets.vidyard.com",
-          "cdn-cf.vidyard.com",
-          "cdn.vidyard.com",
-          "play.vidyard.com",
-          "raw.vidyard.com",
-          "tetrabreath.org",
-          "thearchegram.org",
-          "tidycal.com",
-          "vidyard.com",
-          "yogareviews.co.uk"
-        ]
-      }
+      "version": 3
     },
     "sanchezstreetstudios.com": {
       "checked_on": "2026-12-31",
@@ -12429,7 +12733,7 @@
         "reformer-pilates",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "sanctuaryeventspace.com": {
       "checked_on": "2026-12-31",
@@ -12440,9 +12744,16 @@
         "https://www.sanctuaryeventspace.com/",
         "https://www.sanctuaryeventspace.com/tour"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "honeybook",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://www.honeybook.com/p.png",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "honeybook.com",
         "sanctuaryyogaaustin.com",
         "widget.honeybook.com"
       ],
@@ -12455,38 +12766,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "7d67558042244ae386495ea04c1973e5-fd5c2c22e901.cdn.forter.com",
-          "api.honeybook.com",
-          "browser-intake-datadoghq.com",
-          "cdn.mxpnl.com",
-          "cdn0.forter.com",
-          "cdn123.forter.com",
-          "cdn2.forter.com",
-          "cdn3.forter.com",
-          "cdn6.forter.com",
-          "datadoghq-browser-agent.com",
-          "fd5c2c22e901.cdn4.forter.com",
-          "geolocation-db.com",
-          "hbstatic.honeybook.com",
-          "honeybook.com",
-          "hsam.honeybook.com",
-          "hscm.honeybook.com",
-          "hsm.honeybook.com",
-          "public.honeybook.com",
-          "res.cloudinary.com",
-          "sanctuaryeventsamala.hbportal.co",
-          "sanctuaryyogaaustin.com",
-          "streams.honeybook.com",
-          "widget.honeybook.com"
-        ]
-      }
+      "version": 3
     },
     "sarainyc.com": {
       "checked_on": "2026-12-31",
@@ -12502,9 +12782,16 @@
         "https://www.sarainyc.com/guatemala",
         "https://www.sarainyc.com/classes"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://api.hellowalla.com/previews/5342",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "api.hellowalla.com",
         "browser.sentry-cdn.com",
         "forms.gle",
         "katonahyoga.com",
@@ -12536,26 +12823,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "browser.sentry-cdn.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "panorama.wixapps.net",
-          "r.stripe.com",
-          "widget.hellowalla.com"
-        ]
-      }
+      "version": 3
     },
     "sealevelhotyoga.com": {
       "checked_on": "2026-12-31",
@@ -12607,7 +12875,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "seattlepilates.com": {
       "checked_on": "2026-12-31",
@@ -12648,7 +12916,7 @@
         "pilates",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "seattleyogaarts.com": {
       "checked_on": "2026-12-31",
@@ -12697,7 +12965,7 @@
         "somatic",
         "sound-bath"
       ],
-      "version": 2
+      "version": 3
     },
     "shambhalayogadance.com": {
       "checked_on": "2026-12-31",
@@ -12781,7 +13049,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "shantidevanyc.org": {
       "checked_on": "2026-12-31",
@@ -12841,7 +13109,7 @@
         "meditation",
         "power"
       ],
-      "version": 2
+      "version": 3
     },
     "shapeshifterlab.com": {
       "checked_on": "2026-12-31",
@@ -12882,7 +13150,7 @@
         "kids-family",
         "power"
       ],
-      "version": 2
+      "version": 3
     },
     "shefayogaroosevelt.com": {
       "checked_on": "2026-12-31",
@@ -12931,7 +13199,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "shiva-yoga.de": {
       "checked_on": "2026-12-31",
@@ -12968,7 +13236,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -13000,7 +13268,7 @@
       "styles": [
         "meditation"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -13008,6 +13276,32 @@
         "platforms": [],
         "unmatched_hosts": []
       }
+    },
+    "skyting.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.skyting.com/",
+      "status": "http_error",
+      "http_status": 403,
+      "pages": [],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": null,
+      "offline_booking": null,
+      "styles": [],
+      "version": 3
+    },
+    "solaryoganyc.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "http://solaryoganyc.com/",
+      "status": "fetch_error",
+      "http_status": null,
+      "pages": [],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": null,
+      "offline_booking": null,
+      "styles": [],
+      "version": 3
     },
     "solidcore.co": {
       "checked_on": "2026-11-10",
@@ -13130,7 +13424,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "solunayogaandwellness.com": {
       "checked_on": "2026-12-31",
@@ -13194,7 +13488,60 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
+    },
+    "somelikeithotyogaandwellness.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://somelikeithotyogaandwellness.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://somelikeithotyogaandwellness.com/",
+        "https://somelikeithotyogaandwellness.com/schedule",
+        "https://somelikeithotyogaandwellness.com/register-login",
+        "https://somelikeithotyogaandwellness.com/private-group-rates",
+        "https://somelikeithotyogaandwellness.com/Membership-Cancelation",
+        "https://somelikeithotyogaandwellness.com/retail",
+        "https://somelikeithotyogaandwellness.com/general-rate"
+      ],
+      "platforms": [
+        {
+          "platform_id": "squarespace",
+          "role": "website",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://assets.squarespace.com/universal/default-favicon.ico",
+          "confidence": 0.5
+        },
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://widgets.healcode.com/javascripts/healcode.js",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "mindbodyonline.com",
+        "opengraphprotocol.org",
+        "somelikeithotyogaandwellness.squarespace.com",
+        "static1.squarespace.com",
+        "widgets.mindbodyonline.com"
+      ],
+      "facts": {
+        "instagram": "somelikeit_hotyogaandwellness",
+        "facebook": "https://www.facebook.com/SomeLikeItHotYogaandWellness",
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "hiit",
+        "hot-26-2",
+        "pilates",
+        "yoga-barre"
+      ],
+      "version": 3
     },
     "sparsabrooklyn.com": {
       "checked_on": "2026-12-31",
@@ -13269,7 +13616,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "stmarksyoga.com": {
       "checked_on": "2026-12-31",
@@ -13289,12 +13636,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/60b5792e029a253109b71c0c/t/60dfa2d7ba8e80064225a12e/1625268951898/1.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "recess",
+          "role": "on_demand",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://st-marks-yoga.recess.tv/app/open/auth/sign-in",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
         "opengraphprotocol.org",
-        "st-marks-yoga.recess.tv",
         "strawberry-tiger-5ryy.squarespace.com"
       ],
       "facts": {
@@ -13309,26 +13662,7 @@
         "breathwork",
         "vinyasa"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "st-marks-yoga.recess.tv",
-          "static1.squarespace.com"
-        ]
-      }
+      "version": 3
     },
     "stralaseattle.com": {
       "checked_on": "2026-12-31",
@@ -13341,7 +13675,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "streamlinepilates.com": {
       "checked_on": "2026-12-31",
@@ -13385,7 +13719,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "studio3fit.com": {
       "checked_on": "2026-12-31",
@@ -13430,7 +13764,7 @@
         "restorative",
         "stretch-release"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -13513,7 +13847,7 @@
         "slow-gentle",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "studioanya.com": {
       "checked_on": "2026-12-31",
@@ -13562,7 +13896,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -13570,6 +13904,59 @@
         "platforms": [],
         "unmatched_hosts": [
           "reddit.com"
+        ]
+      }
+    },
+    "studiojacks.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.studiojacks.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.studiojacks.com/"
+      ],
+      "platforms": [
+        {
+          "platform_id": "squarespace",
+          "role": "website",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://assets.squarespace.com/universal/default-favicon.ico",
+          "confidence": 0.5
+        }
+      ],
+      "unmatched_hosts": [
+        "conch-jaguar-b8gm.squarespace.com",
+        "opengraphprotocol.org",
+        "static1.squarespace.com"
+      ],
+      "facts": {
+        "instagram": "studiojacks",
+        "facebook": null,
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "pilates"
+      ],
+      "version": 3,
+      "rendered": {
+        "version": 1,
+        "checked_on": "2026-12-31",
+        "rendered_on": "2026-12-31",
+        "platforms": [
+          {
+            "platform_id": "squarespace",
+            "role": "website",
+            "detected_via": "script_fingerprint",
+            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
+            "confidence": 0.5
+          }
+        ],
+        "unmatched_hosts": [
+          "assets.squarespace.com",
+          "static1.squarespace.com"
         ]
       }
     },
@@ -13583,7 +13970,15 @@
         "https://studiometamorphosis.com/account/",
         "https://shop.studiometamorphosis.com/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://studiometamorphosis.marianatek.com/auth/password_reset_email",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "cdn.by.wonderpush.com",
@@ -13592,7 +13987,6 @@
         "monorail-edge.shopifysvc.com",
         "s.w.org",
         "shopify.com",
-        "studiometamorphosis.marianatek.com",
         "yoast.com"
       ],
       "facts": {
@@ -13606,23 +14000,7 @@
       "styles": [
         "reformer-pilates"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "cdn.by.wonderpush.com",
-          "ipstudio.co",
-          "measurements-api.wonderpush.com",
-          "otlp-http-production.shopifysvc.com",
-          "shop.app",
-          "shopify.com",
-          "studiometamorphosis.marianaiframes.com",
-          "studiometamorphosis.marianatek.com"
-        ]
-      }
+      "version": 3
     },
     "studiopilates.com": {
       "checked_on": "2026-11-10",
@@ -13664,6 +14042,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/66ca33bab7662b6d5172329e/t/66ca414aa07d15594f6d26fa/1724531018692/Logo-Long-Bold.jpg",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "karmasoft",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://studiosatya.karmasoft.io/member/accounts/sign_in",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -13675,8 +14060,7 @@
         "lh4.ggpht.com",
         "lh5.ggpht.com",
         "lh6.ggpht.com",
-        "opengraphprotocol.org",
-        "studiosatya.karmasoft.io"
+        "opengraphprotocol.org"
       ],
       "facts": {
         "instagram": "studio_satya_austin",
@@ -13696,27 +14080,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "goo.gl",
-          "static1.squarespace.com",
-          "studiosatya.karmasoft.io"
-        ]
-      }
+      "version": 3
     },
     "studioyogi.com": {
       "checked_on": "2026-12-31",
@@ -13783,7 +14147,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "studymartialarts.com": {
       "checked_on": "2026-12-31",
@@ -13812,7 +14176,7 @@
         "kids-family",
         "meditation"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -13835,6 +14199,7 @@
         "https://www.sukhayogaaustin.com/retreats",
         "https://www.sukhayogaaustin.com/on-demand",
         "https://www.sukhayogaaustin.com/trainings",
+        "https://www.sukhayogaaustin.com/gift-cards",
         "https://www.sukhayogaaustin.com/book-a-class",
         "https://www.sukhayogaaustin.com/events"
       ],
@@ -13852,12 +14217,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://app.arketa.co/sukhayogaaustin/pricing/checkout/hWpGnP4t9jI1WDDPLB8o",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/namaste-sukhayogaaustin/15-minute-chat-about-sukha-yoga-teacher-trainings",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "austin.culturemap.com",
         "austinfitmagazine.com",
-        "calendly.com",
         "do512.com",
         "foundingaustin.com",
         "gazelle-capybera-8nc3.squarespace.com",
@@ -13890,7 +14261,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "suryasideyoga.com": {
       "checked_on": "2026-12-31",
@@ -13956,7 +14327,55 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
+    },
+    "suryayogaacademy.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://suryayogaacademy.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://suryayogaacademy.com/",
+        "https://suryayogaacademy.com/pages/buy-classes-2",
+        "https://suryayogaacademy.com/pages/CostaRicaRetreat2027",
+        "https://suryayogaacademy.com/pages/new-clients",
+        "https://suryayogaacademy.com/apps/mindbody/list-schedule/4"
+      ],
+      "platforms": [
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://clients.mindbodyonline.com/classic/ws",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "3989ac5bcbe1edfc864a-0a7f10f87519dba22d2dbc6233a731e5.ssl.cf2.rackcdn.com",
+        "cdn.lightwidget.com",
+        "getliveedit.com",
+        "liveeditaurora.com",
+        "mandala-ojochal.com",
+        "mndbdy.ly"
+      ],
+      "facts": {
+        "instagram": "suryayogaacademy",
+        "facebook": "https://www.facebook.com/SuryaYogaAcademy",
+        "phone": "+12017987498",
+        "street": "618 Washington Street",
+        "postal_code": "07030"
+      },
+      "offline_booking": null,
+      "styles": [
+        "chair-adaptive",
+        "hot",
+        "pilates",
+        "prenatal",
+        "sculpt",
+        "slow-gentle",
+        "stretch-release"
+      ],
+      "version": 3
     },
     "sw3at.com": {
       "checked_on": "2026-12-31",
@@ -13969,7 +14388,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "syncedpilates.com": {
       "checked_on": "2026-12-31",
@@ -14004,7 +14423,7 @@
       "styles": [
         "reformer-pilates"
       ],
-      "version": 2
+      "version": 3
     },
     "tangerine.yoga": {
       "checked_on": "2026-12-31",
@@ -14057,7 +14476,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -14093,7 +14512,7 @@
         "pilates",
         "sound-bath"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -14115,7 +14534,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "terracepilates.com": {
       "checked_on": "2026-12-31",
@@ -14151,7 +14570,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -14217,7 +14636,83 @@
         "alignment-based",
         "pilates"
       ],
-      "version": 2
+      "version": 3
+    },
+    "thefurnacenewyork.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.thefurnacenewyork.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.thefurnacenewyork.com/",
+        "https://www.thefurnacenewyork.com/classes",
+        "https://www.thefurnacenewyork.com/schedule",
+        "https://www.thefurnacenewyork.com/gift-card",
+        "https://www.thefurnacenewyork.com/bl1",
+        "https://www.thefurnacenewyork.com/bryan-kest-workshop",
+        "https://www.thefurnacenewyork.com/bl1",
+        "https://www.thefurnacenewyork.com/members",
+        "https://www.thefurnacenewyork.com/newstudents"
+      ],
+      "platforms": [
+        {
+          "platform_id": "squarespace",
+          "role": "website",
+          "detected_via": "booking_link_domain",
+          "evidence": "http://static1.squarespace.com/static/63c8a89767ac2c30ae93510e/t/69657c2d6716e902a59f40dd/1768258605120/2-Week-Trial-GIFv1.gif",
+          "confidence": 0.5
+        },
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://widgets.mindbodyonline.com/javascripts/healcode.js",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "assets.squarespace.com",
+        "bma36920.bma.mindbodyonline.com",
+        "brandedweb.mindbodyonline.com",
+        "ghostplugins.dev",
+        "go.mindbodyonline.com",
+        "onelink.to",
+        "onsite.optimonk.com",
+        "opengraphprotocol.org",
+        "ukulele-denim-g8se.squarespace.com",
+        "widgets.sociablekit.com"
+      ],
+      "facts": {
+        "instagram": "thefurnace.ny",
+        "facebook": null,
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "aerial",
+        "alignment-based",
+        "ashtanga",
+        "baptiste-power-vinyasa",
+        "bikram",
+        "breathwork",
+        "chair-adaptive",
+        "hatha",
+        "hiit",
+        "infrared-hot",
+        "kest-power",
+        "meditation",
+        "pilates",
+        "power-flow",
+        "sculpt",
+        "slow-gentle",
+        "stretch-release",
+        "vinyasa",
+        "yin",
+        "yoga-for-mobility"
+      ],
+      "version": 3
     },
     "thegrinningyogi.com": {
       "checked_on": "2026-12-31",
@@ -14280,7 +14775,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "theholistichomecompany.com": {
       "checked_on": "2026-12-31",
@@ -14294,7 +14789,7 @@
         "https://theholistichomecompany.com/pages/online-offerings",
         "https://theholistichomecompany.com/products/gold-lotus-membership",
         "https://theholistichomecompany.com/collections/feng-shui",
-        "https://shopify.com/authentication/25002180659/oauth/authorize?analytics_trace_id=1bfbb213-0953-43af-bee7-53ab9810b268&buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob2xpc3RpYy1ob21lLWNvbXBhbnkubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk5MzM3OTgzLCJuYmYiOjE3OTg3MzMxODN9.FVK_ajaAxQwJNtGKRYZJ5KJk9LMmHlg9S8MOEWULS1M&client_id=106e8d56-395b-47bb-8805-3aee683ff330&locale=en-US&nonce=dd3d2c85-8343-4c68-aa64-31a0c1f0b521&redirect_uri=https%3A%2F%2Fshopify.com%2F25002180659%2Faccount%2Fcallback&response_type=code&scope=openid+email+customer-account-api%3Afull&state=shcst_P1n6LoqSLwKk1hZqjNv8OIlHuCT3xSdU596kE9EBLUvfjYJyQsuz5jsNClZq0ixhrO0gylCFbD7_6ys2xhb0s9bfUdfIKpOAUh-BIuVRJREK2gBTaFz4oEOW3j8wZf1d118D-5pOOHiUC6q9BAtEZVXy2zCqnJJ3vx4HpiCeKdXYHUcsqvSUHgUtMkQob8OCphEcWQIWkkBUuyKcmxDYdXZVx8HOak3iT9_vr9qXBAXuyYQ1rwf27IXd5fNcGE3rjKlRwNgRG7zSaTXaHWbw4QjD2_uSGTZFB0fnxLE8LgqIFJiv71Q720cCbIUfm3vvuFDEOmVkEqw_-cZgdfKicpaSb5qiansM_35lq6nVL1qFFThQhgueacHd89cMIpG3psFWokXIUgaN00oqeSZG2Ge5_ylnGkb-4wjhxAAcs3LxoMI-qi2pWaAAwhAQ5NOGvsRgy2y9eNXBeRlc8Pz8tl-GwxXKUwqqa8AAZrIQjtnzZG7TcCaGfX1--xVxrx-9eR4PIoW7BmP0hEzt6tYvQUvETJZXSKXGzn6cGJMnc1JtPmEOvIldztcDZ9SwfjpelG_hxLbpyvPBRxhUy7ymPxoUn8ulrOtkrUlKbrMn85iyuJEJ-op50eX0iYiLiiXUQNcoZ7FBk0FYqyo_AGii08ifSu6Rs-lqAsn6_iuFMvlhsTuQfD9Er_R9ObFZ9JZL2CCeGYrjE954DQH1AQvQ2XL89AaqKwIY5LM71Qs9_3HSOUn9u581Zf0qk2P6IIg_8L-J93yQ0J06Ab9z7y4b8YMW1q2SdUZBEJRoE1ve1jMGamEFC7WnA3GsyHRQCVMCqNwki0nAn8SK_BZKfSCx86AlSmJT2hTym9BEnKgKpsw9HluZm3gzW6WNB8GHMZW-4EBzLWMap9KUgYJ7vqnqXyk7aRtkvR_2V7YJ83wSzt2xG4RGRTfqo0U0-CMCFJTTfwb-7p0Vejy39LI6rth8VVBwWQHuZdY22QfWI2d3t-pA8CXt7iM347kCza5eNEBfEWq_dLsGJxWeFLBq-XQrrD0Wz06ERfcVo6ZdjDRIDd--xqKL0FqVI7GJrfjMscAumA--Fv32fnuw2t3qh47T--9YPUogYIhPkxm1rSRhcB5w",
+        "https://shopify.com/authentication/25002180659/oauth/authorize?analytics_trace_id=f7fa7203-85ce-4118-b65d-0c2f1938a4a7&buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJob2xpc3RpYy1ob21lLWNvbXBhbnkubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk5MzU0MDA4LCJuYmYiOjE3OTg3NDkyMDh9.tkyMQnT3LHbEnhlIEHpJBLlq-OtQK5cPTsJY7c472Q0&client_id=106e8d56-395b-47bb-8805-3aee683ff330&locale=en-US&nonce=b2b4b01b-d847-4929-80eb-5733e27ad978&redirect_uri=https%3A%2F%2Fshopify.com%2F25002180659%2Faccount%2Fcallback&response_type=code&scope=openid+email+customer-account-api%3Afull&state=shcst_3aw6s4uBirZZ9i2itGTwPa9fYvPW3o9HJtENTVU9sVQAFSzNib_CNBXQ5s_T5xrq3KtwimPsKGqC8LHycX_BkCuhkovJwhmcEmoAqOOmLc5-q7cZ4MHTAjRpoPicZVtKq55F20owrVU7jHTKtQMAR93FvwUB-LbdyK8M5v-5X6aVat_ceahsm30pV6TH6U6-IQlw2YTE3CIYOYaU7iluvjtZuV5tBmkhsNl8niIc3qSh_0-k6ledoTDZox3_er2bN928DogG3H06712iFwCfyvGs46ZUakYAtouzveR7eJKKotyCamA-qkR2JHMx4jG-WM42ZPR1Uc-92nYiIC_HTCt2Hx38RNlHMeJsW3zqcqpiVC0jZoDVwaWChHQzRzfGm1teITLNU1SHAuKAp63XZdBIzHF2FX5BNQmDNNVk2BGULgYzBudnJVdCdVRSWLZqCRQYgKlxVW1EGWWHd_73xe1_gic3v4G-2C-vNhwv5Wh6O4yIR-gIZd-ZUfGTK6E2CXwDrYzlhBbjdwGTXxRc_wlca41n-D9mcpg_3wjdACcIDwQlcVtA6HofML5eTDEoFjGWiTZheJbJ8etgeYA5kF1JXpwTRpuEYGjfI8luReqdP6uLQKHI7MfyPBMKEvExf99_bFOApHxrAr4JGF6d3lEyOtOcXlHM0cK54Gd3HKWnI-U4oszYBhvVrnEOL_OcNtDouYGrjEKS5TuJ6pv88pV4_2fr-TAW5dX4Xc_2o1aDTIe3fTHgQakDCxRZKsoBwDLsNIU24J_l3Di_9dwYfL1zZZWJlD8Qh-jWVpx8kolzTB4VTWx2pXcRcMLUqxJmkkxNHEjiX-nLoUG0hrn7fgqBqDyRPwpgJQ9PBrjkbRtNQoP-QFM6Gs6Z8Z48VWVY4vb7DlbGoO0Ifq3TIzEUR-6utQYz-qjqj2-BiKYg-mz_jEaFj1u_VJKOKYBp1gcXwM5moUrlLmTzrRJEBAYxbRetkvGIy30-QgF6Lp3LvNP2Ymm_tcZn7tbBjT7gBgQwOrgmvsULlQmWyfEXNIpH99C1IUaIZTnotCq-r5HIc6Pzj49ncRsQY2JN2GFSfP1TlQ--qeqLyHzky03DFhG---aH2_HOPv4yJh-yYnt_sfWg",
         "https://theholistichomecompany.com/pages/classes",
         "https://theholistichomecompany.com/collections/books"
       ],
@@ -14320,7 +14815,7 @@
         "functional-mobility",
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -14354,7 +14849,7 @@
           "platform_id": "momence",
           "role": "system_of_record",
           "detected_via": "script_fingerprint",
-          "evidence": "https://momence.com/l/vrhoDBvy",
+          "evidence": "https://momence.com/The-IN-Movement/New-BegINnings-(Ice-and-Breath",
           "confidence": 0.95
         }
       ],
@@ -14403,7 +14898,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "thekoraco.com": {
       "checked_on": "2026-12-31",
@@ -14425,12 +14920,18 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/6959c6ac1c320213050734bc/t/69826a8ed969c935e4cf5e65/1770154638813/Kora+Logo+Brown.png",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "mariana-tek",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://marianatek.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
         "circle-icosahedron-m3bd.squarespace.com",
-        "marianatek.com",
         "opengraphprotocol.org",
         "thekoracollective.brandbot-checkout.com"
       ],
@@ -14456,30 +14957,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "googleadservices.com",
-          "performance.squarespace.com",
-          "static1.squarespace.com",
-          "thekoracollective.brandbot-checkout.com",
-          "thekoracollective.marianaiframes.com",
-          "thekoracollective.marianatek.com"
-        ]
-      }
+      "version": 3
     },
     "thelagomstudios.com": {
       "checked_on": "2026-12-31",
@@ -14557,7 +15035,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "thelotusmethod.com": {
       "checked_on": "2026-12-31",
@@ -14597,7 +15075,7 @@
         "postnatal",
         "prenatal"
       ],
-      "version": 2
+      "version": 3
     },
     "themoveluxury.com": {
       "checked_on": "2026-12-31",
@@ -14608,14 +15086,21 @@
         "https://themoveluxury.com/",
         "https://themoveluxury.com/schedule/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "bookee",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://moveluxurywellness.onbookee.com/embed/index.js",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "api.w.org",
         "daneden.me",
         "elegantthemes.com",
         "gnu.org",
         "innova-media.com",
-        "moveluxurywellness.onbookee.com",
         "opensource.org"
       ],
       "facts": {
@@ -14629,19 +15114,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "cdn.lr-ingest.io",
-          "data.bookeeapp.com",
-          "innova-media.com",
-          "moveluxurywellness.onbookee.com"
-        ]
-      }
+      "version": 3
     },
     "thepilatesadvantage.com": {
       "checked_on": "2026-12-31",
@@ -14691,7 +15164,7 @@
         "reformer-pilates",
         "sculpt"
       ],
-      "version": 2
+      "version": 3
     },
     "thepilatesmovementstudio.net": {
       "checked_on": "2026-12-31",
@@ -14738,7 +15211,7 @@
         "pilates",
         "power"
       ],
-      "version": 2
+      "version": 3
     },
     "thepuppysphere.com": {
       "checked_on": "2026-12-31",
@@ -14792,7 +15265,7 @@
         "sculpt",
         "stretch-release"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -14881,7 +15354,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "thestudiojsb.com": {
       "checked_on": "2026-12-31",
@@ -14894,12 +15367,12 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "theyesstudio.com": {
       "checked_on": "2026-12-31",
       "homepage": "https://theyesstudio.com/",
-      "status": "fetch_error",
+      "status": "timeout",
       "http_status": null,
       "pages": [],
       "platforms": [],
@@ -14907,7 +15380,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "theyogabarn.com": {
       "checked_on": "2026-12-31",
@@ -14985,7 +15458,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "theyogashalaseattle.com": {
       "checked_on": "2026-12-31",
@@ -15040,7 +15513,7 @@
         "rocket",
         "vinyasa"
       ],
-      "version": 2
+      "version": 3
     },
     "threejewels.org": {
       "checked_on": "2026-12-31",
@@ -15100,7 +15573,7 @@
         "power",
         "slow-gentle"
       ],
-      "version": 2
+      "version": 3
     },
     "timowahl.de": {
       "checked_on": "2026-12-31",
@@ -15145,7 +15618,7 @@
         "meditation",
         "pilates"
       ],
-      "version": 2
+      "version": 3
     },
     "tinyhavenyogasf.com": {
       "checked_on": "2026-12-31",
@@ -15199,12 +15672,13 @@
         "candlelit",
         "gentle-yoga",
         "meditation",
+        "power",
         "restorative",
         "seniors",
         "sound-bath",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "trufusion.com": {
       "checked_on": "2026-12-31",
@@ -15237,7 +15711,7 @@
         "hot",
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -15268,6 +15742,13 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/51c5d570e4b01f34284cd317/t/678933e791c43a611f411efb/1737044967182/Logo1_RGB%281%29.jpg",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "tula",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://tulasoftware.com/",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
@@ -15275,7 +15756,6 @@
         "assets.squarespace.com",
         "maile-wicklander.squarespace.com",
         "opengraphprotocol.org",
-        "tulasoftware.com",
         "tulawellbeing.com"
       ],
       "facts": {
@@ -15290,33 +15770,7 @@
         "chair-adaptive",
         "meditation-breathwork"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "assets.squarespace.com",
-          "b.stripecdn.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "mailchi.mp",
-          "merchant-ui-api.stripe.com",
-          "r.stripe.com",
-          "static1.squarespace.com",
-          "tulawellbeing.com"
-        ]
-      }
+      "version": 3
     },
     "ubudyogacentre.com": {
       "checked_on": "2026-12-31",
@@ -15373,7 +15827,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -15442,7 +15896,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -15519,7 +15973,7 @@
         "reformer-pilates",
         "sculpt"
       ],
-      "version": 2
+      "version": 3
     },
     "updognyc.com": {
       "checked_on": "2026-12-31",
@@ -15581,7 +16035,7 @@
         "yoga-barre",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "uplusyogaonline.com": {
       "checked_on": "2026-12-31",
@@ -15607,7 +16061,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -15659,7 +16113,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "urbansoulsyoga.com": {
       "checked_on": "2026-12-31",
@@ -15726,7 +16180,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "urbanyogaspa.com": {
       "checked_on": "2026-12-31",
@@ -15784,7 +16238,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "verayoga.com": {
       "checked_on": "2026-12-31",
@@ -15836,7 +16290,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "veroyoganyc.com": {
       "checked_on": "2026-12-31",
@@ -15849,7 +16303,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "violethourpilates.com": {
       "checked_on": "2026-12-31",
@@ -15908,7 +16362,7 @@
         "vinyasa",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "vitalitypilates.com": {
       "checked_on": "2026-12-31",
@@ -15921,7 +16375,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "vivonosara.com": {
       "checked_on": "2026-12-31",
@@ -15952,7 +16406,7 @@
       "styles": [
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -15960,6 +16414,53 @@
         "platforms": [],
         "unmatched_hosts": []
       }
+    },
+    "wallingfordyoga.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://wallingfordyoga.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://wallingfordyoga.com/",
+        "https://wallingfordyoga.com/pricing/",
+        "https://wallingfordyoga.com/schedule/",
+        "https://wallingfordyoga.com/workshops/",
+        "https://wallingfordyoga.com/trainings/"
+      ],
+      "platforms": [
+        {
+          "platform_id": "punchpass",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://wallingfordyoga.punchpass.com/passes/213958",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "api.w.org",
+        "app.getresponse.com",
+        "app.squareup.com",
+        "email-encoder.com"
+      ],
+      "facts": {
+        "instagram": "christyfisher756",
+        "facebook": null,
+        "phone": "+12065472172",
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "breathwork",
+        "gentle-yoga",
+        "kids-family",
+        "kripalu",
+        "meditation",
+        "restorative",
+        "viniyoga",
+        "yoga-nidra"
+      ],
+      "version": 3
     },
     "westsidepilatesnyc.com": {
       "checked_on": "2026-12-31",
@@ -16014,7 +16515,7 @@
         "reformer-pilates",
         "sculpt"
       ],
-      "version": 2
+      "version": 3
     },
     "wildheartyogaaustin.com": {
       "checked_on": "2026-12-31",
@@ -16094,7 +16595,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "worldyogacenter.com": {
       "checked_on": "2026-12-31",
@@ -16112,7 +16613,15 @@
         "https://www.worldyogacenter.com/workshops---courses",
         "https://www.worldyogacenter.com/start"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "walla",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://widget.hellowalla.com/packages/3371",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "app.multiscreenstore.com",
         "forms.gle",
@@ -16122,7 +16631,6 @@
         "static-cdn.dwhitelabel.com",
         "static.cdn-website.com",
         "vid.cdn-website.com",
-        "widget.hellowalla.com",
         "widgets.givebutter.com"
       ],
       "facts": {
@@ -16147,32 +16655,7 @@
         "slow-gentle",
         "stretch-release"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "api.hellowalla.com",
-          "app.launchdarkly.com",
-          "clientstream.launchdarkly.com",
-          "events.launchdarkly.com",
-          "forms.gle",
-          "givebutter.com",
-          "irp.cdn-website.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "ms-cdn.multiscreensite.com",
-          "r.stripe.com",
-          "rtc.multiscreensite.com",
-          "static.cdn-website.com",
-          "vid.cdn-website.com",
-          "widget.hellowalla.com",
-          "widgets.givebutter.com"
-        ]
-      }
+      "version": 3
     },
     "wundabar.com": {
       "checked_on": "2026-12-31",
@@ -16223,7 +16706,7 @@
         "functional-mobility",
         "reformer-pilates"
       ],
-      "version": 2
+      "version": 3
     },
     "y7-studio.com": {
       "checked_on": "2026-11-10",
@@ -16299,7 +16782,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "ymcanyc.org": {
       "checked_on": "2026-12-31",
@@ -16352,7 +16835,7 @@
         "kids-family",
         "pilates"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -16370,6 +16853,7 @@
           "js.adsrvr.org",
           "match.adsrvr.org",
           "pixel.quantserve.com",
+          "pixel.rubiconproject.com",
           "rules.quantcount.com",
           "s.tribalfusion.com",
           "secure.quantserve.com",
@@ -16451,7 +16935,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "yoga-vidya.de": {
       "checked_on": "2026-12-31",
@@ -16466,7 +16950,15 @@
         "https://www.yoga-vidya.de/center/koeln/events",
         "https://shop.yoga-vidya.de/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "yogo",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://yogavidyaberlinmobil.yogobooking.de/frontend/index.html",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
         "cdn.sitecockpit.com",
         "googleadservices.com",
@@ -16477,8 +16969,7 @@
         "xperience-festival.de",
         "yoga-vidya-osnabrueck.de",
         "yoga-vidya.org",
-        "yogatempel-ruhrgebiet.de",
-        "yogavidyaberlinmobil.yogobooking.de"
+        "yogatempel-ruhrgebiet.de"
       ],
       "facts": {
         "instagram": "yogavidya_de",
@@ -16501,25 +16992,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "heilkundeundyoga.de",
-          "reha.schranz-control.de",
-          "sgalinski.de",
-          "t.me",
-          "xperience-festival.de",
-          "yoga-vidya-osnabrueck.de",
-          "yoga-vidya.org",
-          "yogatempel-ruhrgebiet.de",
-          "yogavidyaberlinmobil.yogobooking.de",
-          "youtube-nocookie.com"
-        ]
-      }
+      "version": 3
     },
     "yogaagora.com": {
       "checked_on": "2026-12-31",
@@ -16535,10 +17008,17 @@
         "https://yogaagora.com/outdoor-classes/",
         "https://yogaagora.com/donation-based-classes/"
       ],
-      "platforms": [],
+      "platforms": [
+        {
+          "platform_id": "recess",
+          "role": "on_demand",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://yoga-agora.recess.tv/app/open/auth/sign-in",
+          "confidence": 0.95
+        }
+      ],
       "unmatched_hosts": [
-        "img.keystone.app",
-        "yoga-agora.recess.tv"
+        "img.keystone.app"
       ],
       "facts": {
         "instagram": "yoga_agora",
@@ -16556,20 +17036,7 @@
         "restorative",
         "vinyasa"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [],
-        "unmatched_hosts": [
-          "img.keystone.app",
-          "keystone.app",
-          "us-assets.i.posthog.com",
-          "us.i.posthog.com",
-          "yoga-agora.recess.tv"
-        ]
-      }
+      "version": 3
     },
     "yogabox.com": {
       "checked_on": "2026-12-31",
@@ -16627,7 +17094,7 @@
         "stretch-release",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "yogaboxfrankfurt.de": {
       "checked_on": "2026-12-31",
@@ -16648,7 +17115,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -16709,7 +17176,9 @@
         "seniors",
         "vinyasa"
       ],
-      "version": 2
+      "version": 2,
+      "last_attempt_on": "2026-12-31",
+      "last_attempt_status": "timeout"
     },
     "yogaeastaustin.com": {
       "checked_on": "2026-12-31",
@@ -16722,10 +17191,9 @@
         "https://www.yogaeastaustin.com/pricing",
         "https://www.yogaeastaustin.com/classes",
         "https://www.yogaeastaustin.com/schedule",
-        "https://www.yogaeastaustin.com/masyoga",
+        "https://www.yogaeastaustin.com/panama",
         "https://www.yogaeastaustin.com/teacher-training-2027",
-        "https://www.yogaeastaustin.com/start",
-        "https://www.yogaeastaustin.com/masyoga"
+        "https://www.yogaeastaustin.com/start"
       ],
       "platforms": [
         {
@@ -16744,12 +17212,19 @@
         }
       ],
       "unmatched_hosts": [
+        "alayapanama.com",
         "assets.squarespace.com",
         "casaom.com",
+        "centralhotelpanama.com",
+        "fondaloquehay.com",
+        "laconcordiapanama.com.pa",
+        "lasclementinas.com",
+        "mahalopanama.com",
         "namastenorth.com",
         "opengraphprotocol.org",
         "pumpkin-plantain-bc8n.squarespace.com",
-        "xinalaniretreat.com"
+        "sofitel-legend-panama.com",
+        "visitcanaldepanama.com"
       ],
       "facts": {
         "instagram": "yogaeastaustin",
@@ -16760,25 +17235,23 @@
       },
       "offline_booking": null,
       "styles": [
-        "aerial",
+        "ashtanga",
         "bikram",
         "breathwork",
-        "forrest",
         "hatha",
-        "hiit",
         "hot-26-2",
         "kids-family",
-        "led-primary",
+        "mat-pilates",
         "meditation",
-        "mysore",
-        "pilates",
+        "restorative",
         "rocket",
         "seniors",
-        "slow-gentle",
+        "slow-flow",
         "vinyasa",
+        "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "yogaflowsf.com": {
       "checked_on": "2026-12-31",
@@ -16791,7 +17264,7 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "yogaforallbeings.com": {
       "checked_on": "2026-12-31",
@@ -16812,7 +17285,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -16861,11 +17334,17 @@
           "detected_via": "iframe",
           "evidence": "https://app.arketa.co/iframe/present-practice-yoga/schedule",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/zoe-presentpracticeyoga/15min",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "assets.squarespace.com",
-        "calendly.com",
         "diffuser-cdn.app-us1.com",
         "g.page",
         "opengraphprotocol.org",
@@ -16895,7 +17374,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "yogaladen-offenbach.de": {
       "checked_on": "2026-12-31",
@@ -16945,7 +17424,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2
+      "version": 3
     },
     "yogamayanewyork.com": {
       "checked_on": "2026-12-31",
@@ -17007,7 +17486,7 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "yogamayu.com": {
       "checked_on": "2026-12-31",
@@ -17058,7 +17537,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "yogaonbeacon.com": {
       "checked_on": "2026-12-31",
@@ -17080,10 +17559,16 @@
           "detected_via": "booking_link_domain",
           "evidence": "https://assets.squarespace.com/universal/default-favicon.ico",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "fitdegree",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://app.fitdegree.com/t/dashboard/fitspot/462/store/gift-cards",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
-        "app.fitdegree.com",
         "marlin-moose-z23z.squarespace.com",
         "opengraphprotocol.org",
         "share.fitdegree.com",
@@ -17116,29 +17601,7 @@
         "yin",
         "yoga-for-mobility"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "app.fitdegree.com",
-          "assets.squarespace.com",
-          "share.fitdegree.com",
-          "squarespace.com",
-          "static1.squarespace.com",
-          "support.fitdegree.com"
-        ]
-      }
+      "version": 3
     },
     "yogapodaustin.com": {
       "checked_on": "2026-12-31",
@@ -17198,7 +17661,7 @@
         "yoga-barre",
         "yoga-for-mobility"
       ],
-      "version": 2
+      "version": 3
     },
     "yogarama.com": {
       "checked_on": "2026-12-31",
@@ -17242,7 +17705,7 @@
         "sound-bath",
         "vinyasa"
       ],
-      "version": 2
+      "version": 3
     },
     "yogaretreat-kohphangan.com": {
       "checked_on": "2026-12-31",
@@ -17283,7 +17746,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -17307,7 +17770,73 @@
       "facts": null,
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
+    },
+    "yogaseattle.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://www.yogaseattle.com/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.yogaseattle.com/",
+        "https://www.yogaseattle.com/classes/",
+        "https://www.yogaseattle.com/schedule/",
+        "https://www.yogaseattle.com/teacher-training/",
+        "https://www.yogaseattle.com/classes/drop-classes/",
+        "https://www.yogaseattle.com/classes/trial-classes/",
+        "https://www.yogaseattle.com/classes/intensive-courses/",
+        "https://www.yogaseattle.com/new-to-the-center/where-to-start-as-a-new-student-to-the-center/",
+        "https://www.yogaseattle.com/new-to-the-center/"
+      ],
+      "platforms": [
+        {
+          "platform_id": "mindbody",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://widgets.healcode.com/",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "api.w.org",
+        "brandedweb-assets.mindbodyonline.com",
+        "brandedweb.mindbodyonline.com",
+        "clients.mindbodyonline.com",
+        "expertise.com",
+        "fast.wistia.net",
+        "go.mindbodyonline.com",
+        "huffingtonpost.com",
+        "lp.constantcontactpages.com",
+        "manager.healcode.com",
+        "monsterinsights.com",
+        "newyorker.com",
+        "paypal.com",
+        "paypalobjects.com",
+        "pronto-core-cdn.prontomarketing.com",
+        "static.zdassets.com",
+        "wp-rocket.me",
+        "yoast.com"
+      ],
+      "facts": {
+        "instagram": null,
+        "facebook": "https://www.facebook.com/yogaseattle",
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "alignment-based",
+        "breathwork",
+        "chair-adaptive",
+        "hatha",
+        "hot",
+        "power-c2",
+        "restorative",
+        "slow-gentle",
+        "vinyasa"
+      ],
+      "version": 3
     },
     "yogasix.com": {
       "checked_on": "2026-11-10",
@@ -17399,7 +17928,7 @@
         "hatha",
         "meditation"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -17480,7 +18009,7 @@
         "sound-bath",
         "stretch-release"
       ],
-      "version": 2
+      "version": 3
     },
     "yogaspa.nyc": {
       "checked_on": "2026-12-31",
@@ -17517,7 +18046,7 @@
         "sound-bath",
         "yin"
       ],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -17552,10 +18081,17 @@
       }
     },
     "yogatree.com": {
-      "checked_on": "2026-11-10",
+      "checked_on": "2026-12-31",
       "homepage": "https://www.yogatree.com/",
       "status": "ok",
       "http_status": 200,
+      "pages": [
+        "https://www.yogatree.com/",
+        "https://www.yogatree.com/pricing.html",
+        "https://www.yogatree.com/schedule.html",
+        "https://www.yogatree.com/workshopseventsretreats.html",
+        "https://www.yogatree.com/yoga-teacher-training-programs.html"
+      ],
       "platforms": [
         {
           "platform_id": "wellnessliving",
@@ -17565,8 +18101,50 @@
           "confidence": 0.95
         }
       ],
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "http_error"
+      "unmatched_hosts": [
+        "app.wellnessliving.com",
+        "awakeembodiedhealing.com",
+        "shop.irest.org",
+        "widgets.wellnessliving.com",
+        "yogabusinessconnection.com"
+      ],
+      "facts": {
+        "instagram": "yogatreeseattle",
+        "facebook": "https://www.facebook.com/pg",
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "breathwork",
+        "chair-yoga",
+        "hatha",
+        "hot",
+        "meditation",
+        "prenatal",
+        "restorative",
+        "slow-gentle",
+        "somatic",
+        "stretch-release",
+        "trauma-informed",
+        "yoga-for-mobility",
+        "yoga-nidra"
+      ],
+      "version": 3
+    },
+    "yogatrekcenter.com": {
+      "checked_on": "2026-12-31",
+      "homepage": "http://yogatrekcenter.com/",
+      "status": "timeout",
+      "http_status": null,
+      "pages": [],
+      "platforms": [],
+      "unmatched_hosts": [],
+      "facts": null,
+      "offline_booking": null,
+      "styles": [],
+      "version": 3
     },
     "yogatribebrooklyn.com": {
       "checked_on": "2026-12-31",
@@ -17590,10 +18168,16 @@
           "detected_via": "booking_link_domain",
           "evidence": "http://static1.squarespace.com/static/5fe3d1da8bbaf62d2e70c5db/t/6553e8f02de9087e3df66e17/1699997936600/46-New+Space+YTB_monicafelix.JPG",
           "confidence": 0.5
+        },
+        {
+          "platform_id": "karmasoft",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://app.karmasoft.io/iframe-resize.js",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
-        "app.karmasoft.io",
         "assets.squarespace.com",
         "mackerel-octopus-xcsd.squarespace.com",
         "opengraphprotocol.org",
@@ -17621,31 +18205,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
-      "rendered": {
-        "version": 1,
-        "checked_on": "2026-12-31",
-        "rendered_on": "2026-12-31",
-        "platforms": [
-          {
-            "platform_id": "squarespace",
-            "role": "website",
-            "detected_via": "script_fingerprint",
-            "evidence": "https://assets.squarespace.com/@sqs/polyfiller/1.7.7/modern.js",
-            "confidence": 0.5
-          }
-        ],
-        "unmatched_hosts": [
-          "app.karmasoft.io",
-          "assets.squarespace.com",
-          "js.stripe.com",
-          "m.stripe.com",
-          "m.stripe.network",
-          "static1.squarespace.com",
-          "tools.applemediaservices.com",
-          "ytb.karmasoft.io"
-        ]
-      }
+      "version": 3
     },
     "yogavidaaustin.com": {
       "checked_on": "2026-12-31",
@@ -17674,7 +18234,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2
+      "version": 3
     },
     "yogaview.com": {
       "checked_on": "2026-12-31",
@@ -17720,7 +18280,7 @@
         "restorative",
         "vinyasa"
       ],
-      "version": 2
+      "version": 3
     },
     "yogisandyoginis.com": {
       "checked_on": "2026-12-31",
@@ -17779,7 +18339,48 @@
         "yoga-for-mobility",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
+    },
+    "yourbody-yoursoul.de": {
+      "checked_on": "2026-12-31",
+      "homepage": "https://yourbody-yoursoul.de/",
+      "status": "ok",
+      "http_status": 200,
+      "pages": [
+        "https://www.yourbody-yoursoul.de/",
+        "https://www.yourbody-yoursoul.de/retreats",
+        "https://www.yourbody-yoursoul.de/workshops",
+        "https://www.yourbody-yoursoul.de/kurse"
+      ],
+      "platforms": [
+        {
+          "platform_id": "eversports",
+          "role": "system_of_record",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://www.eversports.de/s/your-body-your-soul-1",
+          "confidence": 0.95
+        }
+      ],
+      "unmatched_hosts": [
+        "dialektik-for-business.de"
+      ],
+      "facts": {
+        "instagram": "yourbodyyoursoul.studio",
+        "facebook": "https://www.facebook.com/p",
+        "phone": null,
+        "street": null,
+        "postal_code": null
+      },
+      "offline_booking": null,
+      "styles": [
+        "breathwork",
+        "functional-mobility",
+        "meditation",
+        "pilates",
+        "slow-gentle",
+        "yin"
+      ],
+      "version": 3
     },
     "ytxaustin.com": {
       "checked_on": "2026-12-31",
@@ -17841,7 +18442,7 @@
         "sculpt",
         "vinyasa"
       ],
-      "version": 2
+      "version": 3
     },
     "zatasoul.com": {
       "checked_on": "2026-12-31",
@@ -17875,6 +18476,13 @@
           "confidence": 0.95
         },
         {
+          "platform_id": "fitdegree",
+          "role": "system_of_record",
+          "detected_via": "script_fingerprint",
+          "evidence": "https://support.fitdegree.com/widget/fd-widget.min.js",
+          "confidence": 0.95
+        },
+        {
           "platform_id": "teamup",
           "role": "system_of_record",
           "detected_via": "script_fingerprint",
@@ -17887,7 +18495,6 @@
         "lenzvu.com",
         "opengraphprotocol.org",
         "seadragon-cowbell-ybkg.squarespace.com",
-        "support.fitdegree.com",
         "zatasoul.com"
       ],
       "facts": {
@@ -17911,7 +18518,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     },
     "zenyogagarage.com": {
       "checked_on": "2026-12-31",
@@ -17968,7 +18575,7 @@
         "yin",
         "yoga-nidra"
       ],
-      "version": 2
+      "version": 3
     }
   }
 }
