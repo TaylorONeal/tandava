@@ -374,9 +374,14 @@ export function applyOverride(rec, o) {
   if (o.offers) Object.assign(rec.offers, o.offers);
   if (o.links) Object.assign(rec.links, o.links);
   if (o.phone !== undefined) rec.phone = o.phone;
+  if (o.address) Object.assign(rec.address, o.address);
   if (o.software) {
     if (o.software.current) rec.software.current = o.software.current;
     if (o.software.previous) rec.software.previous = o.software.previous;
+    // Found by a person on a page they read (a booking page, an app listing): added, never replacing what the checker saw.
+    for (const s of o.software.add ?? []) {
+      if (!rec.software.current.some((c) => c.platform_id === s.platform_id)) rec.software.current.push({ observed_to: null, verified: false, ...s });
+    }
   }
   if (o.verified_at) rec.last_verified_at = o.verified_at;
   rec.is_active = rec.status === "open" || rec.status === "temporarily_closed";
