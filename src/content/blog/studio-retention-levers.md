@@ -47,6 +47,9 @@ memberships so that a regular practitioner would feel silly *not* having one:
 
 A member who can pause is far more likely to return than one forced to cancel.
 
+Not sure of the price? Here's
+[what studios charge for a membership](/blog/yoga-studio-membership-prices), by city.
+
 ## 4. Build belonging, not just attendance
 
 People stay for community as much as the class. Learn names. Celebrate

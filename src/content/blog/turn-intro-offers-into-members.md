@@ -91,7 +91,8 @@ Look at how often they came, then suggest the one thing that fits.
 
 The once-a-week person is where studios go wrong. Sell them a membership and
 they'll do the sum in March, feel silly, and quit you as well as the plan. Sell
-them the pack and they keep coming.
+them the pack and they keep coming. ([What studios charge for a
+membership](/blog/yoga-studio-membership-prices) has a plan for them too.)
 
 That last row only works if your offer starts on the first visit and not on the
 day they pay. If yours starts at checkout, change that first.
@@ -139,7 +140,8 @@ Which changes what's worth your evening. Raising the intro price by $10 gets you
 $100 from ten buyers, if nobody minds. Getting one more of those ten to stay a
 year gets you $1,680. Take the call with the person who came four times.
 
-(It isn't all profit, and people do leave. [What a studio
+(It isn't all profit, and people do leave. [What a member is really
+worth](/blog/yoga-studio-promos-and-lifetime-value) works that out, and [what a studio
 actually makes](/blog/yoga-studio-profit-and-break-even) goes into the rest.)
 
 ## How to know if it's working
