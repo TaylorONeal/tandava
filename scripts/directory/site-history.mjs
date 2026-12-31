@@ -26,10 +26,12 @@ import { compileSignatures, detectSoftware } from "./detect.mjs";
 import { withHints } from "./detect-hints.mjs";
 import { USER_AGENT, vendorCandidates } from "./site-check.mjs";
 
-export const HISTORY_VERSION = 2;
+export const HISTORY_VERSION = 3;
 const FIRST_YEAR = 2016;
-const CONCURRENCY = 3;
-const PAUSE_MS = 1_500;
+// The archive cuts off clients that ask too fast (requests start failing at the
+// network level), so one request at a time with a few seconds between them.
+const CONCURRENCY = 1;
+const PAUSE_MS = 4_000;
 // The archive's index can take a minute to answer; a short timeout read as "no captures".
 const TIMEOUT_MS = 90_000;
 // Stop starting new sites after this many minutes; the next run carries on.
@@ -86,9 +88,12 @@ export function parseCdx(json) {
   return [...byYear.values()].sort((a, b) => a.timestamp.localeCompare(b.timestamp));
 }
 
-/** Every other year plus the newest capture: enough to date a switch, half the requests. */
-export function thinCaptures(caps) {
-  return caps.filter((c, i) => Number(c.timestamp.slice(0, 4)) % 2 === 0 || i === caps.length - 1 || i === 0);
+/** The oldest, the middle and the newest of one-a-year captures: enough to date a switch in few requests. */
+export function thinCaptures(caps, max = 3) {
+  if (caps.length <= max) return caps;
+  const pick = new Set([0, caps.length - 1]);
+  for (let k = 1; pick.size < max; k++) pick.add(Math.round((k * (caps.length - 1)) / (max - 1)));
+  return [...pick].sort((a, b) => a - b).map((i) => caps[i]);
 }
 
 const dateOf = (ts) => `${ts.slice(0, 4)}-${ts.slice(4, 6)}-${ts.slice(6, 8)}`;
@@ -130,7 +135,7 @@ async function historyFor(domain, check, sigs) {
   const booking = (check.pages ?? []).find((u) => u !== check.homepage && /(schedule|timetable|class|book|pric|membership|pass)/i.test(new URL(u).pathname));
   if (booking) urls.push(booking);
   const captures = [];
-  for (const url of urls) {
+  for (const [n, url] of urls.entries()) {
     const q = new URL("https://web.archive.org/cdx/search/cdx");
     q.searchParams.set("url", url.replace(/^https?:\/\//, ""));
     q.searchParams.set("output", "json");
@@ -142,10 +147,14 @@ async function historyFor(domain, check, sigs) {
     await sleep(PAUSE_MS);
     // No answer from the index is not "no history": leave the site unread so a later run tries again.
     if (cdx.status !== 200) throw new Error(`archive index ${cdx.status || cdx.error || "no answer"}`);
-    for (const cap of thinCaptures(parseCdx(cdx.text))) {
+    if (!cdx.text.trim().startsWith("[") && cdx.text.trim() !== "") throw new Error("archive index answered with a page, not data");
+    // Homepage: oldest, middle, newest. Booking page: oldest and newest.
+    for (const cap of thinCaptures(parseCdx(cdx.text), n === 0 ? 3 : 2)) {
       const capture = `https://web.archive.org/web/${cap.timestamp}/${cap.original}`;
       const raw = await get(`https://web.archive.org/web/${cap.timestamp}id_/${cap.original}`, 2);
       await sleep(PAUSE_MS);
+      // A capture the archive did not serve is not "no vendor": leave the site for the next run.
+      if (raw.status === 0 || raw.status === 429 || raw.status >= 500) throw new Error(`capture ${raw.status || raw.error || "no answer"}`);
       if (raw.status !== 200 || !raw.text) continue;
       const items = vendorCandidates(raw.text, cap.original);
       const platforms = detectSoftware(items, sigs, { observedOn: dateOf(cap.timestamp) }).map((s) => ({
@@ -199,6 +208,7 @@ async function main() {
   };
   let i = 0;
   let done = 0;
+  let failures = 0;
   async function worker() {
     while (i < queue.length && Date.now() < deadline) {
       const [domain, check] = queue[i++];
@@ -207,8 +217,17 @@ async function main() {
         out.sites[domain] = h;
         const ids = h.platforms.filter((x) => x.role !== "website").map((x) => `${x.platform_id}${x.replaced ? " (past)" : ""}`);
         console.log(`${domain}: ${h.captures_read} captures${ids.length ? `, ${ids.join(", ")}` : ""}`);
+        failures = 0;
       } catch (e) {
         console.log(`${domain}: ${e.message}`);
+        // Several in a row means the archive is turning this runner away: wait, then stop if it persists.
+        if (++failures === 5) {
+          console.log("Five failures in a row; pausing 5 minutes.");
+          await sleep(300_000);
+        } else if (failures >= 10) {
+          console.log("The archive keeps refusing; stopping this run.");
+          break;
+        }
       }
       done++;
       // Save as we go, so a run cut short keeps what it read.
