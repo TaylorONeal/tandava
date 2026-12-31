@@ -43298,7 +43298,7 @@
    "last_verified_at": null,
    "internal_notes": "Website removed: map tag belonged to another studio. Website removed 2026-11-10 (map tag was flowyogatx.com); own site found 2026-11-11. 2026-11-11: Own site, 1701 Toomey Rd; says it is part of the Flow Yoga family.",
    "chain": "flow-yoga-tx",
-   "listing": "hidden"
+   "listing": "exempt"
   },
   {
    "id": "osm-node-14075908601",
@@ -45173,7 +45173,7 @@
    "last_verified_at": null,
    "internal_notes": "Styles inferred from the name and map tags. Merged seed-flow-yoga-westgate-austin.",
    "chain": "flow-yoga-tx",
-   "listing": "hidden"
+   "listing": "exempt"
   },
   {
    "id": "osm-node-14293200530",
@@ -45273,7 +45273,7 @@
    "last_verified_at": null,
    "internal_notes": "Styles inferred from the name and map tags.",
    "chain": "flow-yoga-tx",
-   "listing": "hidden"
+   "listing": "exempt"
   },
   {
    "id": "osm-node-5771447958",
@@ -45373,7 +45373,7 @@
    "last_verified_at": null,
    "internal_notes": "Styles inferred from the name and map tags.",
    "chain": "flow-yoga-tx",
-   "listing": "hidden"
+   "listing": "exempt"
   },
   {
    "id": "osm-node-14220760901",

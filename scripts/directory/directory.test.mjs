@@ -262,7 +262,7 @@ test("brands at the location threshold are kept but not listed; sponsored and ex
       { id: "big-pilates", name: "Big Pilates", match: { domains: ["bigpilates.com"], names: ["Big Pilates"] }, locations: 900, listing: "hidden" },
       { id: "flow-local", name: "Flow Local", markets: ["austin"], locations: 12, listing: "hidden" },
       { id: "swan", name: "Swan Yoga", locations: 10, listing: "exempt" },
-      { id: "paid-yoga", name: "Paid Yoga", locations: 40, listing: "sponsored" },
+      { id: "featured-yoga", name: "Featured Yoga", locations: 40, listing: "sponsored" },
       { id: "small", name: "Small Yoga", locations: 5, listing: "hidden" },
     ],
   };
@@ -279,12 +279,12 @@ test("brands at the location threshold are kept but not listed; sponsored and ex
   assert.equal(isPublic(hidden), false);
   const exempt = { ...rec("Swan Yoga"), ...chainListing(rec("Swan Yoga"), chains) };
   assert.equal(isPublic(exempt), true);
-  const sponsored = { ...rec("Paid Yoga"), ...chainListing(rec("Paid Yoga"), chains) };
+  const sponsored = { ...rec("Featured Yoga"), ...chainListing(rec("Featured Yoga"), chains) };
   assert.equal(isPublic(sponsored), true);
   // Below the threshold the entry has no effect.
   assert.deepEqual(chainListing(rec("Small Yoga"), chains), { chain: null, listing: null });
   // Only a sponsored listing carries the label into the public record.
-  const el1 = recordFromElement(el(91, { name: "Paid Yoga" }), ctx);
+  const el1 = recordFromElement(el(91, { name: "Featured Yoga" }), ctx);
   assert.equal(toPublic({ ...el1, listing: "sponsored" }, {}).sponsored, true);
   assert.equal(toPublic({ ...el1, listing: "exempt" }, {}).sponsored, undefined);
 });

@@ -235,11 +235,11 @@
    "source": "https://flowyogatx.com",
    "source_as_of": "2026-12-30",
    "checked_on": "2026-12-30",
-   "listing": "hidden",
+   "listing": "exempt",
    "markets": [
     "austin"
    ],
-   "note": "At the line: 6 on its own site, one of them the Third Eye location."
+   "note": "6 on its own site, one of them the Third Eye location. Listed as an exception by the maintainer."
   },
   {
    "id": "black-swan-yoga",
@@ -256,7 +256,8 @@
    "source": "https://blackswanyoga.com",
    "source_as_of": "2026-12-30",
    "checked_on": "2026-12-30",
-   "listing": "exempt"
+   "listing": "exempt",
+   "note": "Listed as an exception by the maintainer."
   }
  ]
 }
