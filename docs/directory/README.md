@@ -27,6 +27,7 @@ The directory is files in git, not database tables. Production has no
 |---|---|
 | `data/directory/seeds.json`, `raw/` | Inputs: hand-picked studios and OpenStreetMap pulls |
 | `data/directory/overrides.json`, `suppressions.json` | Decisions by a person: corrections, and removals on request |
+| `data/directory/chains.json` | Brands with 6 or more open locations, each with its count, source and date. Their studios stay in `studios.json` and are not shown |
 | `data/directory/studios.json` | The built list, with sources and dates. Other projects copy this one |
 | `src/data/directory/studios.public.json` | What `/studios` shows, built from the list |
 | `src/data/taxonomy/` | Pinned copy of a shared taxonomy. Do not edit here; `SOURCE.json` has the hashes |
@@ -41,6 +42,11 @@ Other directory sites, whereyoga.com among them, copy records from
   sites that copy the list. `review_state: suppressed` is an editorial choice
   ("not a studio", "duplicate") and is not a removal request.
 - **Say so in the pull request** when a field is renamed or dropped.
+- **Chains:** every record in `studios.json` has `chain` (a `chains.json` id or
+  null) and `listing` (`hidden`, `exempt`, `sponsored` or null). `hidden` records
+  are left out of `/studios`; a site that copies the list decides for itself
+  whether to show them. `sponsored` listings show a Sponsored label. Recheck a
+  brand's count when it is close to the line.
 
 Studios with a Tandava account are separate: they live in the database
 (`public.studios`), are private to the studio, and are never copied into these files.

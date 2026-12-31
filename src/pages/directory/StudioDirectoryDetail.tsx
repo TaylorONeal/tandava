@@ -106,6 +106,11 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
           {s.status === "historic" && s.opened_year && s.closed_year ? `, ${s.opened_year} to ${s.closed_year}` : ""}
         </span>
       </p>
+      {s.sponsored && (
+        <p className="mt-2 text-sm text-ink/70">
+          <span className="rounded-full border border-ink/30 px-2 py-0.5 text-xs font-semibold">Sponsored</span> This listing is sponsored.
+        </p>
+      )}
       {s.status_note && <p className="mt-2 text-sm text-ink/70">{s.status_note}</p>}
       {s.description && <p className="mt-6 text-lg leading-relaxed">{s.description}</p>}
 

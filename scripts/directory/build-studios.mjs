@@ -7,6 +7,7 @@
  * Reads   data/directory/raw/osm-*.json        (osm-pull.mjs output)
  *         data/directory/overrides.json         (hand corrections, studio requests)
  *         data/directory/suppressions.json      (removed on request: never relisted)
+ *         data/directory/chains.json            (multi-location brands: kept, not listed)
  *         data/directory/studios.json           (last build, for software history)
  * Writes  data/directory/studios.json           (full records, every tier)
  *         src/data/directory/studios.public.json (public tier only, what the site ships)
@@ -288,6 +289,50 @@ export function applyOverride(rec, o) {
   return rec;
 }
 
+const brandKey = (s) => (s ?? "").toLowerCase().normalize("NFKD").replace(/[^a-z0-9]/g, "");
+
+/**
+ * The chains.json brand a record belongs to, or null. A record matches on its
+ * website domain, its map brand tag, or a name that starts with one of the
+ * brand's names. An entry with `markets` limits name-only matches to those
+ * markets, so a same-named studio elsewhere is not caught.
+ */
+export function chainOf(rec, chains) {
+  const domain = rec.links?.website_domain ?? null;
+  const name = brandKey(rec.name);
+  const tag = brandKey(rec.brand);
+  for (const b of chains?.brands ?? []) {
+    const names = (b.match?.names ?? [b.name]).map(brandKey).filter(Boolean);
+    if (domain && (b.match?.domains ?? []).includes(domain)) return b;
+    if (tag && names.includes(tag)) return b;
+    if (b.markets && !b.markets.includes(rec.market)) continue;
+    if (names.some((n) => name.startsWith(n))) return b;
+  }
+  return null;
+}
+
+/**
+ * How a record's brand is listed: null (not a chain), "hidden", "sponsored" or
+ * "exempt". A brand counts as a chain at `min_locations` open locations
+ * anywhere (chains.json); below that its entry has no effect.
+ */
+export function chainListing(rec, chains) {
+  const b = chainOf(rec, chains);
+  if (!b || (b.locations ?? 0) < (chains.min_locations ?? Infinity)) return { chain: null, listing: null };
+  return { chain: b.id, listing: b.listing ?? "hidden" };
+}
+
+/** Whether a record goes in the public file. Chains stay in studios.json either way. */
+export function isPublic(r) {
+  return (
+    r.review_state !== "suppressed" &&
+    r.status !== "unknown" &&
+    r.business_type !== "gym_with_yoga" &&
+    r.listing !== "hidden" &&
+    (PUBLIC_STATES.has(r.review_state) || r.review_state === "verified")
+  );
+}
+
 const PUBLIC_STATES = new Set(["published"]);
 
 /** Public tier only. display.json decides the two fields the spec keeps internal by default. */
@@ -337,6 +382,7 @@ export function toPublic(rec, display) {
     map_ref: rec.sources.find((s) => s.type === "openstreetmap")?.ref ?? null,
     last_refreshed_at: rec.last_refreshed_at,
     last_verified_at: rec.last_verified_at,
+    ...(rec.listing === "sponsored" ? { sponsored: true } : {}),
   };
 }
 
@@ -365,6 +411,7 @@ async function main() {
   const display = await readJson(p("src", "data", "directory", "display.json"));
   const overrides = await readJson(p("data", "directory", "overrides.json"), { studios: {} });
   const suppressions = await readJson(p("data", "directory", "suppressions.json"), { entries: [] });
+  const chains = await readJson(p("data", "directory", "chains.json"), { brands: [] });
   const previous = await readJson(p("data", "directory", "studios.json"), { studios: [] });
   const prevById = new Map(previous.studios.map((r) => [r.id, r]));
   const styleById = new Map(styles.map((s) => [s.id, s]));
@@ -441,12 +488,13 @@ async function main() {
     if (suppressed.has(r.id) || suppressed.has(r.slug) || (r.links.website_domain && suppressed.has(r.links.website_domain))) {
       r.review_state = "suppressed";
     }
+    Object.assign(r, chainListing(r, chains));
   }
   uniqueSlugs(records);
   records.sort((a, b) => a.address.country_code.localeCompare(b.address.country_code) || (a.address.region_code ?? "").localeCompare(b.address.region_code ?? "") || a.address.locality.localeCompare(b.address.locality) || a.name.localeCompare(b.name));
 
   const publicRecords = records
-    .filter((r) => r.review_state !== "suppressed" && r.status !== "unknown" && r.business_type !== "gym_with_yoga" && (PUBLIC_STATES.has(r.review_state) || r.review_state === "verified"))
+    .filter(isPublic)
     .map((r) => toPublic(r, display));
 
   await writeFile(p("data", "directory", "studios.json"), JSON.stringify({ generated_on: today, studios: records }, null, 1) + "\n");
@@ -457,6 +505,7 @@ async function main() {
     active: publicRecords.filter((r) => r.is_active).length,
     archived: publicRecords.filter((r) => !r.is_active).length,
     with_software: publicRecords.filter((r) => r.software.current.length).length,
+    chain_locations_not_listed: records.filter((r) => r.listing === "hidden").length,
     markets: sources,
     attribution: "Map data (c) OpenStreetMap contributors, available under the Open Database License (ODbL).",
   };

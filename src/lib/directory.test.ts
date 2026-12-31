@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type DirectoryStudio, facets, filterStudios, softwareLine, styleFacet, updateMailto, whereYogaUrl, STYLES, PLATFORMS } from "./directory";
+import { type DirectoryStudio, cardPlaceLine, facets, sharedNameSlugs, filterStudios, softwareLine, styleFacet, updateMailto, whereYogaUrl, STYLES, PLATFORMS } from "./directory";
 
 const base: DirectoryStudio = {
   slug: "sun-yoga-austin",
@@ -36,6 +36,18 @@ const closed: DirectoryStudio = {
 };
 
 describe("studio directory", () => {
+  it("adds the street only to cards whose name and city another listing shares", () => {
+    const a = { ...base, slug: "club-a", name: "Club Pilates", address: { ...base.address, area: null, street: "601 West 57th Street" } } as DirectoryStudio;
+    const b = { ...base, slug: "club-b", name: "Club Pilates", address: { ...base.address, area: null, street: null } } as DirectoryStudio;
+    const shared = sharedNameSlugs([a, b, base]);
+    expect([...shared].sort()).toEqual(["club-a", "club-b"]);
+    expect(cardPlaceLine(a, shared, true)).toBe("Austin, TX · 601 West 57th Street");
+    expect(cardPlaceLine(b, shared, true)).toBe("Austin, TX");
+    expect(cardPlaceLine(a, shared, false)).toBe("Austin, TX");
+    expect(cardPlaceLine({ ...base, address: { ...base.address, street: "1 Main St" } } as DirectoryStudio, shared, true)).toBe("Zilker, Austin, TX");
+  });
+
+
   it("links a studio to its Where Yoga page, tagged so the visit is counted", () => {
     const paths = { "sun-yoga-austin": "/listing/sun-yoga-austin/", "old-yoga-seattle": "/listing/old/" };
     expect(whereYogaUrl(base, paths)).toBe(
