@@ -26,7 +26,8 @@ deliberate onboarding:
 - A check-in after three or four visits.
 
 The goal is to get a new student to a habit-forming cadence before motivation
-fades.
+fades. If they came in on an intro offer, here's
+[a day-by-day plan for those weeks](/blog/turn-intro-offers-into-members).
 
 ## 2. Watch for the silent drop-off
 
