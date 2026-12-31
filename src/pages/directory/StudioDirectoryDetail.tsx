@@ -21,8 +21,9 @@ import {
   styleFacet,
   styleLabel,
   updateMailto,
-  whereYogaUrl,
+  whereYogaStudio,
 } from "@/lib/directory";
+import { useWhereYogaLive } from "@/hooks/useWhereYogaLive";
 import { DirectoryNotice } from "./DirectoryNotice";
 
 const STUDIOS = studiosData as DirectoryStudio[];
@@ -59,7 +60,8 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
   const tags = [...new Set(s.styles.map((id) => styleFacet(id)?.id).filter(Boolean) as string[])];
   const detail = s.styles.filter((id) => !tags.includes(id) && styleFacet(id));
   const sw = softwareLine(s);
-  const twin = whereYogaUrl(s, whereYoga);
+  const live = useWhereYogaLive(Boolean(whereYogaStudio(s, whereYoga, null, "")));
+  const twin = whereYogaStudio(s, whereYoga, live, new Date().toLocaleDateString("en-CA"));
   const links: { label: string; href: string }[] = [
     s.links.website && { label: "Website", href: s.links.website },
     s.links.booking && { label: "Book a class", href: s.links.booking },
@@ -130,6 +132,16 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
         </div>
       )}
 
+      {twin && (
+        <p className="mt-4 text-sm" data-placement="where_yoga">
+          {twin.classTimes ? "Going to class? " : "Planning a visit? "}
+          <a className="font-semibold underline underline-offset-4" href={twin.href} target="_blank" rel="noopener">
+            {twin.classTimes ? `See class times for ${s.name}` : `See ${s.name}`} on Where Yoga
+          </a>
+          , our guide to yoga when you travel.
+        </p>
+      )}
+
       <dl className="mt-8 grid gap-x-8 gap-y-4 border-y border-ink/15 py-6 text-sm sm:grid-cols-2">
         <div>
           <dt className="font-semibold">Styles</dt>
@@ -156,14 +168,6 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
           </dd>
         </div>
       </dl>
-
-      {twin && (
-        <p className="mt-6 text-sm" data-placement="where_yoga">
-          Planning a visit?{" "}
-          <a className="font-semibold underline underline-offset-4" href={twin} target="_blank" rel="noopener">See {s.name} on Where Yoga</a>
-          , our guide to yoga when you travel.
-        </p>
-      )}
 
       <p className="mt-6 text-sm">
         Is this your studio, or is something wrong?{" "}

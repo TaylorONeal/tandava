@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type DirectoryStudio, cardPlaceLine, facets, sharedNameSlugs, filterStudios, softwareLine, styleFacet, updateMailto, whereYogaUrl, STYLES, PLATFORMS } from "./directory";
+import { type DirectoryStudio, cardPlaceLine, facets, sharedNameSlugs, filterStudios, softwareLine, styleFacet, updateMailto, readWhereYogaLive, whereYogaStudio, whereYogaTown, STYLES, PLATFORMS } from "./directory";
 
 const base: DirectoryStudio = {
   slug: "sun-yoga-austin",
@@ -48,13 +48,54 @@ describe("studio directory", () => {
   });
 
 
+  const wy = { studios: { "sun-yoga-austin": "/listing/sun-yoga-austin/", "old-yoga-seattle": "/listing/old/" }, towns: { Austin: "/austin/", Denver: "/denver/", "Kansas City": "/kansas-city/" } };
+  const liveFile = (links: object[], towns?: object[]) => readWhereYogaLive({ to: "tandava-studios", links, towns });
+  const today = "2027-01-05";
+
   it("links a studio to its Where Yoga page, tagged so the visit is counted", () => {
-    const paths = { "sun-yoga-austin": "/listing/sun-yoga-austin/", "old-yoga-seattle": "/listing/old/" };
-    expect(whereYogaUrl(base, paths)).toBe(
-      "https://whereyoga.com/listing/sun-yoga-austin/?utm_source=tandava_site&utm_medium=referral&utm_campaign=tandava_also_useful&utm_content=link.same_as.austin",
-    );
-    expect(whereYogaUrl(closed, paths)).toBeNull();
-    expect(whereYogaUrl(base, {})).toBeNull();
+    expect(whereYogaStudio(base, wy, null, today)).toEqual({
+      href: "https://whereyoga.com/listing/sun-yoga-austin/?utm_source=tandava_site&utm_medium=referral&utm_campaign=tandava_also_useful&utm_content=link.same_as.austin",
+      classTimes: false,
+    });
+    expect(whereYogaStudio(closed, wy, null, today)).toBeNull();
+    expect(whereYogaStudio({ ...base, status: "temporarily_closed" }, wy, null, today)).toBeNull();
+    expect(whereYogaStudio(base, { ...wy, studios: {} }, null, today)).toBeNull();
+  });
+
+  it("says class times only while Where Yoga shows them", () => {
+    const until = (d: string) => whereYogaStudio(base, wy, liveFile([{ path: "/listing/sun-yoga-austin/", times_until: d }]), today);
+    expect(until("2027-01-10")?.classTimes).toBe(true);
+    expect(until("2027-01-10")?.href.endsWith("#schedule")).toBe(true);
+    expect(until("2027-01-05")?.classTimes).toBe(false);
+    expect(until("2027-01-04")?.classTimes).toBe(false);
+  });
+
+  it("drops the link when Where Yoga no longer has the page, and ignores a file it can't trust", () => {
+    expect(whereYogaStudio(base, wy, liveFile([{ path: "/listing/other/" }]), today)).toBeNull();
+    for (const bad of [null, "<html>", {}, { to: "tandava-studios", links: [] }, { to: "x", links: [{ path: "/a/" }] }]) expect(readWhereYogaLive(bad)).toBeNull();
+  });
+
+  it("points to the town someone picked or typed, when a studio there is on both sites", () => {
+    const rows = [base, closed];
+    const town = (f: object, results = 1, live = null as ReturnType<typeof liveFile>) => whereYogaTown(rows, f, results, wy, live, today);
+    expect(town({ city: "Austin" })).toMatchObject({ town: "Austin", classTimes: false });
+    expect(town({ city: "Austin" })?.href).toContain("https://whereyoga.com/austin/?");
+    expect(town({ q: " austin " })?.town).toBe("Austin");
+    expect(town({})).toBeNull();
+    expect(town({ city: "Seattle" })).toBeNull();
+    expect(whereYogaTown([{ ...base, slug: "not-shared" }], { city: "Austin" }, 1, wy, null, today)).toBeNull();
+    expect(town({ city: "Austin" }, 1, liveFile([{ path: "/x/" }], [{ path: "/austin/", times_until: "2027-01-10" }]))?.classTimes).toBe(true);
+    expect(town({ city: "Austin" }, 1, liveFile([{ path: "/x/" }], [{ path: "/denver/" }]))).toBeNull();
+    expect(town({ city: "Austin" }, 1, liveFile([{ path: "/x/" }]))?.town).toBe("Austin");
+  });
+
+  it("a search with no results offers a town Where Yoga covers, by its whole name", () => {
+    const none = (q: string) => whereYogaTown([base], { q }, 0, wy, null, today)?.town;
+    expect(none("yoga in Denver")).toBe("Denver");
+    expect(none("kansas city")).toBe("Kansas City");
+    expect(none("kansas")).toBeUndefined();
+    expect(none("denverish")).toBeUndefined();
+    expect(none("")).toBeUndefined();
   });
 
   it("taxonomy loads", () => {

@@ -6,7 +6,7 @@ import { inferStyles, isStudioCandidate, statusOf, normalizePhone, instagramHand
 import { recordFromElement, dedupe, carryAll, carryHistory, recordFromSeed, toPublic, applySiteCheck, sameStudio, chainOf, chainListing, isPublic } from "./build-studios.mjs";
 import { robotsAllows, vendorCandidates, checkSite } from "./site-check.mjs";
 import { freshEnough } from "./osm-pull.mjs";
-import { linkMap, prune } from "./where-yoga-links.mjs";
+import { linkMap, prune, townMap } from "./where-yoga-links.mjs";
 
 const read = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
 const software = read("../../src/data/taxonomy/studio-software.json");
@@ -246,8 +246,15 @@ test("whereyoga.com links: only studios we show, only listing paths, never an em
   assert.deepEqual(prune({ "a-austin": "/listing/a/", "old-austin": "/listing/old/" }, shown), { "a-austin": "/listing/a/" });
 });
 
+test("whereyoga.com towns: names and paths only, and an older file without them keeps our copy", () => {
+  const towns = [{ label: "Ubud", path: "/ubud/", times_until: "2027-01-10" }, { label: "Austin", path: "/austin/" }, { label: "Bad", path: "https://evil.example/" }];
+  assert.deepEqual(townMap({ towns }), { Austin: "/austin/", Ubud: "/ubud/" });
+  assert.equal(townMap({ links: [] }), null);
+});
+
 test("whereyoga.com links in the repo point at studios we show", () => {
-  const map = read("../../src/data/directory/where-yoga.json");
+  const { studios: map, towns } = read("../../src/data/directory/where-yoga.json");
+  for (const path of Object.values(towns)) assert.match(path, /^\/[a-z0-9-]+\/$/);
   const slugs = new Set(read("../../src/data/directory/studios.public.json").map((s) => s.slug));
   for (const [slug, path] of Object.entries(map)) {
     assert.ok(slugs.has(slug), slug);

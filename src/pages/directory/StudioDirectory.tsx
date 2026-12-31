@@ -17,6 +17,7 @@ import { Band, Eyebrow } from "@/components/marketing/brand";
 import studiosData from "@/data/directory/studios.public.json";
 import meta from "@/data/directory/meta.json";
 import display from "@/data/directory/display.json";
+import whereYoga from "@/data/directory/where-yoga.json";
 import {
   type DirectoryFilters,
   type DirectoryStudio,
@@ -30,7 +31,9 @@ import {
   styleFacet,
   styleLabel,
   updateMailto,
+  whereYogaTown,
 } from "@/lib/directory";
+import { useWhereYogaLive } from "@/hooks/useWhereYogaLive";
 import { DirectoryNotice } from "./DirectoryNotice";
 
 const STUDIOS = studiosData as DirectoryStudio[];
@@ -66,6 +69,9 @@ export default function StudioDirectory() {
   const opts = useMemo(() => facets(STUDIOS, f), [f]);
   const archivedCount = useMemo(() => filterStudios(STUDIOS, { ...f, show: "archived" }).length, [f]);
   const anyFilter = KEYS.some((k) => k !== "show" && f[k]);
+
+  const live = useWhereYogaLive(Boolean(whereYogaTown(STUDIOS, f, rows.length, whereYoga, null, "")));
+  const town = whereYogaTown(STUDIOS, f, rows.length, whereYoga, live, new Date().toLocaleDateString("en-CA"));
 
   const where = f.city ?? (f.region ? opts.region.find((o) => o.value === f.region)?.label : undefined) ?? (f.country ? opts.country.find((o) => o.value === f.country)?.label : undefined);
   const title = where ? `Yoga studios in ${where}` : "Yoga studio directory";
@@ -128,6 +134,15 @@ export default function StudioDirectory() {
                 </button>
               )}
             </div>
+            {town && rows.length > 0 && (
+              <p className="text-sm text-ink/75" data-placement="where_yoga_town">
+                Going to class?{" "}
+                <a className="font-semibold text-ink underline underline-offset-4" href={town.href} target="_blank" rel="noopener">
+                  See yoga in {town.town} on Where Yoga
+                </a>
+                {town.classTimes ? ", with class times." : ", our guide to yoga when you travel."}
+              </p>
+            )}
           </div>
 
           {rows.length === 0 ? (
@@ -137,6 +152,13 @@ export default function StudioDirectory() {
                 Try a wider area, or{" "}
                 <a className="underline underline-offset-4" href={updateMailto(display.update_email, undefined, "add")}>tell us about a studio we're missing</a>.
               </p>
+              {town && (
+                <p className="mt-3" data-placement="where_yoga_no_results">
+                  Our travel guide covers {town.town}:{" "}
+                  <a className="font-semibold underline underline-offset-4" href={town.href} target="_blank" rel="noopener">see yoga in {town.town} on Where Yoga</a>
+                  {town.classTimes ? ", with class times." : "."}
+                </p>
+              )}
             </div>
           ) : (
             <ul className="divide-y divide-ink/10 border-y border-ink/15">
