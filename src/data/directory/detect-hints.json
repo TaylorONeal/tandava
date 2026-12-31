@@ -1,0 +1,35 @@
+{
+ "note": "Vendor domains and vendors this directory recognizes beyond the pinned shared taxonomy (src/data/taxonomy/studio-software.json, not edited here). Each hint names a platform id and the evidence that the domain belongs to that vendor; each added platform names the vendor's own site and a public listing of it. Move both upstream when the taxonomy is next copied. Read by scripts/directory/detect-hints.mjs and src/lib/directory.ts.",
+ "categories": [
+  { "id": "hospitality", "label": "Hotel and retreat booking" }
+ ],
+ "platforms": [
+  { "id": "karmasoft", "name": "Karmasoft", "url": "https://www.karmasoft.io", "category": "studio_management", "region": "global", "status": "active", "detect": { "domains": ["karmasoft.io"] }, "notes": "Branded client sites at {studio}.karmasoft.io", "evidence": "https://www.capterra.com/p/121490/Karmasoft/" },
+  { "id": "fitdegree", "name": "fitDEGREE", "url": "https://www.fitdegree.com", "category": "studio_management", "region": "us", "status": "active", "detect": { "domains": ["fitdegree.com"] }, "notes": "Booking at app.fitdegree.com and share.fitdegree.com", "evidence": "https://www.capterra.com/p/181733/fitDEGREE/reviews/" },
+  { "id": "tula", "name": "TULA", "url": "https://www.tulasoftware.com", "category": "studio_management", "region": "us", "status": "active", "detect": { "domains": ["tulasoftware.com"] }, "notes": "Yoga studio management software", "evidence": "https://www.capterra.com/p/124457/Tula/reviews/" },
+  { "id": "recess", "name": "Recess", "url": "https://recess.tv", "category": "course_ondemand", "region": "us", "status": "active", "detect": { "domains": ["recess.tv"] }, "notes": "On-demand video for studios at {studio}.recess.tv", "evidence": "https://recess.tv/about/community" },
+  { "id": "honeybook", "name": "HoneyBook", "url": "https://www.honeybook.com", "category": "scheduling_generic", "region": "us", "status": "active", "detect": { "domains": ["honeybook.com", "hbportal.co"] }, "notes": "Client booking and payments for service businesses", "evidence": "https://www.honeybook.com" },
+  { "id": "tickettailor", "name": "Ticket Tailor", "url": "https://www.tickettailor.com", "category": "payments_events", "region": "global", "status": "active", "detect": { "domains": ["tickettailor.com"] }, "notes": "Event ticketing", "evidence": "https://www.tickettailor.com" },
+  { "id": "cloudbeds", "name": "Cloudbeds", "url": "https://www.cloudbeds.com", "category": "hospitality", "region": "global", "status": "active", "detect": { "domains": ["hotels.cloudbeds.com", "us2.cloudbeds.com"] }, "notes": "Hotel booking engine at hotels.cloudbeds.com/reservation", "evidence": "https://www.cloudbeds.com" },
+  { "id": "resnexus", "name": "ResNexus", "url": "https://resnexus.com", "category": "hospitality", "region": "us", "status": "active", "detect": { "domains": ["resnexus.com"] }, "notes": "Lodging booking engine at reserve*.resnexus.com", "evidence": "https://resnexus.com" },
+  { "id": "guesty", "name": "Guesty", "url": "https://www.guesty.com", "category": "hospitality", "region": "global", "status": "active", "detect": { "domains": ["guestybookings.com"] }, "notes": "Vacation rental booking sites at {brand}.guestybookings.com", "evidence": "https://www.guesty.com" },
+  { "id": "synxis", "name": "SynXis (Sabre)", "url": "https://www.sabrehospitality.com", "category": "hospitality", "region": "global", "status": "active", "detect": { "domains": ["be.synxis.com"] }, "notes": "Hotel booking engine at be.synxis.com", "evidence": "https://www.sabrehospitality.com" }
+ ],
+ "hints": [
+  { "platform_id": "mariana-tek", "domain": "marianatek.com", "evidence": "Vendor site https://www.marianatek.com; branded booking hosts {studio}.marianatek.com seen next to {studio}.marianaiframes.com on studio pages (e.g. bayridgepilates.com, 2026-12-31 check)" },
+  { "platform_id": "mariana-tek", "domain": "marianaiframes.com", "evidence": "Mariana Tek's embed host {studio}.marianaiframes.com, always paired with {studio}.marianatek.com on the same studio page (19 studios in the 2026-12-31 check)" },
+  { "platform_id": "walla", "domain": "hellowalla.com", "evidence": "Vendor site https://www.hellowalla.com; widget.hellowalla.com and api.hellowalla.com are its booking widget hosts" },
+  { "platform_id": "bookee", "domain": "onbookee.com", "evidence": "Bookee by Kenko (https://www.gokenko.com) client sites at {studio}.onbookee.com" },
+  { "platform_id": "bookee", "domain": "bookeeapp.com", "evidence": "data.bookeeapp.com loads with every {studio}.onbookee.com page" },
+  { "platform_id": "bsport", "domain": "bsport.io", "evidence": "Vendor site https://pro.bsport.io; booking widget at api.production.bsport.io" },
+  { "platform_id": "studiogrowth", "domain": "studiogrowth.com", "evidence": "Vendor site https://studiogrowth.com; client sites at {studio}.studiogrowth.com" },
+  { "platform_id": "calendly", "domain": "calendly.com", "evidence": "Vendor site https://calendly.com" },
+  { "platform_id": "yogo", "domain": "yogobooking.com", "evidence": "Vendor site https://www.yogobooking.com" },
+  { "platform_id": "yogo", "domain": "yogobooking.de", "evidence": "YOGO's German booking host {studio}.yogobooking.de (vendor site https://www.yogobooking.com)" },
+  { "platform_id": "boulevard", "domain": "joinblvd.com", "evidence": "Vendor site https://www.joinblvd.com" },
+  { "platform_id": "boulevard", "domain": "blvd.app", "evidence": "Boulevard's client booking host blvd.app (vendor site https://www.joinblvd.com)" },
+  { "platform_id": "ezfacility", "domain": "ezfacility.com", "evidence": "Vendor site https://www.ezfacility.com; client portals at {facility}.ezfacility.com" },
+  { "platform_id": "mindbody", "domain": "messenger.mindbodyonline.com", "evidence": "Mindbody's own Messenger product for Mindbody businesses (vendor site https://www.mindbodyonline.com)" },
+  { "platform_id": "mindbody", "domain": "clients-content.mindbodyonline.com", "evidence": "Mindbody's content host for its business customers' branded web (vendor site https://www.mindbodyonline.com)" }
+ ]
+}

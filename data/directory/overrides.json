@@ -318,7 +318,8 @@
     },
     "osm-node-6063806975": {
       "links": {
-        "instagram": "lonapilatesclub"
+        "instagram": "lonapilatesclub",
+        "website": "https://lonapilates.com/"
       },
       "source": {
         "type": "manual",
@@ -326,7 +327,7 @@
         "license": null,
         "fetched_at": "2026-11-11T05:40:00Z"
       },
-      "internal_notes": "2026-11-11: Wellhub listing at Hanauer Landstr. 14."
+      "internal_notes": "2026-11-11: Wellhub listing at Hanauer Landstr. 14. Website or Instagram found by web search 2026-12-31 (high): Own site lists Hanauer Landstrasse 14 Frankfurt (also Berlin and a Frankfurt Rooftop site); schedule loads on own domain, vendor not visible"
     },
     "osm-node-3836982938": {
       "links": {
@@ -366,7 +367,8 @@
     },
     "osm-node-10684441834": {
       "links": {
-        "instagram": "atha.lifestyle"
+        "instagram": "atha.lifestyle",
+        "website": "https://www.athalifestyle.com/"
       },
       "source": {
         "type": "manual",
@@ -374,7 +376,7 @@
         "license": null,
         "fetched_at": "2026-11-11T05:40:00Z"
       },
-      "internal_notes": "2026-11-11: Only source is a 2022 article."
+      "internal_notes": "2026-11-11: Only source is a 2022 article. Website or Instagram found by web search 2026-12-31 (medium): Press gives athalifestyle.com and Noble Remix, Sukhumvit 36 (Thonglor); site itself shows no address."
     },
     "osm-way-1341004620": {
       "review_state": "suppressed",
@@ -945,6 +947,11 @@
         "ref": "https://www.hobokengirl.com/hudson-yoga-project-closing-hoboken/",
         "license": null,
         "fetched_at": "2026-11-11T05:55:00Z"
+      },
+      "address": {
+        "locality": "Hoboken",
+        "region_code": "NJ",
+        "region_name": "New Jersey"
       }
     },
     "osm-node-2844978377": {
@@ -1068,6 +1075,11 @@
         "ref": "https://www.hobokengirl.com/pavana-yoga-closing-hoboken/",
         "license": null,
         "fetched_at": "2026-11-11T05:55:00Z"
+      },
+      "address": {
+        "locality": "Hoboken",
+        "region_code": "NJ",
+        "region_name": "New Jersey"
       }
     },
     "osm-node-12386676804": {
@@ -1236,6 +1248,498 @@
         "fetched_at": "2026-12-29T13:10:00Z"
       },
       "internal_notes": "2026-12-29: Mapped as open, but the only dated source (2026-10-02) says it is preparing to open. Held until classes are confirmed; then remove this entry."
+    },
+    "osm-node-2674787408": {
+      "links": {
+        "website": "https://www.bewegung-pur.de/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.bewegung-pur.de/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Own site lists Wittelsbacherallee 87, 60385 Frankfurt; booking is a WordPress on-site system, vendor not named."
+    },
+    "osm-node-12026210872": {
+      "links": {
+        "website": "https://classypilates.de/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://classypilates.de/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Bornheim is one of six Classy Pilates Frankfurt studios (Wiesenstr. 33 per USC); site schedule labelled 'Live Mindbody Data'."
+    },
+    "osm-node-12793389213": {
+      "links": {
+        "website": "https://julybabypilates.com/",
+        "instagram": "julybaby_pilates"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://julybabypilates.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Own site: Rotteckstrasse 13, 60316 Frankfurt (Nordend); booking links to eversports.de."
+    },
+    "osm-node-10725821065": {
+      "links": {
+        "website": "https://yourbody-yoursoul.de/",
+        "instagram": "yourbodyyoursoul.studio"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://yourbody-yoursoul.de/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Own site: Triftstr. 19, 60528 Frankfurt-Niederrad; no booking vendor shown."
+    },
+    "osm-node-11071636506": {
+      "links": {
+        "instagram": "peachlates_pilates"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://classpass.com/studios/peachlates-bangkok",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (medium): 118 Chula 5 Alley, Pathum Wan (Samyan); branded Mindbody app on Google Play; no own site read (phone from listings).",
+      "software": {
+        "add": [
+          {
+            "platform_id": "mindbody",
+            "role": "system_of_record",
+            "detected_via": "manual",
+            "evidence": "https://play.google.com/store/apps/details?id=com.fitnessmobileapps.peachlates39186&hl=en",
+            "observed_from": "2026-12-31",
+            "confidence": 0.9
+          }
+        ]
+      }
+    },
+    "osm-node-11009651985": {
+      "links": {
+        "website": "https://wellfit.in.th/",
+        "instagram": "wellfitbonmarche"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://wellfit.in.th/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): 24-hour gym chain; Bon Marché branch at 105/1 Thetsaban Songkhro Rd; yoga not named on pages read; mall page lists 02-120-4264."
+    },
+    "osm-way-529898584": {
+      "links": {
+        "website": "http://www.ananda-iyc.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "http://www.ananda-iyc.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (medium): Generic name; matched to Ananda Iyengar Yoga (15/3 Moo 5), the only Iyengar studio found on the island."
+    },
+    "osm-node-13195313140": {
+      "links": {
+        "website": "https://mannuyoga.com/jangalika/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://mannuyoga.com/jangalika/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Jangalika is the shala; Mannu Yoga (mannuyoga.com) is its resident program and site; daily Mysore classes."
+    },
+    "osm-node-4744257563": {
+      "links": {
+        "website": "https://pyramidyoga.com/",
+        "instagram": "pyramidkohphangan"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://pyramidyoga.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Own site: 58/34 Moo 8, above Haad Yao and Haad Salad; WhatsApp-only contact; booking vendor not named."
+    },
+    "osm-node-12596221626": {
+      "links": {
+        "instagram": "soulscape_house_of_healing"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://phanganlife.com/catalog/health-wellness/yoga-studios/soulscape/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): Ban Tai jungle cafe and healing centre with daily yoga; no own site (only a bit.ly link page and Facebook); phanganlife lists it temporarily"
+    },
+    "osm-node-5840675556": {
+      "links": {
+        "website": "https://active-pilates.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://active-pilates.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Own site at 9 Clement St 94118; booking link on contact page goes to Mindbody."
+    },
+    "osm-node-12727181306": {
+      "links": {
+        "website": "https://www.brightstarpilates.com/",
+        "instagram": "brightstarpilates"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.brightstarpilates.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Bright Star Pilates and GYROTONIC, 493 Sanchez St 94114; intro pack links to go.mindbodyonline.com (Mindbody studioid 42901 also in search)."
+    },
+    "osm-node-6744908267": {
+      "links": {
+        "website": "https://bkmetrochicago.org/",
+        "instagram": "chicago_brahma_kumaris"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://bkmetrochicago.org/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (medium): Center at 737 W Belmont Ave matches the exact name; a second BK 'Raja Yoga Meditation Center' at 120 S State St also exists, so medium. Free"
+    },
+    "osm-node-3750501801": {
+      "links": {
+        "website": "http://yogatrekcenter.com"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "http://yogatrekcenter.com",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): Three listings give yogatrekcenter.com for 911 S Lombard Ave, but the site could not be read (unreachable), so software/phone not verified; "
+    },
+    "osm-node-5907394858": {
+      "links": {
+        "website": "https://peacefulpresence.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://peacefulpresence.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Own site at 436 Central Ave, Cedarhurst; RSVP by text and its own web app, no booking vendor (WellnessLiving page is unclaimed)."
+    },
+    "osm-node-6799743689": {
+      "links": {
+        "website": "https://www.alignpilateshoboken.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.alignpilateshoboken.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (medium): Actually in Hoboken NJ (401 Bloomfield St), not New York; Yelp marks that address closed but its Arketa-built app was updated Sep 2026, so i",
+      "software": {
+        "add": [
+          {
+            "platform_id": "arketa",
+            "role": "system_of_record",
+            "detected_via": "manual",
+            "evidence": "https://play.google.com/store/apps/details?id=com.arketa.alignpilatesandwellness",
+            "observed_from": "2026-12-31",
+            "confidence": 0.9
+          }
+        ]
+      },
+      "address": {
+        "locality": "Hoboken",
+        "region_code": "NJ",
+        "region_name": "New Jersey"
+      }
+    },
+    "osm-node-11040468163": {
+      "links": {
+        "website": "https://www.beyogadance.net/",
+        "instagram": "beyogasi"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.beyogadance.net/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Staten Island, 1232 Bay St; new-student offer and gift cards link to momence.com.",
+      "address": {
+        "locality": "Staten Island"
+      }
+    },
+    "osm-node-2702184722": {
+      "links": {
+        "website": "https://www.danischer.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.danischer.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): A single teacher's yoga business (Upper West Side per listings); search shows danischer.com 'Dani Scher Yoga' but the site could not be read"
+    },
+    "osm-node-11117824265": {
+      "links": {
+        "website": "http://www.pilateshouse.net/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "http://www.pilateshouse.net/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (medium): Upper West Side, 102 W 75th St; node has no street and a separate 'The Pilates House' opened in Jersey City Heights Nov 2026, so medium. Own"
+    },
+    "osm-node-2494325733": {
+      "links": {
+        "website": "https://renewdforlife.com/",
+        "instagram": "renewd4life"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://renewdforlife.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Renew'd Studio of Wellness Arts, 2123 Caton Ave, Brooklyn; OSM phone matches site phone. Site links its WellnessLiving booking page.",
+      "address": {
+        "locality": "Brooklyn"
+      }
+    },
+    "osm-node-8098089418": {
+      "links": {
+        "website": "https://www.skyting.com/",
+        "instagram": "skyting"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.skyting.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): Brand site matches, but its FAQ lists only 324 Lafayette St (NoHo); 17 Allen St (moved there 2018) is no longer listed, so this address is l"
+    },
+    "osm-node-5706864742": {
+      "links": {
+        "website": "http://solaryoganyc.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "http://solaryoganyc.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Solar Yoga Ashram of New York, 373 9th St, Park Slope, Brooklyn; OSM point sits there. Phone is from the OSM/Mapcarta listing, not the site.",
+      "address": {
+        "locality": "Brooklyn"
+      }
+    },
+    "osm-node-10195939242": {
+      "links": {
+        "website": "https://somelikeithotyogaandwellness.com/",
+        "instagram": "somelikeit_hotyogaandwellness"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://somelikeithotyogaandwellness.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Some Like It Hot Yoga & Wellness, 181 New Dorp Ln, Staten Island; OSM point is in New Dorp.",
+      "address": {
+        "locality": "Staten Island"
+      }
+    },
+    "osm-node-6779685151": {
+      "links": {
+        "website": "https://suryayogaacademy.com/pages/surya-yoga-hoboken"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://suryayogaacademy.com/pages/surya-yoga-hoboken",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): OSM point is actually in Hoboken NJ (618 Washington St), not New York; city field in the directory is wrong.",
+      "address": {
+        "locality": "Hoboken",
+        "region_code": "NJ",
+        "region_name": "New Jersey"
+      }
+    },
+    "osm-node-2552883693": {
+      "links": {
+        "website": "https://www.thefurnacenewyork.com/",
+        "instagram": "thefurnace.ny"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.thefurnacenewyork.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): The Furnace Hot Yoga & Pilates, 8302 5th Ave, Bay Ridge, Brooklyn.",
+      "address": {
+        "locality": "Brooklyn"
+      }
+    },
+    "osm-node-2552623845": {
+      "links": {
+        "website": "https://www.bodynbrain.com/locations/new-york/bay-ridge",
+        "instagram": "bodynbrain.us"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.bodynbrain.com/locations/new-york/bay-ridge",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): OSM point is at 3rd Ave/82nd St, Bay Ridge = Body & Brain Bay Ridge, 8206 3rd Ave (Brain Respiration is Body & Brain's method name). Booking",
+      "address": {
+        "locality": "Brooklyn"
+      }
+    },
+    "osm-node-10978233485": {
+      "links": {
+        "website": "https://breathehotyoga.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://breathehotyoga.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (medium): OSM point is by KOMO Plaza near 4th Ave/Denny, matching Breathe Hot Yoga Belltown, 2720 4th Ave Ste 115."
+    },
+    "osm-node-3881573099": {
+      "links": {
+        "instagram": "drypyogaseattle"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.atly.com/location/DRYP",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Own site is an empty placeholder; no current sign of the studio.",
+      "status": "unknown"
+    },
+    "osm-node-2397401989": {
+      "links": {
+        "website": "http://www.junctionhotyoga.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "http://www.junctionhotyoga.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Closed for good on June 30, 2026, per its own site. Source: http://www.junctionhotyoga.com/",
+      "status": "permanently_closed",
+      "status_note": null,
+      "closed_year": 2026
+    },
+    "osm-node-2445204037": {
+      "links": {
+        "website": "https://www.spirapoweryoga.com/",
+        "instagram": "spirapoweryoga"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.spirapoweryoga.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. The West Seattle studio closed in February 2022, per local press. Source: https://westseattleblog.com/2022/01/biznote-spira-power-yoga-closing-admiral-location/",
+      "status": "permanently_closed",
+      "status_note": null,
+      "closed_year": 2022
+    },
+    "osm-node-9847318321": {
+      "links": {
+        "website": "https://www.studiojacks.com/",
+        "instagram": "studiojacks"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.studiojacks.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Styles inferred from the name and map tags. Website or Instagram found by web search 2026-12-31 (high): Studio Jacks, 2720 Westlake Ave N (OSM point near Canlis). Booking by phone/email, no vendor."
+    },
+    "osm-way-220924931": {
+      "links": {
+        "website": "https://www.yogaseattle.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://www.yogaseattle.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): The Center for Yoga of Seattle, 2261 NE 65th St; address confirmed on its own site."
+    },
+    "osm-node-12027918518": {
+      "links": {
+        "website": "https://wallingfordyoga.com/"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "https://wallingfordyoga.com/",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      },
+      "internal_notes": "Website or Instagram found by web search 2026-12-31 (high): Wallingford Yoga (formerly Phinney Ridge Yoga), 1405 N 43rd St. Site's Instagram link is a personal account, so left out."
+    },
+    "osm-node-6789145008": {
+      "address": {
+        "locality": "Hoboken",
+        "region_code": "NJ",
+        "region_name": "New Jersey"
+      },
+      "source": {
+        "type": "manual",
+        "ref": "web search",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      }
+    },
+    "osm-node-10983357081": {
+      "review_state": "suppressed",
+      "internal_notes": "Not a studio: a crystal and reiki shop (web search 2026-12-31).",
+      "source": {
+        "type": "manual",
+        "ref": "https://mapcarta.com/N10983357081",
+        "license": null,
+        "fetched_at": "2026-12-31T16:30:00Z"
+      }
     }
   }
 }

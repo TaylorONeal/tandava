@@ -131,17 +131,21 @@ function StudioBody({ s }: { s: DirectoryStudio }) {
       )}
 
       <dl className="mt-8 grid gap-x-8 gap-y-4 border-y border-ink/15 py-6 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="font-semibold">Styles</dt>
-          <dd className="mt-1 text-ink/75">
-            {tags.length ? tags.map(styleLabel).join(", ") : "Not listed yet"}
-            {detail.length > 0 && <span className="block text-xs text-ink/60">{detail.map(styleLabel).join(", ")}</span>}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-semibold">Studio software</dt>
-          <dd className="mt-1 text-ink/75">{sw ?? "Not detected yet"}</dd>
-        </div>
+        {(tags.length > 0 || detail.length > 0) && (
+          <div>
+            <dt className="font-semibold">Styles</dt>
+            <dd className="mt-1 text-ink/75">
+              {tags.map(styleLabel).join(", ")}
+              {detail.length > 0 && <span className="block text-xs text-ink/60">{detail.map(styleLabel).join(", ")}</span>}
+            </dd>
+          </div>
+        )}
+        {sw && (
+          <div>
+            <dt className="font-semibold">Studio software</dt>
+            <dd className="mt-1 text-ink/75">{sw}</dd>
+          </div>
+        )}
         {display.show_phone && s.phone && (
           <div>
             <dt className="font-semibold">Phone</dt>

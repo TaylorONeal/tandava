@@ -1,0 +1,12 @@
+{
+ "note": "Vendors seen in dated public captures of each studio's own pages. Written by scripts/directory/site-history.mjs.",
+ "sites": {
+  "activ8studio.com": {
+   "version": 3,
+   "read_on": "2026-12-31",
+   "captures_read": 0,
+   "years": [],
+   "platforms": []
+  }
+ }
+}
