@@ -1960,7 +1960,7 @@
       },
       "offline_booking": null,
       "styles": [],
-      "version": 2,
+      "version": 3,
       "rendered": {
         "version": 1,
         "checked_on": "2026-12-31",
@@ -1971,9 +1971,7 @@
           "blogger.googleusercontent.com",
           "resources.blogblog.com"
         ]
-      },
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "http_error"
+      }
     },
     "bloompilatesstudio.com": {
       "checked_on": "2026-12-31",
@@ -5171,9 +5169,7 @@
         "stretch-release",
         "yin"
       ],
-      "version": 2,
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "timeout"
+      "version": 3
     },
     "fullcirclechicago.com": {
       "checked_on": "2026-12-31",
@@ -11806,11 +11802,17 @@
           "detected_via": "script_fingerprint",
           "evidence": "https://momence.com/plugin/webchat/webchat.js",
           "confidence": 0.95
+        },
+        {
+          "platform_id": "calendly",
+          "role": "scheduling",
+          "detected_via": "booking_link_domain",
+          "evidence": "https://calendly.com/joyravelli-ohb/30min",
+          "confidence": 0.95
         }
       ],
       "unmatched_hosts": [
         "api.w.org",
-        "calendly.com",
         "joyravelli.com",
         "s.w.org",
         "teamupdraft.com",
@@ -11836,9 +11838,7 @@
         "vinyasa",
         "yin"
       ],
-      "version": 2,
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "timeout"
+      "version": 3
     },
     "pyramidsofchi.com": {
       "checked_on": "2026-12-31",
@@ -17176,9 +17176,7 @@
         "seniors",
         "vinyasa"
       ],
-      "version": 2,
-      "last_attempt_on": "2026-12-31",
-      "last_attempt_status": "timeout"
+      "version": 3
     },
     "yogaeastaustin.com": {
       "checked_on": "2026-12-31",

@@ -15292,6 +15292,17 @@
       "confidence": 0.95,
       "verified": false,
       "source": 1
+     },
+     {
+      "platform_id": "calendly",
+      "role": "scheduling",
+      "detected_via": "booking_link_domain",
+      "evidence": "https://calendly.com/joyravelli-ohb/30min",
+      "observed_from": "2026-12-31",
+      "observed_to": null,
+      "confidence": 0.95,
+      "verified": false,
+      "source": 1
      }
     ],
     "previous": []
