@@ -64,18 +64,27 @@ dates (`observed_from`, `observed_to`). The monthly refresh fills them:
 2. **Rendered check** (`site-render.mjs`): sites with no vendor in plain HTML are
    opened in headless Chromium, and the hosts the page loads from are matched.
 3. **History** (`site-history.mjs`): once per site, Internet Archive captures of
-   the homepage and the first booking page (oldest, every other year, newest).
-   A vendor that a later capture or today's check shows replaced becomes
-   `previous`, with its first and last capture dates. Sites that block the
-   checker are never read through an archive.
-4. **Build** (`build-studios.mjs`): when a vendor seen last month is gone this
-   month, it moves to `previous` with `observed_to`; nothing is overwritten.
+   the homepage (oldest, middle, newest) and the first booking page (oldest,
+   newest), one request every few seconds. A vendor that a later capture or
+   today's check shows replaced becomes `previous`, with its first and last
+   capture dates. Sites that block the checker are never read through an
+   archive. A request the archive does not answer leaves the site unread for
+   the next run, and ten refusals in a row end the step. In Dec 2026 the
+   archive refused GitHub's runners after a few requests, so this mostly waits.
+4. **Build** (`build-studios.mjs`): a vendor moves to `previous` with
+   `observed_to` only when this month's check shows a different booking vendor
+   in its place. A vendor not seen this time (a widget that did not load, a
+   site that timed out) stays current, and a site builder is never past
+   booking software. Nothing is overwritten.
 
 A studio whose own site says it books by phone, message or at the door, with
 no vendor on any page read, gets `none` ("No online booking"), which gives way
 to a vendor if one shows up later. Studios with nothing found show no software
-line at all; `/studios` never says "not detected". The same checks fill blank
-Instagram, Facebook, phone, street and styles from the studio's own pages; a
+line at all; `/studios` never says "not detected". A homepage that is now
+parked, for sale or gambling spam sets the studio's status to `unknown`, which
+hides it until the studio or a hand override says otherwise. The same checks
+fill blank Instagram, Facebook, phone, street and styles (only when the pages
+name eight or fewer) from the studio's own pages; a
 map or hand value is never replaced, and a site shared by several locations
 gives no street or phone. `unmatched_hosts` in `site-checks.json` lists
 third-party hosts seen on booking pages that match no vendor yet: review it
