@@ -21,11 +21,16 @@ it"). Not legal advice. Worth a lawyer's read before the directory is indexed
 - Descriptions are our own words. No studio text or photos are copied.
 - Studio and software names are used descriptively (nominative use), with a
   no-affiliation, no-endorsement line.
-- Phone and street address stay internal (`src/data/directory/display.json`)
-  until the maintainer decides otherwise. Staff names are never listed.
+- Phone and street address show as the studio publishes them (map data or
+  its own site), per `src/data/directory/display.json` (maintainer,
+  2026-11-10). Staff names are never listed.
 - Every listing has an update and a removal door, answered by email.
 - The site checker identifies itself, follows robots.txt, reads only public
-  pages and runs only after `/studios/about` is live (SCRAPING-PLAN.md).
+  pages and runs only after `/studios/about` is live (SCRAPING-PLAN.md). It
+  reads a studio's homepage and up to 8 of its own schedule, booking, pricing
+  and sign-in pages, may open them in a headless browser so widgets load, and
+  for past software reads dated Internet Archive captures of those pages. It
+  never reads an archive copy of a site that blocks it.
 
 ## Short notice (top of `/studios`, bottom of each listing)
 

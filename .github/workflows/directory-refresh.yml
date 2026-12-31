@@ -1,8 +1,12 @@
 name: directory-refresh
 
 # Refreshes the studio directory from OpenStreetMap (public map data), then
-# runs the site checker: one homepage fetch per studio website, honoring
-# robots.txt, to see which booking software the studio links to.
+# runs the site checker: each studio's homepage and up to 8 of its own booking
+# pages (Schedule, Book, Pricing, Membership, Sign in), honoring robots.txt,
+# to see which booking software it uses and to fill blank public facts.
+# Sites that showed no vendor in plain HTML are opened in a headless browser
+# to see which hosts their pages load from. New sites also get a one-time read
+# of dated public captures of their own pages, for past software.
 # On main it opens a draft PR with the diff so a person reviews every change
 # (new studios, closures, software moves) before it ships.
 
@@ -12,6 +16,11 @@ on:
       market:
         description: "Market id from scripts/directory/markets.json (blank = all)"
         required: false
+      skip_map:
+        description: "Skip the map pull and only re-check studio sites"
+        type: boolean
+        required: false
+        default: false
   schedule:
     - cron: "17 9 3 * *" # monthly, 09:17 UTC on the 3rd
 
@@ -26,13 +35,16 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install packages
+        run: npm ci --ignore-scripts
       - name: Pull map data
+        if: ${{ github.event.inputs.skip_map != 'true' }}
         run: |
           if [ -n "${{ github.event.inputs.market }}" ]; then
             node scripts/directory/osm-pull.mjs --market "${{ github.event.inputs.market }}"
@@ -43,6 +55,15 @@ jobs:
         run: node scripts/directory/build-studios.mjs
       - name: Check studio sites for booking software
         run: node scripts/directory/site-check.mjs
+      - name: Open sites with no vendor found in a browser
+        run: |
+          npx playwright install --with-deps chromium
+          node scripts/directory/site-render.mjs
+      - name: Read past software from dated captures (new sites only)
+        # A cut-short read keeps what it saved; the next run picks up the rest.
+        timeout-minutes: 200
+        continue-on-error: true
+        run: node scripts/directory/site-history.mjs
       - name: Rebuild with site check results
         run: node scripts/directory/build-studios.mjs
       - name: Update links to whereyoga.com
@@ -68,5 +89,6 @@ jobs:
               --body "Monthly map data refresh. Review new, missing and changed studios in data/directory/studios.json before merging."
           else
             git commit -m "Directory refresh ${day} from OpenStreetMap and studio sites"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

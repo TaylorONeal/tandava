@@ -1,16 +1,21 @@
 /**
- * Site checker: finds which studio software a studio uses from its own homepage.
+ * Site checker: finds which studio software a studio uses from its own site.
  *
  * For each studio website in data/directory/studios.json it:
  *   1. reads robots.txt and skips the site if our user agent (or *) may not fetch "/",
- *   2. fetches the homepage once (no sign-in, no forms, no query strings added),
- *   3. looks for links, iframes and scripts that point at a known vendor
- *      (src/data/taxonomy/studio-software.json signatures).
+ *   2. fetches the homepage (no sign-in, no forms, no query strings added),
+ *   3. follows up to 8 of the site's own Schedule, Book, Pricing, Membership,
+ *      Sign in or Gift card pages that robots.txt allows (crawl.mjs),
+ *   4. gives a branded booking subdomain or a short link one request,
+ *   5. looks for links, iframes and scripts that point at a known vendor
+ *      (src/data/taxonomy/studio-software.json signatures plus
+ *      data/directory/detect-hints.json), and keeps the public facts the
+ *      studio publishes: Instagram, Facebook, phone, street, styles.
  *
  * Results go to data/directory/site-checks.json, keyed by website domain. The
  * build (build-studios.mjs) merges them into each record's software history.
  *
- * Polite by design: one homepage per studio, a few sites at a time, a pause
+ * Polite by design: at most 13 pages per studio, a few sites at a time, a pause
  * between requests, a 10 second timeout, results cached for 25 days.
  * Runs in GitHub Actions (directory-refresh.yml), never on a person's machine.
  *
@@ -20,7 +25,10 @@ import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { compileSignatures, detectSoftware } from "./detect.mjs";
+import { compileSignatures, detectSoftware, matchUrl } from "./detect.mjs";
+import { extractFacts, isHop, offlineBookingSignal, outboundBookingLinks, pageText, pagesToFollow, thirdPartyHosts } from "./crawl.mjs";
+import { inferStyles } from "./normalize.mjs";
+import { withHints } from "./detect-hints.mjs";
 
 export const USER_AGENT = "TandavaStudioDirectory/1.0 (+https://tandavastudio.com/studios/about)";
 const ROBOTS_TOKEN = "tandavastudiodirectory";
@@ -29,6 +37,10 @@ const MAX_BYTES = 1_500_000;
 const CONCURRENCY = 4;
 const PAUSE_MS = 1_000;
 const FRESH_DAYS = 25;
+const MAX_PAGES = 8;
+const MAX_HOPS = 4;
+/** Bump when the check reads more, so every site is read again once. */
+export const CHECK_VERSION = 2;
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
@@ -149,10 +161,28 @@ async function fetchText(url, { accept = "text/html" } = {}) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** Check one site. Never throws; failures are recorded. */
-export async function checkSite(website, sigs, { today, fetcher = fetchText } = {}) {
+/** Check one site. Never throws; failures are recorded.
+ *
+ * Reads the homepage, then up to MAX_PAGES same-site pages that look like the
+ * way people book (Schedule, Book, Pricing, Membership, Sign in, Gift cards),
+ * each only if robots.txt allows it. Outbound booking links on a branded
+ * subdomain, and short links or link-in-bio pages, get one request each to see
+ * where they lead. Vendors are matched on every link, iframe and script found.
+ */
+export async function checkSite(website, sigs, { today, fetcher = fetchText, styles = [], pause = PAUSE_MS } = {}) {
   const base = new URL(website);
-  const result = { checked_on: today, homepage: base.origin + "/", status: "ok", http_status: null, platforms: [] };
+  const result = {
+    checked_on: today,
+    homepage: base.origin + "/",
+    status: "ok",
+    http_status: null,
+    pages: [],
+    platforms: [],
+    unmatched_hosts: [],
+    facts: null,
+    offline_booking: null,
+    styles: [],
+  };
   try {
     const robots = await fetcher(`${base.origin}/robots.txt`, { accept: "text/plain" }).catch(() => null);
     const robotsText = robots && robots.status === 200 && !/<html/i.test(robots.text.slice(0, 300)) ? robots.text : "";
@@ -160,14 +190,50 @@ export async function checkSite(website, sigs, { today, fetcher = fetchText } = 
       result.status = "robots_disallowed";
       return result;
     }
-    await sleep(PAUSE_MS);
+    await sleep(pause);
     const page = await fetcher(base.origin + "/");
     result.http_status = page.status;
     if (page.status >= 400) {
       result.status = "http_error";
       return result;
     }
-    const items = [{ url: page.finalUrl, via: "branded_subdomain" }, ...vendorCandidates(page.text, page.finalUrl)];
+    const pages = [{ url: page.finalUrl, html: page.text }];
+    const finalBase = new URL(page.finalUrl);
+    // A homepage that redirects to another site (a vendor page, say) is itself the evidence.
+    const sameSite = (u) => u.hostname.replace(/^www\./, "") === finalBase.hostname.replace(/^www\./, "");
+    for (const url of pagesToFollow(page.text, page.finalUrl, { max: MAX_PAGES })) {
+      const u = new URL(url);
+      if (!sameSite(u) || !robotsAllows(robotsText, u.pathname)) continue;
+      await sleep(pause);
+      const sub = await fetcher(url).catch(() => null);
+      if (sub && sub.status < 400) pages.push({ url: sub.finalUrl, html: sub.text });
+    }
+    // One hop for branded booking subdomains and short or link-in-bio links.
+    const studioDomain = finalBase.hostname.replace(/^www\./, "").split(".").slice(-2).join(".");
+    const hops = new Set();
+    for (const pg of pages) {
+      for (const url of outboundBookingLinks(pg.html, pg.url)) {
+        const h = new URL(url).hostname;
+        const branded = h.endsWith(`.${studioDomain}`);
+        if ((branded || isHop(url)) && !matchUrl(url, sigs)) hops.add(url);
+      }
+    }
+    for (const url of [...hops].slice(0, MAX_HOPS)) {
+      await sleep(pause);
+      const hop = await fetcher(url).catch(() => null);
+      if (hop && hop.status < 400) pages.push({ url: hop.finalUrl, html: hop.text, hop: true });
+    }
+
+    const items = [];
+    const allUrls = [];
+    for (const pg of pages) {
+      items.push({ url: pg.url, via: "branded_subdomain" });
+      for (const c of vendorCandidates(pg.html, pg.url)) {
+        items.push(c);
+        allUrls.push(c.url);
+      }
+    }
+    result.pages = pages.map((pg) => pg.url);
     result.platforms = detectSoftware(items, sigs, { observedOn: today, sourceIndex: null }).map((s) => ({
       platform_id: s.platform_id,
       role: s.role,
@@ -175,6 +241,23 @@ export async function checkSite(website, sigs, { today, fetcher = fetchText } = 
       evidence: s.evidence,
       confidence: s.confidence,
     }));
+    const matched = new Set(result.platforms.map((x) => new URL(x.evidence).hostname.replace(/^www\./, "")));
+    result.unmatched_hosts = thirdPartyHosts(allUrls, page.finalUrl).filter((h) => !matched.has(h)).slice(0, 40);
+
+    // Public facts the studio publishes about itself.
+    const own = pages.filter((pg) => !pg.hop);
+    const facts = { instagram: null, facebook: null, phone: null, street: null, postal_code: null };
+    for (const pg of own) {
+      const f = extractFacts(pg.html, pg.url);
+      facts.instagram ??= f.instagram[0] ?? null;
+      facts.facebook ??= f.facebook[0] ?? null;
+      facts.phone ??= f.json_phone ?? f.phones[0] ?? null;
+      facts.street ??= f.street;
+      facts.postal_code ??= f.postal_code;
+      result.offline_booking ??= offlineBookingSignal(pg.html);
+    }
+    result.facts = facts;
+    if (styles.length) result.styles = inferStyles(own.map((pg) => pageText(pg.html)).join(" "), styles);
   } catch (e) {
     result.status = e?.name === "AbortError" ? "timeout" : "fetch_error";
   }
@@ -189,7 +272,8 @@ async function main() {
   const today = new Date().toISOString().slice(0, 10);
 
   const software = JSON.parse(await readFile(p("src", "data", "taxonomy", "studio-software.json"), "utf8"));
-  const sigs = compileSignatures(software);
+  const sigs = compileSignatures(withHints(software, JSON.parse(await readFile(p("data", "directory", "detect-hints.json"), "utf8"))));
+  const styles = JSON.parse(await readFile(p("src", "data", "taxonomy", "styles.json"), "utf8")).styles;
   const { studios } = JSON.parse(await readFile(p("data", "directory", "studios.json"), "utf8"));
   const cachePath = p("data", "directory", "site-checks.json");
   const cache = existsSync(cachePath)
@@ -201,6 +285,7 @@ async function main() {
   const seen = new Set();
   for (const r of studios) {
     if (!r.links?.website || !r.links?.website_domain) continue;
+    if (r.listing === "hidden") continue;
     if (!["open", "temporarily_closed"].includes(r.status)) continue;
     if (onlyMarket && r.market !== onlyMarket) continue;
     const d = r.links.website_domain;
@@ -208,7 +293,7 @@ async function main() {
     seen.add(d);
     const c = cache.sites[d];
     // A good result stays fresh for 25 days; anything else is tried again next run.
-    if (!force && c?.status === "ok" && fresh(c.last_attempt_on ?? c.checked_on)) continue;
+    if (!force && c?.status === "ok" && (c.version ?? 1) >= CHECK_VERSION && fresh(c.last_attempt_on ?? c.checked_on)) continue;
     queue.push({ domain: d, website: r.links.website });
   }
   const work = queue.slice(0, limit);
@@ -219,7 +304,7 @@ async function main() {
   async function worker() {
     while (i < work.length) {
       const job = work[i++];
-      const res = await checkSite(job.website, sigs, { today });
+      const res = { ...(await checkSite(job.website, sigs, { today, styles })), version: CHECK_VERSION };
       const prior = cache.sites[job.domain];
       // A timeout or error says nothing about the software, so keep the last good result.
       if (res.status !== "ok" && prior?.status === "ok") {

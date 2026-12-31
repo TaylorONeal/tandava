@@ -100,3 +100,15 @@ describe("studio directory", () => {
     expect(decodeURIComponent(href)).toContain("tandavastudio.com/studios/sun-yoga-austin");
   });
 });
+
+describe("software shown to visitors", () => {
+  const none = { platform_id: "none", role: "system_of_record" as const, verified: false };
+  it("says no online booking when the studio's own site says so, and never lists it as past", () => {
+    expect(softwareLine({ ...base, software: { current: [none], previous: [] } })).toBe("No online booking.");
+    expect(softwareLine({ ...base, software: { current: [{ platform_id: "momence", role: "system_of_record", verified: false }], previous: [none] } })).toBe("Booking via Momence.");
+  });
+  it("leaves studios with nothing found out of the software filter", () => {
+    const rows = [{ ...base, software: { current: [], previous: [] } }];
+    expect(facets(rows, {}).software.find((o) => o.value === "unknown")).toBeUndefined();
+  });
+});

@@ -298,3 +298,116 @@ test("no studio of a hidden chain is in the public file", () => {
   });
   assert.deepEqual(shown.map((s) => s.slug), []);
 });
+
+// Deeper site check: booking pages, facts, history.
+import { pagesToFollow, outboundBookingLinks, extractFacts, offlineBookingSignal, thirdPartyHosts } from "./crawl.mjs";
+import { applyHistory } from "./build-studios.mjs";
+import { parseCdx, summarize } from "./site-history.mjs";
+import { withHints } from "./detect-hints.mjs";
+
+test("the site check follows the studio's own booking pages, not other sites or queries", () => {
+  const html = `<a href="/schedule">Class schedule</a><a href="/pricing?promo=1">Prices</a>
+    <a href="/about">About us</a><a href="https://other.example/book">Book</a>
+    <a href="/blog/2024/hot-tips">Blog</a><a href="/app"><svg></svg></a><a href="/gift-cards.pdf">Gift cards</a>`;
+  const pages = pagesToFollow(html, "https://studio.example/");
+  assert.ok(pages.includes("https://studio.example/schedule"));
+  assert.ok(pages.includes("https://studio.example/pricing"), "query string dropped");
+  assert.ok(pages.includes("https://studio.example/app"), "path word counts with an icon label");
+  assert.ok(!pages.some((u) => u.includes("about") || u.includes("other.example") || u.endsWith(".pdf")));
+  assert.deepEqual(outboundBookingLinks(html, "https://studio.example/"), ["https://other.example/book"]);
+});
+
+test("a vendor behind the Schedule page is found, and robots.txt is honored for each page", async () => {
+  const site = {
+    "https://studio.example/robots.txt": { status: 200, text: "User-agent: *\nDisallow: /members" },
+    "https://studio.example/": { status: 200, text: `<a href="/schedule">Schedule</a><a href="/members/login">Sign in</a>` },
+    "https://studio.example/schedule": { status: 200, text: `<script src="https://widgets.mindbodyonline.com/javascripts/x.js"></script><a href="https://instagram.com/studio.example_ig/">IG</a><a href="tel:+1 (512) 555-0100">Call</a>` },
+    "https://studio.example/members/login": { status: 200, text: `<a href="https://momence.com/u/x">x</a>` },
+  };
+  const asked = [];
+  const fetcher = async (url) => {
+    asked.push(url);
+    return { ...(site[url] ?? { status: 404, text: "" }), finalUrl: url };
+  };
+  const res = await checkSite("https://studio.example/", sigs, { today: "2026-12-31", fetcher, pause: 0 });
+  assert.equal(res.status, "ok");
+  assert.deepEqual(res.platforms.map((x) => x.platform_id), ["mindbody"]);
+  assert.ok(!asked.includes("https://studio.example/members/login"), "disallowed path not read");
+  assert.equal(res.facts.instagram, "studio.example_ig");
+  assert.equal(res.facts.phone, "+15125550100");
+});
+
+test("facts come from the studio's own markup; share links and reserved paths are ignored", () => {
+  const html = `<a href="https://www.instagram.com/p/abc/">post</a><a href="https://instagram.com/goodstudio">IG</a>
+    <a href="https://facebook.com/sharer/sharer.php?u=x">share</a><a href="https://www.facebook.com/GoodStudio/">FB</a>
+    <script type="application/ld+json">{"@type":"YogaStudio","telephone":"+49 69 1234567","address":{"@type":"PostalAddress","streetAddress":"Berger Str. 10","postalCode":"60316"}}</script>`;
+  const f = extractFacts(html, "https://good.example/");
+  assert.deepEqual(f.instagram, ["goodstudio"]);
+  assert.deepEqual(f.facebook, ["https://www.facebook.com/GoodStudio"]);
+  assert.equal(f.street, "Berger Str. 10");
+  assert.equal(f.json_phone, "+49 69 1234567");
+  assert.equal(offlineBookingSignal("<p>No booking needed, just show up!</p>"), "No booking needed");
+  assert.equal(offlineBookingSignal("<p>Book online below.</p>"), null);
+  assert.deepEqual(thirdPartyHosts(["https://fonts.googleapis.com/x", "https://app.unknownvendor.io/w", "https://good.example/a"], "https://good.example/"), ["app.unknownvendor.io"]);
+});
+
+test("site facts fill blanks only, and one site shared by many locations gives no street or phone", () => {
+  const mk = () => ({ sources: [], links: { instagram: "mapvalue" }, address: { country_code: "US", street: null }, phone: null, styles: [], software: { current: [], previous: [] } });
+  const check = {
+    status: "ok", checked_on: "2026-12-31", homepage: "https://s.example/", platforms: [],
+    facts: { instagram: "siteig", facebook: "https://www.facebook.com/s", phone: "+1 512 555 0100", street: "1 Main St", postal_code: "78701" },
+    offline_booking: "call to book", styles: ["yin", "not-a-style"],
+  };
+  const one = applySiteCheck(mk(), check, { styleById: new Map([["yin", {}]]) });
+  assert.equal(one.links.instagram, "mapvalue", "a map value is never replaced");
+  assert.equal(one.links.facebook, "https://www.facebook.com/s");
+  assert.equal(one.phone, "+15125550100");
+  assert.equal(one.address.street, "1 Main St");
+  assert.deepEqual(one.styles, ["yin"]);
+  assert.equal(one.software.current[0].platform_id, "none");
+  assert.equal(one.software.current[0].detected_via, "studio_stated");
+  const shared = applySiteCheck(mk(), check, { shared: true });
+  assert.equal(shared.phone, null);
+  assert.equal(shared.address.street, null);
+});
+
+test("no online booking gives way to a vendor found later, and is kept as history", () => {
+  const prev = { software: { current: [{ platform_id: "none", role: "system_of_record", detected_via: "studio_stated", observed_from: "2026-12-31" }], previous: [] } };
+  const rec = { software: { current: [{ platform_id: "momence", role: "system_of_record", detected_via: "iframe" }], previous: [] } };
+  carryHistory(rec, prev, "2027-02-03");
+  assert.deepEqual(rec.software.current.map((s) => s.platform_id), ["momence"]);
+  assert.equal(rec.software.previous[0].platform_id, "none");
+  assert.equal(rec.software.previous[0].observed_to, "2027-02-03");
+});
+
+test("past software comes from dated captures and never replaces a current vendor", () => {
+  const cdx = JSON.stringify([["timestamp", "original"], ["20190105000000", "http://s.example/"], ["20190601000000", "http://s.example/"], ["20220301000000", "https://s.example/"]]);
+  assert.deepEqual(parseCdx(cdx).map((c) => c.timestamp), ["20190105000000", "20220301000000"], "one capture a year");
+  const caps = [
+    { date: "2019-01-05", capture: "https://web.archive.org/web/20190105000000/http://s.example/", platforms: [{ platform_id: "mindbody", role: "system_of_record", detected_via: "booking_link_domain", evidence: "https://clients.mindbodyonline.com/classic/ws" }] },
+    { date: "2022-03-01", capture: "https://web.archive.org/web/20220301000000/https://s.example/", platforms: [{ platform_id: "momence", role: "system_of_record", detected_via: "iframe", evidence: "https://momence.com/u/s" }] },
+  ];
+  const sum = summarize(caps, ["momence"]);
+  const mb = sum.find((x) => x.platform_id === "mindbody");
+  assert.equal(mb.replaced, true);
+  assert.equal(mb.last_seen, "2019-01-05");
+  assert.equal(sum.find((x) => x.platform_id === "momence").replaced, false);
+  // A vendor gone from later captures with nothing in its place is not called past.
+  assert.equal(summarize([caps[0], { date: "2023-01-01", capture: "x", platforms: [] }], [])[0].replaced, false);
+
+  const rec = { sources: [], software: { current: [{ platform_id: "momence", role: "system_of_record", observed_from: "2026-12-31" }], previous: [] } };
+  applyHistory(rec, { platforms: sum });
+  assert.equal(rec.software.current[0].observed_from, "2022-03-01", "current vendor dated from its first capture");
+  assert.equal(rec.software.previous[0].platform_id, "mindbody");
+  assert.equal(rec.software.previous[0].observed_to, "2019-01-05");
+  assert.equal(rec.sources[0].ref, mb.capture);
+});
+
+test("detect hints add domains to existing vendors only, each with evidence", () => {
+  const sw = JSON.parse(readFileSync(new URL("../../src/data/taxonomy/studio-software.json", import.meta.url), "utf8"));
+  const out = withHints(sw, { hints: [{ platform_id: "walla", domain: "widgets.example-walla.test", evidence: "https://example.test" }] });
+  assert.ok(out.platforms.find((p) => p.id === "walla").detect.domains.includes("widgets.example-walla.test"));
+  assert.ok(!sw.platforms.find((p) => p.id === "walla").detect.domains.includes("widgets.example-walla.test"), "the pinned taxonomy is not changed");
+  assert.throws(() => withHints(sw, { hints: [{ platform_id: "nope", domain: "x.test", evidence: "e" }] }));
+  assert.throws(() => withHints(sw, { hints: [{ platform_id: "walla", domain: "x.test" }] }));
+});

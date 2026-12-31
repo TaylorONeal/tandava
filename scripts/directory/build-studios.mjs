@@ -18,6 +18,7 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileSignatures, detectSoftware, confidenceFor } from "./detect.mjs";
+import { withHints } from "./detect-hints.mjs";
 import {
   baseDomain, businessType, countryName, describe, hostOf, inferStyles, instagramHandle,
   isStudioCandidate, normalizePhone, normalizeUrl, regionCode, regionName, slugify, socialKind, statusOf,
@@ -210,16 +211,28 @@ export function dedupe(records, sigs, merged = new Set()) {
 
 /**
  * Merge a site check (data/directory/site-checks.json) into a record: vendors
- * found on the studio's own homepage join software.current with the page as source.
+ * found on the studio's own pages join software.current with the page as
+ * source. Blank public facts (Instagram, Facebook, phone, street, styles) are
+ * filled from what the studio publishes on its own site; a map or hand value
+ * is never replaced. `shared` is true when several records share the website
+ * (one site for many locations), so one location's street or phone is not
+ * copied onto the others.
  */
-export function applySiteCheck(rec, check) {
-  if (!check || check.status !== "ok" || !check.platforms?.length) return rec;
-  let idx = rec.sources.findIndex((s) => s.type === "website" && s.ref === check.homepage);
-  if (idx === -1) {
-    rec.sources.push({ type: "website", ref: check.homepage, license: null, fetched_at: `${check.checked_on}T00:00:00Z` });
-    idx = rec.sources.length - 1;
-  }
-  for (const f of check.platforms) {
+export function applySiteCheck(rec, check, { shared = false, styleById = null } = {}) {
+  if (!check || check.status !== "ok") return rec;
+  const sourceIdx = () => {
+    let idx = rec.sources.findIndex((s) => s.type === "website" && s.ref === check.homepage);
+    if (idx === -1) {
+      rec.sources.push({ type: "website", ref: check.homepage, license: null, fetched_at: `${check.checked_on}T00:00:00Z` });
+      idx = rec.sources.length - 1;
+    }
+    return idx;
+  };
+  const note = (field) => {
+    rec.field_sources ??= {};
+    rec.field_sources[field] = [sourceIdx()];
+  };
+  for (const f of [...(check.platforms ?? []), ...(check.rendered?.platforms ?? [])]) {
     if (rec.software.current.some((s) => s.platform_id === f.platform_id)) continue;
     rec.software.current.push({
       platform_id: f.platform_id,
@@ -230,7 +243,84 @@ export function applySiteCheck(rec, check) {
       observed_to: null,
       confidence: confidenceFor(f.role),
       verified: false,
-      source: idx,
+      source: sourceIdx(),
+    });
+  }
+  // The studio's own site says it books by phone, message or at the door, and
+  // no vendor showed on any page read: that is the finding, not a blank.
+  const runsOn = rec.software.current.some((s) => s.role !== "website" && s.platform_id !== "none");
+  if (!runsOn && check.offline_booking && !rec.software.current.some((s) => s.platform_id === "none")) {
+    rec.software.current.push({
+      platform_id: "none",
+      role: "system_of_record",
+      detected_via: "studio_stated",
+      evidence: check.offline_booking,
+      observed_from: check.checked_on,
+      observed_to: null,
+      confidence: 0.9,
+      verified: false,
+      source: sourceIdx(),
+    });
+  }
+  const f = check.facts ?? {};
+  rec.links ??= {};
+  rec.address ??= {};
+  rec.styles ??= [];
+  if (!rec.links.instagram && f.instagram) {
+    rec.links.instagram = f.instagram;
+    note("links.instagram");
+  }
+  if (!rec.links.facebook && f.facebook) {
+    rec.links.facebook = f.facebook;
+    note("links.facebook");
+  }
+  if (!shared && !rec.phone && f.phone) {
+    const ph = normalizePhone(f.phone, rec.address.country_code);
+    if (ph) {
+      rec.phone = ph;
+      note("phone");
+    }
+  }
+  if (!shared && !rec.address.street && f.street && !/\b(p\.?o\.? box|suite only)\b/i.test(f.street)) {
+    rec.address.street = f.street;
+    rec.address.postal_code ??= f.postal_code ?? null;
+    note("address.street");
+  }
+  if (!rec.styles.length && check.styles?.length) {
+    rec.styles = styleById ? check.styles.filter((id) => styleById.has(id)) : [...check.styles];
+    if (rec.styles.length) note("styles");
+  }
+  return rec;
+}
+
+/**
+ * Add software seen in dated public captures of the studio's own pages
+ * (data/directory/site-history.json). A vendor still in use gets its earliest
+ * capture date as observed_from; one no longer seen today goes to previous
+ * with the first and last capture dates. Never removes a current vendor.
+ */
+export function applyHistory(rec, hist) {
+  if (!hist?.platforms?.length) return rec;
+  for (const h of hist.platforms) {
+    const now = rec.software.current.find((s) => s.platform_id === h.platform_id);
+    if (now) {
+      if (!now.observed_from || h.first_seen < now.observed_from) now.observed_from = h.first_seen;
+      continue;
+    }
+    if (rec.software.previous.some((s) => s.platform_id === h.platform_id)) continue;
+    // Only call it past when a later capture, or today's check, showed something else.
+    if (!h.replaced) continue;
+    rec.sources.push({ type: "website", ref: h.capture, license: null, fetched_at: `${h.last_seen}T00:00:00Z` });
+    rec.software.previous.push({
+      platform_id: h.platform_id,
+      role: h.role,
+      detected_via: h.detected_via,
+      evidence: h.evidence,
+      observed_from: h.first_seen,
+      observed_to: h.last_seen,
+      confidence: confidenceFor(h.role),
+      verified: false,
+      source: rec.sources.length - 1,
     });
   }
   return rec;
@@ -248,12 +338,20 @@ export function carryHistory(rec, prev, today) {
     if (still) {
       still.observed_from = old.observed_from ?? still.observed_from;
       still.verified = old.verified || still.verified;
-    } else if (old.detected_via !== "manual" && old.detected_via !== "studio_stated") {
+    } else if ((old.detected_via !== "manual" && old.detected_via !== "studio_stated") || old.platform_id === "none") {
       previous.unshift({ ...old, observed_to: today });
     } else {
       rec.software.current.push(old);
       nowIds.add(old.platform_id);
     }
+  }
+  // "No online booking" stops being true the day a vendor shows up.
+  const realNow = rec.software.current.some((s) => s.role !== "website" && s.platform_id !== "none");
+  const none = rec.software.current.findIndex((s) => s.platform_id === "none" && s.detected_via === "studio_stated");
+  if (realNow && none !== -1) {
+    const [n] = rec.software.current.splice(none, 1);
+    nowIds.delete("none");
+    if (!previous.some((s) => s.platform_id === "none")) previous.unshift({ ...n, observed_to: today });
   }
   rec.software.previous = previous.filter((s) => !nowIds.has(s.platform_id));
   return rec;
@@ -415,7 +513,8 @@ async function main() {
   const previous = await readJson(p("data", "directory", "studios.json"), { studios: [] });
   const prevById = new Map(previous.studios.map((r) => [r.id, r]));
   const styleById = new Map(styles.map((s) => [s.id, s]));
-  const sigs = compileSignatures(software);
+  const hints = await readJson(p("data", "directory", "detect-hints.json"), { hints: [] });
+  const sigs = compileSignatures(withHints(software, hints));
 
   const rawFiles = (await readdir(p("data", "directory", "raw"))).filter((f) => /^osm-.+\.json$/.test(f)).sort();
   const pulled = new Set();
@@ -478,10 +577,18 @@ async function main() {
   }
 
   const siteChecks = await readJson(p("data", "directory", "site-checks.json"), { sites: {} });
-  for (const r of records) if (r.links.website_domain) applySiteCheck(r, siteChecks.sites[r.links.website_domain]);
+  const siteHistory = await readJson(p("data", "directory", "site-history.json"), { sites: {} });
+  const perDomain = new Map();
+  for (const r of records) if (r.links.website_domain) perDomain.set(r.links.website_domain, (perDomain.get(r.links.website_domain) ?? 0) + 1);
+  for (const r of records) {
+    const d = r.links.website_domain;
+    if (!d) continue;
+    applySiteCheck(r, siteChecks.sites[d], { shared: perDomain.get(d) > 1, styleById });
+  }
 
   const suppressed = new Set(suppressions.entries.flatMap((e) => [e.id, e.slug, e.website_domain].filter(Boolean)));
   carryAll(records, prevById, today);
+  for (const r of records) if (r.links.website_domain) applyHistory(r, siteHistory.sites[r.links.website_domain]);
   for (const r of records) {
     applyOverride(r, overrides.studios[r.id] ?? overrides.studios[r.slug]);
     if (prevById.get(r.id)?.slug && prevById.get(r.id).review_state === "published") r.slug = prevById.get(r.id).slug;

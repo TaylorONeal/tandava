@@ -1,0 +1,4 @@
+{
+  "note": "Vendor domains seen on studio booking pages, each with evidence that the domain belongs to that vendor. Read by scripts/directory/detect-hints.mjs. platform_id must exist in src/data/taxonomy/studio-software.json.",
+  "hints": []
+}

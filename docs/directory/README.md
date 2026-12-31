@@ -28,6 +28,9 @@ The directory is files in git, not database tables. Production has no
 | `data/directory/seeds.json`, `raw/` | Inputs: hand-picked studios and OpenStreetMap pulls |
 | `data/directory/overrides.json`, `suppressions.json` | Decisions by a person: corrections, and removals on request |
 | `data/directory/chains.json` | Brands with 6 or more open locations, each with its count, source and date. Their studios stay in `studios.json` and are not shown |
+| `data/directory/site-checks.json` | What the site checker read on each studio's own site: pages, vendors, public facts, plus a `rendered` result from a headless browser when plain HTML showed no vendor |
+| `data/directory/site-history.json` | Vendors seen in dated Internet Archive captures of each studio's pages, read once per site. Source of `software.previous` |
+| `data/directory/detect-hints.json` | Vendor domains this directory recognizes beyond the pinned taxonomy, each with evidence. Move them upstream when the taxonomy is next copied |
 | `data/directory/studios.json` | The built list, with sources and dates. Other projects copy this one |
 | `src/data/directory/studios.public.json` | What `/studios` shows, built from the list |
 | `src/data/taxonomy/` | Pinned copy of a shared taxonomy. Do not edit here; `SOURCE.json` has the hashes |
@@ -47,6 +50,36 @@ Other directory sites, whereyoga.com among them, copy records from
   are left out of `/studios`; a site that copies the list decides for itself
   whether to show them. `sponsored` listings show a Sponsored label. Recheck a
   brand's count when it is close to the line.
+
+## Booking software, current and past
+
+Every studio record has `software.current` and `software.previous`, each an
+observation with the vendor id, how it was seen, the evidence URL and the
+dates (`observed_from`, `observed_to`). The monthly refresh fills them:
+
+1. **Site check** (`site-check.mjs`, `crawl.mjs`): the homepage plus up to 8 of
+   the studio's own Schedule, Book, Pricing, Membership, Sign in and Gift card
+   pages that robots.txt allows; a branded booking subdomain or a short link
+   gets one request. Every link, iframe and script is matched to a vendor.
+2. **Rendered check** (`site-render.mjs`): sites with no vendor in plain HTML are
+   opened in headless Chromium, and the hosts the page loads from are matched.
+3. **History** (`site-history.mjs`): once per site, Internet Archive captures of
+   the homepage and the first booking page (oldest, every other year, newest).
+   A vendor that a later capture or today's check shows replaced becomes
+   `previous`, with its first and last capture dates. Sites that block the
+   checker are never read through an archive.
+4. **Build** (`build-studios.mjs`): when a vendor seen last month is gone this
+   month, it moves to `previous` with `observed_to`; nothing is overwritten.
+
+A studio whose own site says it books by phone, message or at the door, with
+no vendor on any page read, gets `none` ("No online booking"), which gives way
+to a vendor if one shows up later. Studios with nothing found show no software
+line at all; `/studios` never says "not detected". The same checks fill blank
+Instagram, Facebook, phone, street and styles from the studio's own pages; a
+map or hand value is never replaced, and a site shared by several locations
+gives no street or phone. `unmatched_hosts` in `site-checks.json` lists
+third-party hosts seen on booking pages that match no vendor yet: review it
+and add a hint with evidence.
 
 Studios with a Tandava account are separate: they live in the database
 (`public.studios`), are private to the studio, and are never copied into these files.
