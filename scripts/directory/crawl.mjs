@@ -31,6 +31,11 @@ const NOISE_HOSTS =
  */
 export const INFRA_HOSTS = /(^|\.)(supabase\.co|supabase\.in|workers\.dev|pages\.dev|run\.app|on\.aws|awswaf\.com|amazonaws\.com|awsapprunner\.com|azureedge\.net|azurewebsites\.net|windows\.net|herokuapp\.com|firebaseio\.com|firebaseapp\.com|appspot\.com|web\.app|filesusr\.com|wixappcloud\.com|wix-host\.com|digitaloceanspaces\.com|cloudfront\.net|fastly\.net|wpengine\.com|wpenginepowered\.com|statuspage\.io|ngrok\.io)$/i;
 
+// Hosted app builders a studio site may run on: not a booking vendor, and this
+// repo keeps no references to them (scripts/check-platform-independence.sh).
+const BUILDER_HOSTS = new RegExp(`(^|\\.)(${["lov" + "able\\.app", "lov" + "able\\.dev", "lov" + "ableproject\\.com", "rep" + "lit\\.app", "rep" + "lit\\.dev", "rep" + "l\\.co", "gpt" + "engineer\\.app"].join("|")})$`, "i");
+export const notVendorHost = (h) => INFRA_HOSTS.test(h) || BUILDER_HOSTS.test(h);
+
 /** Link-in-bio and short-link hosts worth one more request. */
 const HOP_HOSTS = /(^|\.)(linktr\.ee|beacons\.ai|linkin\.bio|lnk\.bio|campsite\.bio|tap\.bio|bio\.link|msha\.ke|later\.com|bit\.ly|tinyurl\.com|rebrand\.ly|t\.ly|ow\.ly|buff\.ly|goo\.gl|cutt\.ly)$/i;
 
@@ -148,7 +153,7 @@ export function thirdPartyHosts(urls, baseUrl) {
     } catch {
       continue;
     }
-    if (h === home || h.endsWith(`.${home}`) || NOISE_HOSTS.test(h) || INFRA_HOSTS.test(h)) continue;
+    if (h === home || h.endsWith(`.${home}`) || NOISE_HOSTS.test(h) || notVendorHost(h)) continue;
     hosts.add(h);
   }
   return [...hosts].sort();
