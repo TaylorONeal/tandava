@@ -9,6 +9,7 @@
 
 import stylesFile from "../data/taxonomy/styles.json";
 import softwareFile from "../data/taxonomy/studio-software.json";
+import hintsFile from "../data/directory/detect-hints.json";
 
 export type DirectoryStatus = "open" | "temporarily_closed" | "permanently_closed" | "historic" | "unknown";
 
@@ -76,8 +77,13 @@ export interface PlatformDef {
 }
 
 export const STYLES: StyleDef[] = (stylesFile as { styles: StyleDef[] }).styles;
-export const PLATFORMS: PlatformDef[] = (softwareFile as { platforms: PlatformDef[] }).platforms;
-export const SOFTWARE_CATEGORIES: { id: string; label: string }[] = (softwareFile as { categories: { id: string; label: string }[] }).categories;
+// Vendors and categories this directory added beyond the pinned taxonomy (see detect-hints.json).
+const extra = hintsFile as { platforms?: PlatformDef[]; categories?: { id: string; label: string }[] };
+export const PLATFORMS: PlatformDef[] = [...(softwareFile as { platforms: PlatformDef[] }).platforms, ...(extra.platforms ?? [])];
+export const SOFTWARE_CATEGORIES: { id: string; label: string }[] = [
+  ...(softwareFile as { categories: { id: string; label: string }[] }).categories,
+  ...(extra.categories ?? []),
+];
 
 const styleById = new Map(STYLES.map((s) => [s.id, s]));
 const platformById = new Map(PLATFORMS.map((p) => [p.id, p]));
@@ -104,10 +110,13 @@ export function platformName(id: string): string {
 
 /** "Booking via Arketa. Previously: Mindbody." (BOOKING-PLATFORMS section 3) */
 export function softwareLine(s: DirectoryStudio): string | null {
-  const current = s.software.current.filter((x) => x.role === "system_of_record" || x.role === "scheduling").map((x) => platformName(x.platform_id));
-  const previous = s.software.previous.map((x) => platformName(x.platform_id));
+  const runs = s.software.current.filter((x) => x.role === "system_of_record" || x.role === "scheduling");
+  const current = runs.filter((x) => x.platform_id !== "none").map((x) => platformName(x.platform_id));
+  const previous = s.software.previous.filter((x) => x.platform_id !== "none").map((x) => platformName(x.platform_id));
   const parts: string[] = [];
   if (current.length) parts.push(`Booking via ${current.join(" and ")}.`);
+  // The studio's own site says it books in person, by phone or by message.
+  else if (runs.some((x) => x.platform_id === "none")) parts.push("No online booking.");
   if (previous.length) parts.push(`Previously: ${previous.join(", ")}.`);
   return parts.length ? parts.join(" ") : null;
 }
@@ -184,13 +193,9 @@ export function facets(rows: DirectoryStudio[], f: DirectoryFilters) {
     style: tally(
       without("style").flatMap((s) => [...new Set(s.styles.map((id) => styleFacet(id)).filter(Boolean).map((x) => x!.id))].map((id) => ({ value: id, label: styleLabel(id) }))),
     ),
-    software: [
-      ...tally(without("software").flatMap((s) => [...new Set(studioSoftwareIds(s))].map((id) => ({ value: id, label: platformName(id) })))),
-      ...(() => {
-        const n = without("software").filter((s) => !s.software.current.length).length;
-        return n ? [{ value: "unknown", label: "Not detected yet", count: n }] : [];
-      })(),
-    ],
+    // Studios with no software found yet are left out of this facet rather than
+    // shown as "not detected": that is our data work, not a fact about the studio.
+    software: tally(without("software").flatMap((s) => [...new Set(studioSoftwareIds(s))].map((id) => ({ value: id, label: platformName(id) })))),
   };
 }
 

@@ -119,9 +119,14 @@ export default function DirectoryAbout() {
 
           <Section title="Our site checker">
             <p>
-              To keep software and links current, an automated checker may visit a studio's own homepage and public booking
-              page about once a month. It identifies itself as <code className="rounded bg-ink/5 px-1">{CRAWLER}</code>, follows
-              robots.txt, reads only public pages, never signs in, books or submits forms, and waits between requests.
+              To keep software and links current, an automated checker may visit a studio's own homepage and a few of its
+              public schedule, booking and pricing pages about once a month, sometimes in a browser so booking widgets load.
+              It identifies itself as <code className="rounded bg-ink/5 px-1">{CRAWLER}</code>, follows robots.txt, reads
+              only public pages, never signs in, books or submits forms, and waits between requests.
+            </p>
+            <p>
+              To note which booking software a studio used before, it may also read dated public captures of those same
+              pages held by the Internet Archive. It never does this for a site that blocks the checker.
             </p>
             <p>
               To opt out, block that user agent in robots.txt or email us and we will stop checking your site.

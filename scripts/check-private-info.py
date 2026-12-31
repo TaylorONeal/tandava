@@ -151,10 +151,10 @@ def added_lines(base, head):
     removed in a later one is still caught (both commits get published)."""
     commits = outgoing_commits(base, head)
     if not commits:
-        yield from ((p, n, t, None) for p, n, t in parse_diff(git("diff", "--unified=0", "--no-color", "--no-ext-diff", f"{base}...{head}")))
+        yield from ((p, n, t, None) for p, n, t in parse_diff(git("diff", "--unified=0", "--diff-algorithm=histogram", "--no-color", "--no-ext-diff", f"{base}...{head}")))
         return
     for c in commits:
-        diff = git("show", "--format=", "--unified=0", "--no-color", "--no-ext-diff", "--first-parent", c)
+        diff = git("show", "--format=", "--unified=0", "--diff-algorithm=histogram", "--no-color", "--no-ext-diff", "--first-parent", c)
         for p, n, t in parse_diff(diff):
             yield p, n, t, c[:7]
 
