@@ -53,10 +53,27 @@ Studios with a Tandava account are separate: they live in the database
 
 ## Links with whereyoga.com
 
-A studio listed on both sites gets a link on each page. whereyoga.com works out
-the pairs and publishes them at `whereyoga.com/data/links/tandava-studios.json`:
-our `id` and its page path. The monthly refresh runs
-`scripts/directory/where-yoga-links.mjs`, which writes
-`src/data/directory/where-yoga.json` (our slug to its page). No studio facts move
-this way. If the file can't be read, the last copy stays. Clicks count as
-`outbound_click` with placement `where_yoga`.
+This directory lists studios. whereyoga.com, our travel guide, shows class times,
+photos and maps. A link there appears only where someone needs that:
+
+| Where | Line | Shown when |
+|---|---|---|
+| A studio's page | "See Sun Yoga on Where Yoga", or "See class times for Sun Yoga" | It is open here and has a page there |
+| `/studios` with one city picked or typed | "See yoga in Austin on Where Yoga" | whereyoga.com has that town, and a studio listed here in it |
+| `/studios` with no results | "Our travel guide covers Denver" | The search names a town whereyoga.com covers |
+
+whereyoga.com works out which studios are on both sites (same website, door number or
+map point, never the name alone) and publishes them at
+`whereyoga.com/data/links/tandava-studios.json`: our `id`, its page path, its town
+pages, and the last day a page shows class times.
+
+- **Our copy:** the monthly refresh runs `scripts/directory/where-yoga-links.mjs`, which
+  writes page addresses to `src/data/directory/where-yoga.json`. No studio facts move
+  this way. If the file can't be read, the last copy stays.
+- **Live:** a page with one of these links also reads the file in the browser
+  (`src/hooks/useWhereYogaLive.ts`, no cookies). A studio that whereyoga.com has hidden
+  or renamed loses its link, and "class times" shows only while they are there. If the
+  read fails, the link stays without those words.
+
+Clicks count as `outbound_click` with placement `where_yoga`, `where_yoga_town` or
+`where_yoga_no_results`.

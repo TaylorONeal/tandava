@@ -230,21 +230,82 @@ export function formatRefreshed(iso: string): string {
   return new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(iso));
 }
 
+/** src/data/directory/where-yoga.json, written by scripts/directory/where-yoga-links.mjs: our slug or a town name -> a page path on whereyoga.com. */
+export interface WhereYogaPages {
+  studios: Record<string, string>;
+  towns: Record<string, string>;
+}
+
+/** What whereyoga.com says right now: page path -> the last day it shows class times (null when it shows none). `towns` is null in an older file. */
+export interface WhereYogaLive {
+  studios: Map<string, string | null>;
+  towns: Map<string, string | null> | null;
+}
+
+export interface WhereYogaLink {
+  href: string;
+  /** Only when the page shows class times today. */
+  classTimes: boolean;
+}
+
+export function readWhereYogaLive(file: unknown): WhereYogaLive | null {
+  const f = file as { to?: unknown; links?: unknown; towns?: unknown } | null;
+  if (f?.to !== "tandava-studios" || !Array.isArray(f.links) || f.links.length === 0) return null;
+  const byPath = (rows: { path?: unknown; times_until?: unknown }[]) =>
+    new Map(rows.filter((r) => typeof r?.path === "string").map((r) => [r.path as string, typeof r.times_until === "string" ? r.times_until : null]));
+  return { studios: byPath(f.links), towns: Array.isArray(f.towns) && f.towns.length ? byPath(f.towns) : null };
+}
+
 /**
- * The same studio's page on whereyoga.com, or null. `paths` is
- * src/data/directory/where-yoga.json, written by scripts/directory/where-yoga-links.mjs.
+ * A tagged link to a page on whereyoga.com, or null when the live file no longer has that page.
+ * Without the live file the link stays and promises nothing about class times. The last day
+ * itself doesn't count: it may already be over where the studio is.
  */
-export function whereYogaUrl(s: Pick<DirectoryStudio, "slug" | "is_active" | "address">, paths: Record<string, string>): string | null {
-  const path = paths[s.slug];
-  if (!path || !s.is_active) return null;
-  const place = norm(s.address.locality).replace(/[^a-z0-9]+/g, "_");
+function whereYogaLink(path: string | undefined, live: Map<string, string | null> | null | undefined, today: string, slot: string, place: string): WhereYogaLink | null {
+  if (!path || (live && !live.has(path))) return null;
+  const until = live?.get(path);
+  const classTimes = Boolean(until && today < until);
   const q = new URLSearchParams({
     utm_source: "tandava_site",
     utm_medium: "referral",
     utm_campaign: "tandava_also_useful",
-    utm_content: `link.same_as.${place}`.slice(0, 40),
+    utm_content: `link.${slot}.${norm(place).replace(/[^a-z0-9]+/g, "_")}`.slice(0, 40),
   });
-  return `https://whereyoga.com${path}?${q}`;
+  return { href: `https://whereyoga.com${path}?${q}`, classTimes };
+}
+
+/** The same studio's page on whereyoga.com. None for a studio that is closed, for good or for now. */
+export function whereYogaStudio(s: Pick<DirectoryStudio, "slug" | "status" | "is_active" | "address">, pages: WhereYogaPages, live: WhereYogaLive | null, today: string): WhereYogaLink | null {
+  if (!s.is_active || s.status === "temporarily_closed") return null;
+  const link = whereYogaLink(pages.studios[s.slug], live?.studios, today, "same_as", s.address.locality);
+  return link && link.classTimes ? { ...link, href: `${link.href}#schedule` } : link;
+}
+
+export interface WhereYogaTown extends WhereYogaLink {
+  town: string;
+}
+
+/**
+ * The whereyoga.com page for the town someone is looking at here, or null.
+ * With results: the town they picked or typed, and only when a studio listed here in that town
+ * is on whereyoga.com too, so a town of the same name elsewhere never matches.
+ * With none: a town whereyoga.com covers whose whole name is in the search words.
+ */
+export function whereYogaTown(rows: DirectoryStudio[], f: DirectoryFilters, results: number, pages: WhereYogaPages, live: WhereYogaLive | null, today: string): WhereYogaTown | null {
+  const q = norm(f.q).trim();
+  const towns = Object.keys(pages.towns);
+  let town: string | undefined;
+  if (results > 0) {
+    const asked = norm(f.city) || q;
+    town = towns.find((t) => norm(t) === asked);
+    if (!town || !rows.some((s) => s.is_active && norm(s.address.locality) === asked && pages.studios[s.slug])) return null;
+  } else {
+    const words = new Set(q.split(/[^a-z0-9]+/));
+    town = q ? towns.find((t) => norm(t).split(/[^a-z0-9]+/).every((w) => words.has(w))) : undefined;
+    if (!town) return null;
+  }
+  const link = whereYogaLink(pages.towns[town], live?.towns, today, results > 0 ? "town" : "no_results", town);
+  return link && { ...link, town };
 }
 
 /** mailto for update/removal requests, subject prefilled with the studio. */
