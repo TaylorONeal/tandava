@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { helpById } from "@/content/help";
@@ -8,10 +9,11 @@ import { helpById } from "@/content/help";
  * person to decide something gets one (docs/HELP-AND-FAQ.md).
  */
 export function HelpTip({ id, label }: { id: string; label?: string }) {
+  const [open, setOpen] = useState(false);
   const entry = helpById(id);
   if (!entry) return null;
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -21,7 +23,18 @@ export function HelpTip({ id, label }: { id: string; label?: string }) {
           <Info className="h-4 w-4" aria-hidden="true" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 text-sm" align="start">
+      <PopoverContent
+        className="w-80 max-w-[calc(100vw-2rem)] text-sm"
+        align="start"
+        aria-label={entry.question}
+        onKeyDown={event => {
+          // Handle Escape even before the document-level dismiss listener mounts.
+          if (event.key === "Escape" && !event.defaultPrevented) {
+            event.preventDefault();
+            setOpen(false);
+          }
+        }}
+      >
         <p className="font-medium mb-1">{entry.question}</p>
         {entry.answer.split("\n").map((para, i) => (
           <p key={i} className="text-muted-foreground mb-1 last:mb-0">

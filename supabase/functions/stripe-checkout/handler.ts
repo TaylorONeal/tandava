@@ -111,7 +111,10 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
     return json({ error: "Invalid JSON body" }, 400);
   }
 
-  const type = String(payload.type ?? "");
+  if (!payload || typeof payload !== "object" || Array.isArray(payload) || typeof payload.type !== "string") {
+    return json({ error: "Invalid checkout request" }, 400);
+  }
+  const type = payload.type;
   if (nativePurchase && !["drop_in", "class_pack", "membership"].includes(type)) {
     return json({ error: "This purchase is not available in the app" }, 400);
   }
@@ -191,8 +194,8 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
     };
 
     if (type === "drop_in") {
-      const occurrenceId = String(payload.occurrenceId ?? payload.classId ?? "");
-      if (!occurrenceId) return json({ error: "Missing occurrenceId" }, 400);
+      const occurrenceId = payload.occurrenceId ?? payload.classId;
+      if (typeof occurrenceId !== "string" || !occurrenceId.trim()) return json({ error: "Missing occurrenceId" }, 400);
 
       const { data: occ } = await db
         .from("class_occurrences")
@@ -203,14 +206,17 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
       if (occ.is_cancelled) return json({ error: "Class is cancelled" }, 409);
 
       // Prevent a duplicate booking. Past cancelled rows are allowed (a student may re-book).
-      const { data: existing } = await db
+      const { data: existing, error: bookingError } = await db
         .from("bookings")
         .select("id")
         .eq("class_occurrence_id", occurrenceId)
         .eq("profile_id", profileId)
         .not("status", "in", "(cancelled,late_cancel)")
         .limit(1);
-      if (existing && existing.length > 0) {
+      if (bookingError || !Array.isArray(existing)) {
+        return json({ error: "Could not verify your booking. Please try again." }, 503);
+      }
+      if (existing.length > 0) {
         return json({ error: "You are already booked for this class" }, 409);
       }
 
@@ -225,13 +231,16 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
 
       const { currency, connected } = await connectFor(occ.studio_id as string);
 
-      // Take the seat BEFORE the student pays (migration 00027). Runs as the caller, so
+      // Take the seat BEFORE the student pays (migration 00033). Runs as the caller, so
       // hold_spot sees auth.uid(). It refuses full classes, which closes the paid-but-full gap.
       const { error: holdError } = await userClient.rpc("hold_spot", { p_occurrence_id: occurrenceId });
       if (holdError) {
-        const full = /full/i.test(holdError.message);
-        const status = full || /already|too many|started|cancelled/i.test(holdError.message) ? 409 : 500;
-        return json({ error: holdError.message }, status);
+        const message = holdError.message;
+        if (/class is full/i.test(message)) return json({ error: "Class is full" }, 409);
+        if (/already booked/i.test(message)) return json({ error: "Already booked for this class" }, 409);
+        if (/too many held seats/i.test(message)) return json({ error: "Finish an existing checkout before holding another seat." }, 409);
+        if (/started|cancelled/i.test(message)) return json({ error: "This class is no longer available." }, 409);
+        return json({ error: "Could not reserve a seat. Please try again." }, 503);
       }
 
       const session = await stripe.checkout.sessions.create({
@@ -276,8 +285,8 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
     }
 
     if (type === "membership") {
-      const membershipTypeId = String(payload.membershipTypeId ?? payload.planId ?? "");
-      if (!membershipTypeId) return json({ error: "Missing membershipTypeId" }, 400);
+      const membershipTypeId = payload.membershipTypeId ?? payload.planId;
+      if (typeof membershipTypeId !== "string" || !membershipTypeId.trim()) return json({ error: "Missing membershipTypeId" }, 400);
 
       const { data: mt } = await db
         .from("membership_types")
@@ -345,10 +354,8 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
     }
 
     if (type === "class_pack") {
-      const classPackTypeId = String(
-        payload.classPackTypeId ?? payload.planId ?? "",
-      );
-      if (!classPackTypeId) return json({ error: "Missing classPackTypeId" }, 400);
+      const classPackTypeId = payload.classPackTypeId ?? payload.planId;
+      if (typeof classPackTypeId !== "string" || !classPackTypeId.trim()) return json({ error: "Missing classPackTypeId" }, 400);
 
       const { data: pt } = await db
         .from("class_pack_types")
@@ -535,7 +542,7 @@ export async function handleCheckout(req: Request, nativePurchase = false): Prom
     return json({ error: `Unknown checkout type: ${type}` }, 400);
   } catch (err) {
     if (err instanceof PaymentsUnavailable) return json({ error: err.message }, 409);
-    console.error("[stripe-checkout] error:", err);
-    return json({ error: (err as Error).message ?? "Checkout failed" }, 500);
+    console.error("[stripe-checkout] checkout unavailable");
+    return json({ error: "Checkout unavailable. Check your bookings before retrying." }, 503);
   }
 }

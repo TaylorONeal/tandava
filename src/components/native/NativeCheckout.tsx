@@ -20,13 +20,15 @@ export function NativeCheckout() {
     };
     const returned = (path: '/checkout/status' | '/account') => {
       if (disposed) return;
+      initialReturnRead = true;
       void queryClient.invalidateQueries();
       navigate(path, { replace: true });
     };
-    const onUrl = (url: string) => {
+    const onUrl = (url: string, coldStart = false) => {
       const path = paymentReturnPath(url, nativeApp);
       if (disposed || !path) return;
-      consumePaymentReturn();
+      // Only a cold start can legitimately return without an in-memory handoff.
+      if (!coldStart && !consumePaymentReturn(path)) return;
       void Browser.close().catch(() => undefined);
       returned(path);
     };
@@ -40,7 +42,7 @@ export function NativeCheckout() {
       void App.getLaunchUrl().then(result => {
         if (disposed || initialReturnRead) return;
         initialReturnRead = true;
-        if (result) onUrl(result.url);
+        if (result) onUrl(result.url, true);
       }).catch(() => undefined);
     }
     return () => { disposed = true; handles.forEach(handle => { void handle.remove().catch(() => undefined); }); };

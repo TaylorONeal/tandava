@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { parseCsv, tokenizeCsv } from "./csv";
 import { toDate, toCents, toPhone, splitTags, toBoolean, applyTransform } from "./transforms";
-import { autoMatchColumns, validateClientRows, type TargetField } from "./mapping";
+import { autoMatchColumns, validateClientRows, verifyImportResult, type TargetField } from "./mapping";
 
 describe("csv parser", () => {
   it("parses headers and rows", () => {
@@ -121,11 +121,26 @@ describe("validateClientRows", () => {
     ];
     const result = validateClientRows(rows, mappings);
 
+    expect(result.recordRows).toEqual([1, 5]);
+    const receipt = { total: 2, success: 1, skipped: 0, errors: [{ row: 2, message: "Failed" }] };
+    expect(verifyImportResult(receipt, result.recordRows).errors).toEqual([{ row: 5, message: "Failed" }]);
     expect(result.total).toBe(5);
     expect(result.valid).toBe(2); // Mia + Jo
     expect(result.duplicates).toBe(1);
     expect(result.errors).toHaveLength(2);
     expect(result.errors[0].row).toBe(2);
     expect(result.records.map((r) => r.email)).toEqual(["mia@ex.com", "jo@ex.com"]);
+  });
+});
+
+describe("import confirmation", () => {
+  const error = { row: 1, message: "Failed" };
+  it.each([
+    { total: 3 }, { success: 3 }, { skipped: -1 }, { success: 0 },
+    { errors: [{ ...error, row: 3 }] }, { errors: [{ ...error, message: " " }] },
+    { success: 0, errors: [error, error] }, { errors: [null] },
+  ])("rejects an inconsistent response %j", fields => {
+    const receipt = { total: 2, success: 1, skipped: 0, errors: [error], ...fields };
+    expect(() => verifyImportResult(receipt, [1, 5])).toThrow("did not confirm");
   });
 });

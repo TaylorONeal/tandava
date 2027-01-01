@@ -3,15 +3,14 @@
  *
  * Persists the validated/deduped client records the import wizard produces
  * (src/lib/connectors) into a studio's roster:
- *   - creates an auth user per new member (the handle_new_user trigger then
- *     creates their profile), or reuses an existing profile by email
+ *   - creates an auth user per new member and skips existing accounts
  *   - fills in the rest of the profile (phone, DOB, emergency contacts, …)
  *   - links the member to the studio via studio_members (dedupes on the
  *     UNIQUE(studio_id, profile_id) constraint)
  *   - writes an import_jobs row for history
  *
  * Auth: the caller's JWT must belong to studio staff (owner/admin/front_desk).
- * The studio is derived from that staff row unless studioId is provided.
+ * Omitting studioId is allowed only when a single eligible studio exists.
  *
  * Deploy: supabase functions deploy import-members
  * (uses SUPABASE_SERVICE_ROLE_KEY, set automatically in the Supabase runtime)
@@ -76,10 +75,20 @@ serve(async (req) => {
     return json({ error: "Invalid JSON body" }, 400);
   }
 
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)
+      || (payload.studioId !== undefined && (typeof payload.studioId !== "string" || !payload.studioId.trim()))) {
+    return json({ error: "Invalid import request" }, 400);
+  }
   const records = Array.isArray(payload.records) ? payload.records : [];
   if (records.length === 0) return json({ error: "No records to import" }, 400);
   if (records.length > MAX_RECORDS) {
     return json({ error: `Too many records (max ${MAX_RECORDS} per request)` }, 413);
+  }
+
+  // Validate the entire batch before creating a job or writing any members.
+  if (records.some(row => !row || typeof row !== "object" || Array.isArray(row)
+      || Object.values(row).some(value => value != null && typeof value !== "string"))) {
+    return json({ error: "Invalid member record" }, 400);
   }
 
   const db = createClient(supabaseUrl, serviceKey);
@@ -93,16 +102,19 @@ serve(async (req) => {
     .in("role", STAFF_ROLES);
   if (payload.studioId) staffQuery = staffQuery.eq("studio_id", payload.studioId);
 
-  const { data: staffRows, error: staffError } = await staffQuery.limit(1);
-  if (staffError) return json({ error: staffError.message }, 500);
+  const { data: staffRows, error: staffError } = await staffQuery.limit(2);
+  if (staffError) return json({ error: "Could not verify staff access" }, 500);
   if (!staffRows || staffRows.length === 0) {
     return json({ error: "Not authorized to import for this studio" }, 403);
+  }
+  if (staffRows.length > 1) {
+    return json({ error: "Choose a studio before importing members" }, 409);
   }
   const studioId = staffRows[0].studio_id as string;
   const source = VALID_SOURCES.includes(payload.source ?? "") ? payload.source! : "generic_csv";
 
   // Open the import job.
-  const { data: job } = await db
+  const { data: job, error: jobError } = await db
     .from("import_jobs")
     .insert({
       studio_id: studioId,
@@ -116,6 +128,8 @@ serve(async (req) => {
     })
     .select("id")
     .single();
+
+  if (jobError || !job?.id) return json({ error: "Could not start the import. No members were added." }, 503);
 
   let success = 0;
   let skipped = 0;
@@ -135,12 +149,16 @@ serve(async (req) => {
       // Find an existing profile by email, else create the auth user.
       let profileId: string | null = null;
       let createdProfile = false;
-      const { data: existing } = await db
+      const { data: existing, error: lookupError } = await db
         .from("profiles")
         .select("id")
         .eq("email", email)
         .maybeSingle();
 
+      if (lookupError) {
+        errors.push({ row: rowNum, message: "Could not verify the account. No account created." });
+        continue;
+      }
       if (existing) {
         // An existing account belongs to that person, not to this studio. Linking it
         // here would let any studio owner read their profile (staff can view member
@@ -155,7 +173,7 @@ serve(async (req) => {
           user_metadata: { first_name: rec.first_name, last_name: rec.last_name },
         });
         if (createErr || !created?.user) {
-          errors.push({ row: rowNum, message: createErr?.message ?? "Could not create account" });
+          errors.push({ row: rowNum, message: "Could not confirm account creation. Check before retrying." });
           continue;
         }
         profileId = created.user.id;
@@ -164,7 +182,7 @@ serve(async (req) => {
 
       // Only accounts this import just created get the imported details.
       if (createdProfile) {
-        await db
+        const { data: saved, error: profileError } = await db
           .from("profiles")
           .update({
             phone: rec.phone || null,
@@ -173,7 +191,12 @@ serve(async (req) => {
             emergency_contact_name: rec.emergency_contact_name || null,
             emergency_contact_phone: rec.emergency_contact_phone || null,
           })
-          .eq("id", profileId);
+          .eq("id", profileId)
+          .select("id").single();
+        if (profileError || saved?.id !== profileId) {
+          errors.push({ row: rowNum, message: "Account created, but profile details were not confirmed. Contact support before retrying." });
+          continue;
+        }
       }
 
       // Link to the studio (dedupe on UNIQUE(studio_id, profile_id)).
@@ -185,13 +208,13 @@ serve(async (req) => {
           { onConflict: "studio_id,profile_id", ignoreDuplicates: true },
         );
       if (linkErr) {
-        errors.push({ row: rowNum, message: linkErr.message });
+        errors.push({ row: rowNum, message: "Account created, but roster access was not confirmed. Contact support before retrying." });
         continue;
       }
 
       success++;
-    } catch (err) {
-      errors.push({ row: rowNum, message: (err as Error).message ?? "Unknown error" });
+    } catch {
+      errors.push({ row: rowNum, message: "Import not confirmed. Check the roster before retrying." });
     }
   }
 

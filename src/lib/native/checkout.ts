@@ -1,17 +1,19 @@
 import { Browser } from '@capacitor/browser';
 import { isNativeApp, type NativeApp } from './platform';
 
-let paymentReturn: '/checkout/status' | '/account' | null = null;
+type ReturnPath = '/checkout/status' | '/account';
+let paymentReturn: { path: ReturnPath } | null = null;
 export const checkoutReturnScheme = (app: NativeApp, billing = false) => `tandava-${app}://${billing ? 'billing' : 'checkout'}-return`;
 export function isCheckoutReturn(raw: string, app: NativeApp | null): boolean {
   return app !== null && raw === checkoutReturnScheme(app);
 }
-export function paymentReturnPath(raw: string, app: NativeApp | null): '/checkout/status' | '/account' | null {
+export function paymentReturnPath(raw: string, app: NativeApp | null): ReturnPath | null {
   if (isCheckoutReturn(raw, app)) return '/checkout/status';
   return app && raw === checkoutReturnScheme(app, true) ? '/account' : null;
 }
-export function consumePaymentReturn(): '/checkout/status' | '/account' | null {
-  const path = paymentReturn;
+export function consumePaymentReturn(expected?: ReturnPath): ReturnPath | null {
+  if (expected && paymentReturn?.path !== expected) return null;
+  const path = paymentReturn?.path ?? null;
   paymentReturn = null;
   return path;
 }
@@ -24,9 +26,15 @@ async function openPaymentUrl(raw: string, billing: boolean): Promise<{ error?: 
       return { error: 'The payment link was not valid. Please try again.' };
     }
     if (isNativeApp()) {
-      paymentReturn = billing ? '/account' : '/checkout/status';
+      if (paymentReturn) return { error: 'Finish or close the current payment window first.' };
+      const pending: { path: ReturnPath } = { path: billing ? '/account' : '/checkout/status' };
+      paymentReturn = pending;
       try { await Browser.open({ url: url.href }); }
-      catch { paymentReturn = null; return { error: `Could not open ${billing ? 'billing' : 'checkout'}. Please try again.` }; }
+      catch {
+        // A dismissal and another open can race a delayed plugin rejection.
+        if (paymentReturn === pending) paymentReturn = null;
+        return { error: `Could not open ${billing ? 'billing' : 'checkout'}. Please try again.` };
+      }
     } else {
       window.location.assign(url.href);
     }
