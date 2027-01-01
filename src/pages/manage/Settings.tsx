@@ -549,7 +549,7 @@ export default function SettingsManage() {
           {!nativeApp && (
           <TabsContent value="billing" className="space-y-6">
             {live ? (
-              <PayoutsCard />
+              studioId ? <PayoutsCard key={studioId} studioId={studioId} /> : <p>Load your studio to check payments.</p>
             ) : (
               <>
             <Card>
