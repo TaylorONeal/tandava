@@ -12,6 +12,29 @@ describe('checkout browser handoff', () => {
     expect(mocks.assign).not.toHaveBeenCalled();
     expect(consumePaymentReturn()).toBe('/checkout/status'); expect(consumePaymentReturn()).toBeNull();
   });
+  it('preserves the active return until dismissal, then allows billing', async () => {
+    await openCheckoutUrl('https://checkout.stripe.com/test');
+    expect((await openBillingUrl('https://billing.stripe.com/test')).error).toBeDefined();
+    expect(mocks.open).toHaveBeenCalledOnce();
+    expect(consumePaymentReturn()).toBe('/checkout/status');
+    expect(await openBillingUrl('https://billing.stripe.com/test')).toEqual({});
+    expect(consumePaymentReturn()).toBe('/account');
+  });
+  it('ignores a mismatched billing signal while checkout is pending', async () => {
+    await openCheckoutUrl('https://checkout.stripe.com/test');
+    expect(consumePaymentReturn('/account')).toBeNull();
+    expect(consumePaymentReturn()).toBe('/checkout/status');
+  });
+  it('does not let a late failure clear the next checkout', async () => {
+    let fail!: () => void;
+    mocks.open.mockReturnValueOnce(new Promise((_, reject) => { fail = () => reject(new Error('late')); }));
+    const first = openCheckoutUrl('https://checkout.stripe.com/first');
+    expect(consumePaymentReturn()).toBe('/checkout/status');
+    await openCheckoutUrl('https://checkout.stripe.com/second');
+    fail();
+    expect((await first).error).toBeDefined();
+    expect(consumePaymentReturn()).toBe('/checkout/status');
+  });
   it('recovers when the browser cannot open', async () => {
     mocks.open.mockRejectedValue(new Error('unavailable'));
     expect((await openCheckoutUrl('https://checkout.stripe.com/test')).error).toMatch(/try again/);
