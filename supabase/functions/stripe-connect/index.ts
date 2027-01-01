@@ -60,34 +60,40 @@ serve(async (req) => {
   const { data: { user }, error: userErr } = await userClient.auth.getUser();
   if (userErr || !user) return json({ error: "Not authenticated" }, 401);
 
-  let payload: { action?: string };
+  let payload: { action?: string; studioId?: string };
   try {
     payload = await req.json();
   } catch {
     return json({ error: "Invalid JSON body" }, 400);
   }
-  const action = String(payload.action ?? "start");
+  if (!payload || !["start", "status"].includes(payload.action ?? "")
+      || (payload.studioId !== undefined && (typeof payload.studioId !== "string" || !payload.studioId.trim()))) {
+    return json({ error: "Invalid payment setup request" }, 400);
+  }
+  const action = payload.action;
 
   const db = createClient(supabaseUrl, serviceKey);
 
   // Deactivated staff retain their auth account, but lose studio access.
-  const { data: ownerRow } = await db
+  let owners = db
     .from("studio_staff")
     .select("studio_id")
     .eq("profile_id", user.id)
     .eq("role", "owner")
-    .eq("is_active", true)
-    .limit(1)
-    .maybeSingle();
-  if (!ownerRow) return json({ error: "No studio found for this account" }, 403);
-  const studioId = ownerRow.studio_id as string;
+    .eq("is_active", true);
+  if (payload.studioId) owners = owners.eq("studio_id", payload.studioId);
+  const { data: rows, error: ownerError } = await owners.limit(2);
+  if (ownerError || !rows) return json({ error: "Could not verify studio ownership" }, 503);
+  if (rows.length > 1) return json({ error: "Choose a studio before connecting payments" }, 409);
+  if (!rows.length) return json({ error: "No studio found for this account" }, 403);
+  const studioId = rows[0].studio_id as string;
 
   const { data: studio, error: studioErr } = await db
     .from("studios")
     .select("id, name, email, stripe_account_id, stripe_onboarding_complete")
     .eq("id", studioId)
     .single();
-  if (studioErr || !studio) return json({ error: studioErr?.message ?? "Studio not found" }, 500);
+  if (studioErr || !studio) return json({ error: "Could not verify the selected studio" }, 500);
 
   try {
     if (action === "start") {
@@ -98,9 +104,11 @@ serve(async (req) => {
           email: studio.email ?? user.email ?? undefined,
           business_profile: { name: studio.name },
           metadata: { studio_id: studioId },
-        });
+        }, { idempotencyKey: `studio-connect:${studioId}` });
         accountId = account.id;
-        await db.from("studios").update({ stripe_account_id: accountId }).eq("id", studioId);
+        const { data: linked, error } = await db.from("studios").update({ stripe_account_id: accountId })
+          .eq("id", studioId).is("stripe_account_id", null).select("id").single();
+        if (error || linked?.id !== studioId) return json({ error: "Could not confirm payout setup. Refresh before retrying." }, 409);
       }
 
       const link = await stripe.accountLinks.create({
@@ -117,18 +125,19 @@ serve(async (req) => {
         return json({ ok: true, connected: false });
       }
       const account = await stripe.accounts.retrieve(studio.stripe_account_id);
+      if (account.id !== studio.stripe_account_id || (account.metadata?.studio_id && account.metadata.studio_id !== studioId)) {
+        return json({ error: "Could not verify this payment account" }, 409);
+      }
       const connected = Boolean(account.details_submitted);
 
       // Always mirror Stripe's own answer: checkout only routes money to a studio
       // whose account has charges_enabled (the account.updated webhook keeps it fresh).
-      await db.from("studios")
-        .update({ stripe_charges_enabled: Boolean(account.charges_enabled) })
-        .eq("id", studioId);
+      const { data: updated, error: updateError } = await db.from("studios")
+        .update({ stripe_charges_enabled: Boolean(account.charges_enabled), stripe_onboarding_complete: connected })
+        .eq("id", studioId).eq("stripe_account_id", account.id).select("id").single();
+      if (updateError || updated?.id !== studioId) return json({ error: "Could not confirm payment status" }, 503);
 
       if (connected && !studio.stripe_onboarding_complete) {
-        await db.from("studios")
-          .update({ stripe_onboarding_complete: true })
-          .eq("id", studioId);
 
         const { data: onboarding } = await db
           .from("studio_onboarding")
@@ -153,8 +162,7 @@ serve(async (req) => {
     }
 
     return json({ error: `Unknown action "${action}"` }, 400);
-  } catch (err) {
-    console.error("[stripe-connect] error:", err);
-    return json({ error: (err as Error).message ?? "Stripe Connect request failed" }, 500);
+  } catch {
+    return json({ error: "Could not confirm payment setup. Please refresh before retrying." }, 503);
   }
 });
