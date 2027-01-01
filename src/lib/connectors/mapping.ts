@@ -5,6 +5,7 @@
  * to hand to the backend for insertion.
  */
 
+import { z } from "zod";
 import { toLowerTrim } from "./transforms";
 
 /** A target field the importer can map a CSV column onto. */
@@ -92,6 +93,8 @@ export interface ValidationResult {
   duplicates: number;
   /** Validated, mapped, de-duplicated records ready for insert. */
   records: Record<string, string>[];
+  /** Original CSV body row for each record sent to the server. */
+  recordRows: number[];
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -112,6 +115,7 @@ export function validateClientRows(
 
   const errors: RowError[] = [];
   const records: Record<string, string>[] = [];
+  const recordRows: number[] = [];
   const seenEmails = new Set<string>();
   let duplicates = 0;
 
@@ -144,6 +148,7 @@ export function validateClientRows(
     }
 
     records.push(record);
+    recordRows.push(rowNum);
   });
 
   return {
@@ -152,5 +157,31 @@ export function validateClientRows(
     errors,
     duplicates,
     records,
+    recordRows,
   };
+}
+
+const count = z.number().int().nonnegative();
+const importReceipt = z.object({
+  total: count,
+  success: count,
+  skipped: count,
+  errors: z.array(z.object({ row: z.number().int().positive(), message: z.string().trim().min(1) })),
+});
+
+/** Server error rows index the filtered batch, not the source CSV. */
+export function verifyImportResult(value: unknown, recordRows: readonly number[]) {
+  const result = importReceipt.safeParse(value);
+  const unconfirmed = new Error("The server did not confirm the import. Check your members before retrying.");
+  if (!result.success) throw unconfirmed;
+  const { total, success, skipped, errors } = result.data;
+  if (total !== recordRows.length || success + skipped + errors.length !== total) throw unconfirmed;
+
+  const seen = new Set<number>();
+  const sourceErrors = errors.map(({ row, message }) => {
+    if (row > total || seen.has(row)) throw unconfirmed;
+    seen.add(row);
+    return { row: recordRows[row - 1], message };
+  });
+  return { success, skipped, errors: sourceErrors };
 }

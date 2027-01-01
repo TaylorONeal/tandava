@@ -341,7 +341,7 @@ const App = () => (
                   <Route path="/manage" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><ManageDashboard /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/schedule" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><ScheduleManage /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/students" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><StudentsManage /></StudioFeatureBoundary></ProtectedRoute>} />
-                  <Route path="/manage/teachers" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><TeachersManage /></StudioFeatureBoundary></ProtectedRoute>} />
+                  <Route path="/manage/teachers" element={<ProtectedRoute permission="studio.manage_settings" unauthorizedRedirect="/manage"><StudioFeatureBoundary><TeachersManage /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/offerings" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><OfferingsManage /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/financials" element={<ProtectedRoute permission="studio.manage_settings"><StudioFeatureBoundary><FinancialsManage /></StudioFeatureBoundary></ProtectedRoute>} />
                   <Route path="/manage/reports" element={<ProtectedRoute permission="studio.manage_schedule"><StudioFeatureBoundary><ReportsManage /></StudioFeatureBoundary></ProtectedRoute>} />
